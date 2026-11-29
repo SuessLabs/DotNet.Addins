@@ -32,7 +32,7 @@
               </packing>
             </child>
             <child>
-              <object class="GtkRadioButton" id="btnOnlineRep">
+              <object class="GtkRadioButton" id="_btnOnlineRep">
                 <property name="label" translatable="yes">Register an on-line repository</property>
                 <property name="can_focus">True</property>
                 <property name="receives_default">False</property>
@@ -40,7 +40,7 @@
                 <property name="xalign">0.5</property>
                 <property name="active">True</property>
                 <property name="draw_indicator">True</property>
-                <property name="group">btnOnlineRep</property>
+                <property name="group">_btnOnlineRep</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -75,7 +75,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkEntry" id="urlText">
+                  <object class="GtkEntry" id="_urlText">
                     <property name="can_focus">True</property>
                     <property name="invisible_char">●</property>
                   </object>
@@ -93,14 +93,14 @@
               </packing>
             </child>
             <child>
-              <object class="GtkRadioButton" id="btnLocalRep">
+              <object class="GtkRadioButton" id="_btnLocalRep">
                 <property name="label" translatable="yes">Register a local repository</property>
                 <property name="can_focus">True</property>
                 <property name="receives_default">False</property>
                 <property name="use_underline">True</property>
                 <property name="xalign">0.5</property>
                 <property name="draw_indicator">True</property>
-                <property name="group">btnOnlineRep</property>
+                <property name="group">_btnOnlineRep</property>
               </object>
               <packing>
                 <property name="expand">False</property>
@@ -139,7 +139,7 @@
                     <property name="can_focus">False</property>
                     <property name="spacing">6</property>
                     <child>
-                      <object class="GtkEntry" id="pathEntry">
+                      <object class="GtkEntry" id="_pathEntry">
                         <property name="can_focus">True</property>
                         <property name="invisible_char">●</property>
                       </object>
@@ -150,7 +150,7 @@
                       </packing>
                     </child>
                     <child>
-                      <object class="GtkButton" id="buttonBrowse">
+                      <object class="GtkButton" id="_buttonBrowse">
                         <property name="label" translatable="yes">Browse...</property>
                         <property name="can_focus">True</property>
                         <property name="receives_default">False</property>
@@ -202,7 +202,7 @@
               </packing>
             </child>
             <child>
-              <object class="GtkButton" id="btnOk">
+              <object class="GtkButton" id="_btnOk">
                 <property name="label">gtk-ok</property>
                 <property name="can_focus">True</property>
                 <property name="can_default">True</property>
@@ -227,7 +227,7 @@
     </child>
     <action-widgets>
       <action-widget response="-6">cancelbutton1</action-widget>
-      <action-widget response="-5">btnOk</action-widget>
+      <action-widget response="-5">_btnOk</action-widget>
     </action-widgets>
   </object>
 </interface>

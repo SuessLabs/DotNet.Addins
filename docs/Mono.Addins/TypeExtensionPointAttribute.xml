@@ -25,7 +25,7 @@ When applied to a class or interface, defines a new extension point that will ac
 [TypeExtensionPoint ("/SimpleApp/Writers", Description="Writer classes")]
 public interface IWriter
 {
-	string Write ();
+  string Write ();
 }
   </code>
       </example>
@@ -34,10 +34,10 @@ would be equivalent to the following manifest declaration:
 </para>
       <example>
         <code lang="XML">
-	&lt;ExtensionPoint path = "/SimpleApp/Writers"&gt;
-		&lt;Description&gt;Writer classes&lt;/Description&gt;
-		&lt;ExtensionNode objectType="IWriter" /&gt;
-	&lt;/ExtensionPoint&gt;
+  &lt;ExtensionPoint path = "/SimpleApp/Writers"&gt;
+    &lt;Description&gt;Writer classes&lt;/Description&gt;
+    &lt;ExtensionNode objectType="IWriter" /&gt;
+  &lt;/ExtensionPoint&gt;
   </code>
       </example>
     </remarks>

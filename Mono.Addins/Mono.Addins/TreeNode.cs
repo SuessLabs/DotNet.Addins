@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -37,492 +37,492 @@ using System.Threading;
 
 namespace Mono.Addins
 {
-	class TreeNode
-	{
-		ImmutableArray<TreeNode> children;
+  class TreeNode
+  {
+    ImmutableArray<TreeNode> _children;
 
-		ImmutableArray<TreeNode>.Builder childrenBuilder;
-		ExtensionContextTransaction buildTransaction;
+    ImmutableArray<TreeNode>.Builder _childrenBuilder;
+    ExtensionContextTransaction _buildTransaction;
 
-		ExtensionNode extensionNode;
-		bool childrenFromExtensionsLoaded;
-		string id;
-		TreeNode parent;
-		ExtensionNodeSet nodeTypes;
-		ExtensionPoint extensionPoint;
-		BaseCondition condition;
-		protected AddinEngine addinEngine;
+    ExtensionNode _extensionNode;
+    bool _childrenFromExtensionsLoaded;
+    string _id;
+    TreeNode _parent;
+    ExtensionNodeSet _nodeTypes;
+    ExtensionPoint _extensionPoint;
+    BaseCondition _condition;
+    protected AddinEngine addinEngine;
 
-		public TreeNode (AddinEngine addinEngine, string id)
-		{
-			this.id = id;
-			this.addinEngine = addinEngine;
+    public TreeNode (AddinEngine addinEngine, string id)
+    {
+      this._id = id;
+      this.addinEngine = addinEngine;
 
-			children = ImmutableArray<TreeNode>.Empty;
+      _children = ImmutableArray<TreeNode>.Empty;
 
-			// Root node
-			if (id.Length == 0)
-				childrenFromExtensionsLoaded = true;
-		}
-		
-		public AddinEngine AddinEngine {
-			get { return addinEngine; }
-		}
-		
-		internal void AttachExtensionNode (ExtensionNode enode)
-		{
-			if (Interlocked.CompareExchange (ref extensionNode, enode, null) != null) {
-				// Another thread already assigned the node
-				return;
-			}
+      // Root node
+      if (id.Length == 0)
+        _childrenFromExtensionsLoaded = true;
+    }
 
-			if (extensionNode != null)
-				extensionNode.SetTreeNode (this);
-		}
-		
-		public string Id {
-			get { return id; }
-		}
-		
-		public ExtensionNode ExtensionNode {
-			get {
-				if (extensionNode == null && extensionPoint != null) {
-					var newNode = new ExtensionNode ();
-					newNode.SetData (addinEngine, extensionPoint.RootAddin, null, null);
-					AttachExtensionNode (newNode);
-				}
-				return extensionNode;
-			}
-		}
+    public AddinEngine AddinEngine {
+      get { return addinEngine; }
+    }
 
-		public void NotifyAddinUnloaded ()
-		{
-			extensionNode?.NotifyAddinUnloaded ();
-		}
+    internal void AttachExtensionNode (ExtensionNode enode)
+    {
+      if (Interlocked.CompareExchange (ref _extensionNode, enode, null) != null) {
+        // Another thread already assigned the node
+        return;
+      }
 
-		public void NotifyAddinLoaded ()
-		{
-			extensionNode?.NotifyAddinLoaded ();
-		}
+      if (_extensionNode != null)
+        _extensionNode.SetTreeNode (this);
+    }
 
-		public bool HasExtensionNode {
-			get {
-				return extensionNode != null || extensionPoint != null;
-			}
-		}
+    public string Id {
+      get { return _id; }
+    }
 
-		public string AddinId {
-			get {
-				return extensionNode != null ? extensionNode.AddinId : extensionPoint?.RootAddin;
-			}
-		}
+    public ExtensionNode ExtensionNode {
+      get {
+        if (_extensionNode == null && _extensionPoint != null) {
+          var newNode = new ExtensionNode ();
+          newNode.SetData (addinEngine, _extensionPoint.RootAddin, null, null);
+          AttachExtensionNode (newNode);
+        }
+        return _extensionNode;
+      }
+    }
 
-		public ExtensionPoint ExtensionPoint {
-			get { return extensionPoint; }
-			set { extensionPoint = value; }
-		}
-		
-		public ExtensionNodeSet ExtensionNodeSet {
-			get { return nodeTypes; }
-			set { nodeTypes = value; }
-		}
-		
-		public TreeNode Parent {
-			get { return parent; }
-		}
-		
-		public BaseCondition Condition {
-			get { return condition; }
-			set {
-				condition = value;
-			}
-		}
-		
-		public virtual ExtensionContext Context {
-			get {
-				if (parent != null)
-					return parent.Context;
-				else
-					return null;
-			}
-		}
-		
-		public bool IsEnabled {
-			get {
-				if (condition == null)
-					return true;
-				ExtensionContext ctx = Context;
-				if (ctx == null)
-					return true;
-				else
-					return condition.Evaluate (ctx);
-			}
-		}
-		
-		public bool ChildrenFromExtensionsLoaded {
-			get { return childrenFromExtensionsLoaded; }
-		}
-		
-		public void AddChildNode (ExtensionContextTransaction transaction, TreeNode node)
-		{
-			node.SetParent(transaction, this);
+    public void NotifyAddinUnloaded ()
+    {
+      _extensionNode?.NotifyAddinUnloaded ();
+    }
 
-			if (childrenBuilder != null)
-				childrenBuilder.Add (node);
-			else
-				children = children.Add (node);
+    public void NotifyAddinLoaded ()
+    {
+      _extensionNode?.NotifyAddinLoaded ();
+    }
 
-			transaction.ReportChildrenChanged (this);
-		}
+    public bool HasExtensionNode {
+      get {
+        return _extensionNode != null || _extensionPoint != null;
+      }
+    }
 
-		public void InsertChild (ExtensionContextTransaction transaction, int n, TreeNode node)
-		{
-			node.SetParent (transaction, this);
+    public string AddinId {
+      get {
+        return _extensionNode != null ? _extensionNode.AddinId : _extensionPoint?.RootAddin;
+      }
+    }
 
-			if (childrenBuilder != null)
-				childrenBuilder.Insert (n, node);
-			else
-				children = children.Insert (n, node);
+    public ExtensionPoint ExtensionPoint {
+      get { return _extensionPoint; }
+      set { _extensionPoint = value; }
+    }
 
-			transaction.ReportChildrenChanged (this);
-		}
+    public ExtensionNodeSet ExtensionNodeSet {
+      get { return _nodeTypes; }
+      set { _nodeTypes = value; }
+    }
 
-		public void RemoveChild (ExtensionContextTransaction transaction, TreeNode node)
-		{
-			node.SetParent (transaction, null);
+    public TreeNode Parent {
+      get { return _parent; }
+    }
 
-			if (childrenBuilder != null)
-				childrenBuilder.Remove (node);
-			else
-				children = children.Remove (node);
+    public BaseCondition Condition {
+      get { return _condition; }
+      set {
+        _condition = value;
+      }
+    }
 
-			transaction.ReportChildrenChanged (this);
-		}
+    public virtual ExtensionContext Context {
+      get {
+        if (_parent != null)
+          return _parent.Context;
+        else
+          return null;
+      }
+    }
 
-		void SetParent (ExtensionContextTransaction transaction, TreeNode newParent)
-		{
-			if (parent == newParent)
-				return;
+    public bool IsEnabled {
+      get {
+        if (_condition == null)
+          return true;
+        ExtensionContext ctx = Context;
+        if (ctx == null)
+          return true;
+        else
+          return _condition.Evaluate (ctx);
+      }
+    }
 
-			if (this.parent != null && newParent != null)
-				throw new InvalidOperationException ("Node already has a parent");
+    public bool ChildrenFromExtensionsLoaded {
+      get { return _childrenFromExtensionsLoaded; }
+    }
 
-			var currentCtx = Context;
-			if (currentCtx != null && currentCtx != transaction.Context)
-				throw new InvalidOperationException ("Invalid context");
+    public void AddChildNode (ExtensionContextTransaction transaction, TreeNode node)
+    {
+      node.SetParent(transaction, this);
 
-			this.parent = newParent;
+      if (_childrenBuilder != null)
+        _childrenBuilder.Add (node);
+      else
+        _children = _children.Add (node);
 
-			if (newParent != null) {
-				if (newParent.Context != null)
-					OnAttachedToContext (transaction);
-			} else {
-				if (currentCtx != null)
-					OnDetachedFromContext (transaction);
-			}
-		}
+      transaction.ReportChildrenChanged (this);
+    }
 
-		void OnAttachedToContext (ExtensionContextTransaction transaction)
-		{
-			// Once the node is part of a context, let's register the condition
-			if (Condition != null)
-				transaction.RegisterNodeCondition (this, Condition);
+    public void InsertChild (ExtensionContextTransaction transaction, int n, TreeNode node)
+    {
+      node.SetParent (transaction, this);
 
-			// Propagate event to children
-			foreach (var child in GetLoadedChildren ())
-				child.OnAttachedToContext (transaction);
-		}
+      if (_childrenBuilder != null)
+        _childrenBuilder.Insert (n, node);
+      else
+        _children = _children.Insert (n, node);
 
-		void OnDetachedFromContext (ExtensionContextTransaction transaction)
-		{
-			// Node being removed, unregister from context
-			if (Condition != null)
-				transaction.UnregisterNodeCondition (this, Condition);
+      transaction.ReportChildrenChanged (this);
+    }
 
-			// Propagate event to children
-			foreach (var child in GetLoadedChildren ())
-				child.OnDetachedFromContext (transaction);
-		}
+    public void RemoveChild (ExtensionContextTransaction transaction, TreeNode node)
+    {
+      node.SetParent (transaction, null);
 
-		public ExtensionNode GetExtensionNode (string path, string childId)
-		{
-			TreeNode node = GetNode (path, childId);
-			return node != null ? node.ExtensionNode : null;
-		}
-		
-		public ExtensionNode GetExtensionNode (string path)
-		{
-			TreeNode node = GetNode (path);
-			return node != null ? node.ExtensionNode : null;
-		}
-		
-		public TreeNode GetNode (string path, string childId)
-		{
-			if (childId == null || childId.Length == 0)
-				return GetNode (path);
-			else
-				return GetNode (path + "/" + childId);
-		}
-		
-		public TreeNode GetNode (string path)
-		{
-			return GetNode (path, false);
-		}
+      if (_childrenBuilder != null)
+        _childrenBuilder.Remove (node);
+      else
+        _children = _children.Remove (node);
 
-		public TreeNode GetNode(string path, bool buildPath)
-		{
-			return GetNode(path, buildPath, null);
-		}
+      transaction.ReportChildrenChanged (this);
+    }
 
-		public TreeNode GetNode (string path, bool buildPath, ExtensionContextTransaction transaction)
-		{
-			if (path.StartsWith ("/"))
-				path = path.Substring (1);
+    void SetParent (ExtensionContextTransaction transaction, TreeNode newParent)
+    {
+      if (_parent == newParent)
+        return;
 
-			string[] parts = path.Split ('/');
-			TreeNode curNode = this;
+      if (this._parent != null && newParent != null)
+        throw new InvalidOperationException ("Node already has a parent");
 
-			foreach (string part in parts) {
-				curNode.EnsureChildrenLoaded(transaction);
-				var node = curNode.GetChildNode (part);
-				if (node != null) {
-					curNode = node;
-					continue;
-				}
-				
-				if (buildPath) {
-					transaction = BeginContextTransaction (transaction, out var dispose);
-					try {
-						// Check again inside the lock, just in case
-						curNode.EnsureChildrenLoaded(transaction);
-						node = curNode.GetChildNode (part);
-						if (node != null) {
-							curNode = node;
-							continue;
-						}
+      var currentCtx = Context;
+      if (currentCtx != null && currentCtx != transaction.Context)
+        throw new InvalidOperationException ("Invalid context");
 
-						TreeNode newNode = new TreeNode (addinEngine, part);
-						curNode.AddChildNode (transaction, newNode);
-						curNode = newNode;
-					} finally {
-						if (dispose)
-							transaction.Dispose ();
-					}
-				} else
-					return null;
-			}
-			return curNode;
-		}
+      this._parent = newParent;
 
-		public TreeNode GetChildNode (string id)
-		{
-			var childrenList = Children;
-			foreach (var node in childrenList) {
-				if (node.Id == id)
-					return node;
-			}
-			return null;
-		}
+      if (newParent != null) {
+        if (newParent.Context != null)
+          OnAttachedToContext (transaction);
+      } else {
+        if (currentCtx != null)
+          OnDetachedFromContext (transaction);
+      }
+    }
 
-		public int IndexOfChild (string id)
-		{
-			var childrenList = Children;
-			for (int n = 0; n < childrenList.Count; n++) {
-				if (childrenList [n].Id == id)
-					return n;
-			}
-			return -1;
-		}
+    void OnAttachedToContext (ExtensionContextTransaction transaction)
+    {
+      // Once the node is part of a context, let's register the condition
+      if (Condition != null)
+        transaction.RegisterNodeCondition (this, Condition);
 
-		public IReadOnlyList<TreeNode> Children {
-			get {
-				if (IsInChildrenUpdateTransaction) {
-					return childrenBuilder;
-				}
-				EnsureChildrenLoaded(null);
-				return (IReadOnlyList<TreeNode>)childrenBuilder ?? (IReadOnlyList<TreeNode>)children;
-			}
-		}
+      // Propagate event to children
+      foreach (var child in GetLoadedChildren ())
+        child.OnAttachedToContext (transaction);
+    }
 
-		void EnsureChildrenLoaded(ExtensionContextTransaction transaction)
-		{
-			if (IsInChildrenUpdateTransaction)
-				return;
+    void OnDetachedFromContext (ExtensionContextTransaction transaction)
+    {
+      // Node being removed, unregister from context
+      if (Condition != null)
+        transaction.UnregisterNodeCondition (this, Condition);
 
-			if (!childrenFromExtensionsLoaded)
-			{
-				transaction = BeginContextTransaction(transaction, out var disposeTransaction);
-				try
-				{
-					if (!childrenFromExtensionsLoaded)
-					{
-						if (extensionPoint != null)
-						{
-							BeginChildrenUpdateTransaction(transaction);
-							Context.LoadExtensions(transaction, GetPath(), this);
-							// We have to keep the reference to the extension point, since add-ins may be loaded/unloaded
-						}
-					}
-				}
-				finally
-				{
-					childrenFromExtensionsLoaded = true;
-					if (disposeTransaction)
-						transaction.Dispose();
-				}
-			}
-		}
+      // Propagate event to children
+      foreach (var child in GetLoadedChildren ())
+        child.OnDetachedFromContext (transaction);
+    }
 
-		IReadOnlyList<TreeNode> GetLoadedChildren ()
-		{
-			if (IsInChildrenUpdateTransaction)
-				return childrenBuilder;
-			else
-				return children;
-		}
+    public ExtensionNode GetExtensionNode (string path, string childId)
+    {
+      TreeNode node = GetNode (path, childId);
+      return node != null ? node.ExtensionNode : null;
+    }
 
-		/// <summary>
-		/// Returns true if the tree node has a child update transaction in progress,
-		/// and the current thread is the one that created the transaction.
-		/// </summary>
-		bool IsInChildrenUpdateTransaction => childrenBuilder != null && Context.IsCurrentThreadInTransaction;
+    public ExtensionNode GetExtensionNode (string path)
+    {
+      TreeNode node = GetNode (path);
+      return node != null ? node.ExtensionNode : null;
+    }
 
-		ExtensionContextTransaction BeginContextTransaction (ExtensionContextTransaction currentTransaction, out bool dispose)
-		{
-			if (currentTransaction != null)
-			{
-				dispose = false;
-				return currentTransaction;
-			}
-			else if (IsInChildrenUpdateTransaction) {
-				dispose = false;
-				return buildTransaction;
-			} else {
-				dispose = true;
-				return Context.BeginTransaction ();
-			}
-		}
+    public TreeNode GetNode (string path, string childId)
+    {
+      if (childId == null || childId.Length == 0)
+        return GetNode (path);
+      else
+        return GetNode (path + "/" + childId);
+    }
 
-		public void BeginChildrenUpdateTransaction (ExtensionContextTransaction transaction)
-		{
-			// If a transaction already started, just reuse it
-			if (buildTransaction != null)
-				return;
+    public TreeNode GetNode (string path)
+    {
+      return GetNode (path, false);
+    }
 
-			childrenBuilder = children.ToBuilder ();
-			this.buildTransaction = transaction;
+    public TreeNode GetNode(string path, bool buildPath)
+    {
+      return GetNode(path, buildPath, null);
+    }
 
-			transaction.RegisterChildrenUpdateTransaction (this);
-		}
+    public TreeNode GetNode (string path, bool buildPath, ExtensionContextTransaction transaction)
+    {
+      if (path.StartsWith ("/"))
+        path = path.Substring (1);
 
-		internal void CommitChildrenUpdateTransaction ()
-		{
-			if (buildTransaction == null)
-				throw new InvalidOperationException ("No transaction started");
+      string[] parts = path.Split ('/');
+      TreeNode curNode = this;
 
-			children = childrenBuilder.ToImmutable ();
+      foreach (string part in parts) {
+        curNode.EnsureChildrenLoaded(transaction);
+        var node = curNode.GetChildNode (part);
+        if (node != null) {
+          curNode = node;
+          continue;
+        }
 
-			var transaction = buildTransaction;
-			
-			childrenBuilder = null;
-			buildTransaction = null;
+        if (buildPath) {
+          transaction = BeginContextTransaction (transaction, out var dispose);
+          try {
+            // Check again inside the lock, just in case
+            curNode.EnsureChildrenLoaded(transaction);
+            node = curNode.GetChildNode (part);
+            if (node != null) {
+              curNode = node;
+              continue;
+            }
 
-			transaction.ReportChildrenChanged (this);
-		}
+            TreeNode newNode = new TreeNode (addinEngine, part);
+            curNode.AddChildNode (transaction, newNode);
+            curNode = newNode;
+          } finally {
+            if (dispose)
+              transaction.Dispose ();
+          }
+        } else
+          return null;
+      }
+      return curNode;
+    }
 
-		public string GetPath ()
-		{
-			int num=0;
-			TreeNode node = this;
-			while (node != null) {
-				num++;
-				node = node.parent;
-			}
-			
-			string[] ids = new string [num];
-			
-			node = this;
-			while (node != null) {
-				ids [--num] = node.id;
-				node = node.parent;
-			}
-			return string.Join ("/", ids);
-		}
-		
-		public void NotifyAddinLoaded (RuntimeAddin ad, bool recursive)
-		{
-			if (extensionNode != null && extensionNode.AddinId == ad.Addin.Id)
-				extensionNode.NotifyAddinLoaded ();
-			if (recursive && childrenFromExtensionsLoaded) {
-				foreach (TreeNode node in Children)
-					node.NotifyAddinLoaded (ad, true);
-			}
-		}
-		
-		public ExtensionPoint FindLoadedExtensionPoint (string path)
-		{
-			if (path.StartsWith ("/"))
-				path = path.Substring (1);
+    public TreeNode GetChildNode (string id)
+    {
+      var childrenList = Children;
+      foreach (var node in childrenList) {
+        if (node.Id == id)
+          return node;
+      }
+      return null;
+    }
 
-			string[] parts = path.Split ('/');
-			TreeNode curNode = this;
+    public int IndexOfChild (string id)
+    {
+      var childrenList = Children;
+      for (int n = 0; n < childrenList.Count; n++) {
+        if (childrenList [n].Id == id)
+          return n;
+      }
+      return -1;
+    }
 
-			foreach (string part in parts) {
-				var node = curNode.GetChildNode (part);
-				if (node != null) {
-					curNode = node;
-					if (!curNode.ChildrenFromExtensionsLoaded)
-						return null;
-					if (curNode.ExtensionPoint != null)
-						return curNode.ExtensionPoint;
-					continue;
-				}
-				return null;
-			}
-			return null;
-		}
-		
-		public void FindAddinNodes (string id, List<TreeNode> nodes)
-		{
-			if (id != null && extensionPoint != null && extensionPoint.RootAddin == id) {
-				// It is an extension point created by the add-in. All nodes below this
-				// extension point will be added to the list, even if they come from other add-ins.
-				id = null;
-			}
+    public IReadOnlyList<TreeNode> Children {
+      get {
+        if (IsInChildrenUpdateTransaction) {
+          return _childrenBuilder;
+        }
+        EnsureChildrenLoaded(null);
+        return (IReadOnlyList<TreeNode>)_childrenBuilder ?? (IReadOnlyList<TreeNode>)_children;
+      }
+    }
 
-			if (childrenFromExtensionsLoaded) {
-				// Deep-first search, to make sure children are removed before the parent.
-				foreach (TreeNode node in Children)
-					node.FindAddinNodes (id, nodes);
-			}
-			
-			if (id == null || AddinId == id)
-				nodes.Add (this);
-		}
-		
-		public bool NotifyChildrenChanged ()
-		{
-			if (extensionNode != null)
-				return extensionNode.NotifyChildChanged ();
-			else
-				return false;
-		}
+    void EnsureChildrenLoaded(ExtensionContextTransaction transaction)
+    {
+      if (IsInChildrenUpdateTransaction)
+        return;
 
-		public void ResetCachedData (ExtensionContextTransaction transaction)
-		{
-			if (extensionPoint != null) {
-				string aid = Addin.GetIdName (extensionPoint.ParentAddinDescription.AddinId);
-				RuntimeAddin ad = addinEngine.GetAddin (transaction.GetAddinEngineTransaction(), aid);
-				if (ad != null)
-					extensionPoint = ad.Addin.Description.ExtensionPoints [GetPath ()];
-			}
-			if (childrenBuilder != null) {
-				foreach (TreeNode cn in childrenBuilder)
-					cn.ResetCachedData (transaction);
-			}
+      if (!_childrenFromExtensionsLoaded)
+      {
+        transaction = BeginContextTransaction(transaction, out var disposeTransaction);
+        try
+        {
+          if (!_childrenFromExtensionsLoaded)
+          {
+            if (_extensionPoint != null)
+            {
+              BeginChildrenUpdateTransaction(transaction);
+              Context.LoadExtensions(transaction, GetPath(), this);
+              // We have to keep the reference to the extension point, since add-ins may be loaded/unloaded
+            }
+          }
+        }
+        finally
+        {
+          _childrenFromExtensionsLoaded = true;
+          if (disposeTransaction)
+            transaction.Dispose();
+        }
+      }
+    }
 
-			foreach (TreeNode cn in children)
-				cn.ResetCachedData (transaction);
-		}
-	}
+    IReadOnlyList<TreeNode> GetLoadedChildren ()
+    {
+      if (IsInChildrenUpdateTransaction)
+        return _childrenBuilder;
+      else
+        return _children;
+    }
+
+    /// <summary>
+    /// Returns true if the tree node has a child update transaction in progress,
+    /// and the current thread is the one that created the transaction.
+    /// </summary>
+    bool IsInChildrenUpdateTransaction => _childrenBuilder != null && Context.IsCurrentThreadInTransaction;
+
+    ExtensionContextTransaction BeginContextTransaction (ExtensionContextTransaction currentTransaction, out bool dispose)
+    {
+      if (currentTransaction != null)
+      {
+        dispose = false;
+        return currentTransaction;
+      }
+      else if (IsInChildrenUpdateTransaction) {
+        dispose = false;
+        return _buildTransaction;
+      } else {
+        dispose = true;
+        return Context.BeginTransaction ();
+      }
+    }
+
+    public void BeginChildrenUpdateTransaction (ExtensionContextTransaction transaction)
+    {
+      // If a transaction already started, just reuse it
+      if (_buildTransaction != null)
+        return;
+
+      _childrenBuilder = _children.ToBuilder ();
+      this._buildTransaction = transaction;
+
+      transaction.RegisterChildrenUpdateTransaction (this);
+    }
+
+    internal void CommitChildrenUpdateTransaction ()
+    {
+      if (_buildTransaction == null)
+        throw new InvalidOperationException ("No transaction started");
+
+      _children = _childrenBuilder.ToImmutable ();
+
+      var transaction = _buildTransaction;
+
+      _childrenBuilder = null;
+      _buildTransaction = null;
+
+      transaction.ReportChildrenChanged (this);
+    }
+
+    public string GetPath ()
+    {
+      int num=0;
+      TreeNode node = this;
+      while (node != null) {
+        num++;
+        node = node._parent;
+      }
+
+      string[] ids = new string [num];
+
+      node = this;
+      while (node != null) {
+        ids [--num] = node._id;
+        node = node._parent;
+      }
+      return string.Join ("/", ids);
+    }
+
+    public void NotifyAddinLoaded (RuntimeAddin ad, bool recursive)
+    {
+      if (_extensionNode != null && _extensionNode.AddinId == ad.Addin.Id)
+        _extensionNode.NotifyAddinLoaded ();
+      if (recursive && _childrenFromExtensionsLoaded) {
+        foreach (TreeNode node in Children)
+          node.NotifyAddinLoaded (ad, true);
+      }
+    }
+
+    public ExtensionPoint FindLoadedExtensionPoint (string path)
+    {
+      if (path.StartsWith ("/"))
+        path = path.Substring (1);
+
+      string[] parts = path.Split ('/');
+      TreeNode curNode = this;
+
+      foreach (string part in parts) {
+        var node = curNode.GetChildNode (part);
+        if (node != null) {
+          curNode = node;
+          if (!curNode.ChildrenFromExtensionsLoaded)
+            return null;
+          if (curNode.ExtensionPoint != null)
+            return curNode.ExtensionPoint;
+          continue;
+        }
+        return null;
+      }
+      return null;
+    }
+
+    public void FindAddinNodes (string id, List<TreeNode> nodes)
+    {
+      if (id != null && _extensionPoint != null && _extensionPoint.RootAddin == id) {
+        // It is an extension point created by the add-in. All nodes below this
+        // extension point will be added to the list, even if they come from other add-ins.
+        id = null;
+      }
+
+      if (_childrenFromExtensionsLoaded) {
+        // Deep-first search, to make sure children are removed before the parent.
+        foreach (TreeNode node in Children)
+          node.FindAddinNodes (id, nodes);
+      }
+
+      if (id == null || AddinId == id)
+        nodes.Add (this);
+    }
+
+    public bool NotifyChildrenChanged ()
+    {
+      if (_extensionNode != null)
+        return _extensionNode.NotifyChildChanged ();
+      else
+        return false;
+    }
+
+    public void ResetCachedData (ExtensionContextTransaction transaction)
+    {
+      if (_extensionPoint != null) {
+        string aid = Addin.GetIdName (_extensionPoint.ParentAddinDescription.AddinId);
+        RuntimeAddin ad = addinEngine.GetAddin (transaction.GetAddinEngineTransaction(), aid);
+        if (ad != null)
+          _extensionPoint = ad.Addin.Description.ExtensionPoints [GetPath ()];
+      }
+      if (_childrenBuilder != null) {
+        foreach (TreeNode cn in _childrenBuilder)
+          cn.ResetCachedData (transaction);
+      }
+
+      foreach (TreeNode cn in _children)
+        cn.ResetCachedData (transaction);
+    }
+  }
 }

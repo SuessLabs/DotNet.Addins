@@ -23,10 +23,10 @@
 [Extension]
 class MyWritter: IWritter
 {
-	public string Write ()
-	{
-		return "hello";
-	}
+  public string Write ()
+  {
+    return "hello";
+  }
 }
 </code>
       </example>
@@ -38,7 +38,7 @@ The previous example class would be registered as an extension of the following 
 [TypeExtensionPoint]
 public interface IWritter
 {
-	string Write ();
+  string Write ();
 }
 </code>
       </example>
@@ -47,9 +47,9 @@ It would also be registered in an extension point declared in an .addin file wit
 </para>
       <example>
         <code lang="XML">
-	&lt;ExtensionPoint path = "/Writers"&gt;
-		&lt;ExtensionNode objectType="IWriter" /&gt;
-	&lt;/ExtensionPoint&gt;
+  &lt;ExtensionPoint path = "/Writers"&gt;
+    &lt;ExtensionNode objectType="IWriter" /&gt;
+  &lt;/ExtensionPoint&gt;
 </code>
       </example>
     </remarks>

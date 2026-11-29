@@ -29,88 +29,88 @@ using System;
 
 namespace Mono.Addins.Gui
 {
-	internal partial class ProgressDialog : Gtk.Dialog, IProgressStatus
-	{
-		bool cancelled;
-		bool hadError;
-		
-		readonly WeakReference<Gtk.Window> parent;
+  internal partial class ProgressDialog : Gtk.Dialog, IProgressStatus
+  {
+    bool _cancelled;
+    bool _hadError;
 
-		public ProgressDialog (Gtk.Window parent)
-		{
-			this.Build();
-			this.parent = new WeakReference<Gtk.Window> (parent);
-			Services.PlaceDialog (this, parent);
-		}
+    readonly WeakReference<Gtk.Window> _parent;
 
-		public bool IsCanceled {
-			get {
-				return cancelled;
-			}
-		}
+    public ProgressDialog (Gtk.Window parent)
+    {
+      this.Build();
+      this._parent = new WeakReference<Gtk.Window> (parent);
+      Services.PlaceDialog (this, parent);
+    }
 
-		public int LogLevel {
-			get {
-				return 1;
-			}
-		}
+    public bool IsCanceled {
+      get {
+        return _cancelled;
+      }
+    }
 
-		public bool HadError {
-			get {
-				return hadError;
-			}
-		}
-		
-		public void SetMessage (string msg)
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				labelMessage.Text = msg;
-			});
-		}
+    public int LogLevel {
+      get {
+        return 1;
+      }
+    }
 
-		public void SetProgress (double progress)
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				progressbar.Fraction = progress;
-			});
-		}
+    public bool HadError {
+      get {
+        return _hadError;
+      }
+    }
 
-		public void Log (string msg)
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				Gtk.TextIter it = textview.Buffer.EndIter;
-				textview.Buffer.Insert (ref it, msg + "\n");
-			});
-		}
+    public void SetMessage (string msg)
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        labelMessage.Text = msg;
+      });
+    }
 
-		public void ReportWarning (string message)
-		{
-			Log ("WARNING: " + message);
-		}
+    public void SetProgress (double progress)
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        progressbar.Fraction = progress;
+      });
+    }
 
-		public void ReportError (string message, Exception exception)
-		{
-			Log ("Error: " + message);
-			if (exception != null)
-				Log (exception.ToString ());
-			Gtk.Application.Invoke ((o, args) => {
-				if (parent.TryGetTarget (out var parentWindow))
-					Services.ShowError (exception, message, parentWindow, true);
-			});
-			hadError = true;
-		}
+    public void Log (string msg)
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        Gtk.TextIter it = textview.Buffer.EndIter;
+        textview.Buffer.Insert (ref it, msg + "\n");
+      });
+    }
 
-		public void Cancel ()
-		{
-			Gtk.Application.Invoke ((o, args) => {
-				cancelled = true;
-				buttonCancel.Sensitive = false;
-			});
-		}
+    public void ReportWarning (string message)
+    {
+      Log ("WARNING: " + message);
+    }
 
-		protected virtual void OnButtonCancelClicked (object sender, System.EventArgs e)
-		{
-			Cancel ();
-		}
-	}
+    public void ReportError (string message, Exception exception)
+    {
+      Log ("Error: " + message);
+      if (exception != null)
+        Log (exception.ToString ());
+      Gtk.Application.Invoke ((o, args) => {
+        if (_parent.TryGetTarget (out var parentWindow))
+          Services.ShowError (exception, message, parentWindow, true);
+      });
+      _hadError = true;
+    }
+
+    public void Cancel ()
+    {
+      Gtk.Application.Invoke ((o, args) => {
+        _cancelled = true;
+        buttonCancel.Sensitive = false;
+      });
+    }
+
+    protected virtual void OnButtonCancelClicked (object sender, System.EventArgs e)
+    {
+      Cancel ();
+    }
+  }
 }

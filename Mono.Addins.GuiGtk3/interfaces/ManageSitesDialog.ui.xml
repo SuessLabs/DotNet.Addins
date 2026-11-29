@@ -23,18 +23,18 @@
               <object class="GtkScrolledWindow" id="scrolledwindow17">
                 <property name="can_focus">True</property>
                 <child>
-                  <object class="GtkTreeView" id="repoTree">
+                  <object class="GtkTreeView" id="_repoTree">
                     <property name="can_focus">True</property>
                     <property name="headers_visible">False</property>
                     <child internal-child="selection">
                       <object class="GtkTreeSelection" id="treeview-selection1"/>
                     </child>
                   </object>
-	              <packing>
-	                <property name="expand">True</property>
-	                <property name="fill">True</property>
-	                <property name="position">0</property>
-	              </packing>
+                <packing>
+                  <property name="expand">True</property>
+                  <property name="fill">True</property>
+                  <property name="position">0</property>
+                </packing>
                 </child>
               </object>
               <packing>
@@ -49,7 +49,7 @@
                 <property name="orientation">vertical</property>
                 <property name="spacing">6</property>
                 <child>
-                  <object class="GtkButton" id="btnAdd">
+                  <object class="GtkButton" id="_btnAdd">
                     <property name="label">gtk-add</property>
                     <property name="can_focus">True</property>
                     <property name="receives_default">False</property>
@@ -62,7 +62,7 @@
                   </packing>
                 </child>
                 <child>
-                  <object class="GtkButton" id="btnRemove">
+                  <object class="GtkButton" id="_btnRemove">
                     <property name="label">gtk-delete</property>
                     <property name="can_focus">True</property>
                     <property name="receives_default">False</property>

@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -30,24 +30,24 @@ using System;
 
 namespace Mono.Addins.Localization
 {
-	/// <summary>
-	/// An add-in localizer.
-	/// </summary>
-	/// <remarks>
-	/// Add-in localizers which want to provide support for localization of plural forms
-	/// can additionally implement <see cref="Mono.Addins.Localization.IPluralAddinLocalizer"/>.
-	/// </remarks>
-	public interface IAddinLocalizer
-	{
-		/// <summary>
-		/// Gets a localized message.
-		/// </summary>
-		/// <returns>
-		/// The localized message.
-		/// </returns>
-		/// <param name='msgid'>
-		/// The message identifier. 
-		/// </param>
-		string GetString (string msgid);
-	}
+  /// <summary>
+  /// An add-in localizer.
+  /// </summary>
+  /// <remarks>
+  /// Add-in localizers which want to provide support for localization of plural forms
+  /// can additionally implement <see cref="Mono.Addins.Localization.IPluralAddinLocalizer"/>.
+  /// </remarks>
+  public interface IAddinLocalizer
+  {
+    /// <summary>
+    /// Gets a localized message.
+    /// </summary>
+    /// <returns>
+    /// The localized message.
+    /// </returns>
+    /// <param name='msgid'>
+    /// The message identifier.
+    /// </param>
+    string GetString (string msgid);
+  }
 }

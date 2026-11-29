@@ -213,13 +213,13 @@ The handler will be called for all nodes existing in the path at the moment of r
           <para>This method returns the extension node located at the provided path. For example, given the following extension point:</para>
           <example>
             <code lang="XML">
-	&lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
-		&lt;ItemSet id="File" _label="_File"&gt;
-			&lt;CommandItem id="NewFile" /&gt;
-			&lt;CommandItem id="NewProject" /&gt;
-		&lt;/ItemSet&gt;
-	&lt;/Extension&gt;
-	</code>
+  &lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
+    &lt;ItemSet id="File" _label="_File"&gt;
+      &lt;CommandItem id="NewFile" /&gt;
+      &lt;CommandItem id="NewProject" /&gt;
+    &lt;/ItemSet&gt;
+  &lt;/Extension&gt;
+  </code>
           </example>
           <para> The following calls are valid: </para>
           <example>
@@ -257,15 +257,15 @@ ExtensionNode node = AddinManager.GetExtensionNode ("/MonoDevelop/Workbench/Main
           <para>This method returns all nodes registered under the provided path. For example, given the following extension point:</para>
           <example>
             <code lang="XML">
-	&lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
-		&lt;ItemSet id="File" _label="_File"&gt;
-			&lt;CommandItem id="NewFile" /&gt;
-			&lt;CommandItem id="NewProject" /&gt;
-		&lt;/ItemSet&gt;
-		&lt;ItemSet id="Edit" _label="_Edit"/&gt;
-		&lt;ItemSet id="View" _label="_View"/&gt;
-	&lt;/Extension&gt;
-	</code>
+  &lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
+    &lt;ItemSet id="File" _label="_File"&gt;
+      &lt;CommandItem id="NewFile" /&gt;
+      &lt;CommandItem id="NewProject" /&gt;
+    &lt;/ItemSet&gt;
+    &lt;ItemSet id="Edit" _label="_Edit"/&gt;
+    &lt;ItemSet id="View" _label="_View"/&gt;
+  &lt;/Extension&gt;
+  </code>
           </example>
           <para> The following calls are valid: </para>
           <example>
@@ -273,12 +273,12 @@ ExtensionNode node = AddinManager.GetExtensionNode ("/MonoDevelop/Workbench/Main
 // The following call prints 'File', 'Edit' and 'View'
 ExtensionNodeList nodes = AddinManager.GetExtensionNodes ("/MonoDevelop/Workbench/MainMenu");
 foreach (ExtensionNode node in nodes)
-	Console.WriteLine (node.Id);
+  Console.WriteLine (node.Id);
 
 // The following call prints 'NewFile' and 'NewProject'
 nodes = AddinManager.GetExtensionNodes ("/MonoDevelop/Workbench/MainMenu/File");
 foreach (ExtensionNode node in nodes)
-	Console.WriteLine (node.Id);
+  Console.WriteLine (node.Id);
 </code>
           </example>
         </remarks>
@@ -348,7 +348,7 @@ are created by calling <see cref="M:Mono.Addins.TypeExtensionNode.GetInstance()"
 [TypeExtensionPoint]
 public interface ICommand
 {
-	void Run ();
+  void Run ();
 }
   </code>
           </example>
@@ -357,7 +357,7 @@ public interface ICommand
           <example>
             <code lang="C#">
 foreach (ICommand cmd in AddinManager.GetExtensionObjects (typeof(ICommand)))
-	cmd.Run ();
+  cmd.Run ();
   </code>
           </example>
           <para>The returned array is composed by all objects created by calling the <see cref="M:Mono.Addins.TypeExtensionNode.GetInstance(System.Type)" /> method for each node.</para>
@@ -436,7 +436,7 @@ A <see cref="T:System.InvalidOperationException" /> exception is thrown if one o
 [TypeExtensionPoint]
 public interface ICommand
 {
-	void Run ();
+  void Run ();
 }
   </code>
           </example>
@@ -445,7 +445,7 @@ public interface ICommand
           <example>
             <code lang="C#">
 foreach (ICommand cmd in AddinManager.GetExtensionObjects (typeof(ICommand)))
-	cmd.Run ();
+  cmd.Run ();
   </code>
           </example>
           <para>The returned array is composed by all objects created by calling the <see cref="M:Mono.Addins.TypeExtensionNode.CreateInstance(System.Type)" /> method for each node (or <see cref="M:Mono.Addins.TypeExtensionNode.GetInstance(System.Type)" /> if reuseCachedInstance is set to true).</para>

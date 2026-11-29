@@ -1,5 +1,5 @@
-<Type Name="NodeElement" FullName="Mono.Addins.NodeElement">
-  <TypeSignature Language="C#" Value="public interface NodeElement" />
+<Type Name="INodeElement" FullName="Mono.Addins.INodeElement">
+  <TypeSignature Language="C#" Value="public interface INodeElement" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -27,13 +27,13 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="ChildNodes">
-      <MemberSignature Language="C#" Value="public Mono.Addins.NodeElementCollection ChildNodes { get; }" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.INodeElementCollection ChildNodes { get; }" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.NodeElementCollection</ReturnType>
+        <ReturnType>Mono.Addins.INodeElementCollection</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>To be added.</summary>

@@ -18,25 +18,25 @@
         <code lang="C#">
 public class FileTemplateNode: ExtensionNode
 {
-	// Will match elements like &lt;FileTemplate resource-name="blah" /&gt;
-	// The true parameter specifies that the attribute is required
-	[NodeAttribute ("resource-name", true, Description="Name of the resource where the template is stored.")]
-	string resource;
-	
-	[NodeAttribute]
-	string name;
-	
-	public string Name {
-		get { return name != null ? name : Id; }
-	}
-		
-	public virtual string GetContent ()
-	{
-		using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
-			return sr.ReadToEnd (); 
-		}
-	}
-	
+  // Will match elements like &lt;FileTemplate resource-name="blah" /&gt;
+  // The true parameter specifies that the attribute is required
+  [NodeAttribute ("resource-name", true, Description="Name of the resource where the template is stored.")]
+  string resource;
+
+  [NodeAttribute]
+  string name;
+
+  public string Name {
+    get { return name != null ? name : Id; }
+  }
+
+  public virtual string GetContent ()
+  {
+    using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
+      return sr.ReadToEnd ();
+    }
+  }
+
 }  </code>
       </example>
       <para>
@@ -48,25 +48,25 @@ If an <see cref="T:Mono.Addins.ExtensionNode" /> subclass overrides the <see cre
 [NodeAttribute ("resource-name", typeof(string), true, Description="Name of the resource where the template is stored.")]
 public class FileTemplateNode: ExtensionNode
 {
-	string resource;
-	string name;
-	
-	public string Name {
-		get { return name != null ? name : Id; }
-	}
+  string resource;
+  string name;
 
-	public virtual string GetContent ()
-	{
-		using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
-			return sr.ReadToEnd (); 
-		}
-	}
+  public string Name {
+    get { return name != null ? name : Id; }
+  }
 
-	protected override void Read (NodeElement elem)
-	{
-		resource = elem.GetAttribute ("resource-name");
-		name = elem.GetAttribute ("name");
-	}
+  public virtual string GetContent ()
+  {
+    using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
+      return sr.ReadToEnd ();
+    }
+  }
+
+  protected override void Read (INodeElement elem)
+  {
+    resource = elem.GetAttribute ("resource-name");
+    name = elem.GetAttribute ("name");
+  }
 }
   </code>
       </example>

@@ -1,5 +1,5 @@
-<Type Name="AddinRepository" FullName="Mono.Addins.Setup.AddinRepository">
-  <TypeSignature Language="C#" Value="public interface AddinRepository" />
+<Type Name="IAddinRepository" FullName="Mono.Addins.Setup.IAddinRepository">
+  <TypeSignature Language="C#" Value="public interface IAddinRepository" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins.Setup</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>

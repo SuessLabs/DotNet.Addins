@@ -34,10 +34,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableAddin">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableAddin (string id, string version);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableAddin (string id, string version);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="id" Type="System.String" />
@@ -55,10 +55,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableAddin">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableAddin (string repositoryUrl, string id, string version);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableAddin (string repositoryUrl, string id, string version);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="repositoryUrl" Type="System.String" />
@@ -78,10 +78,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableAddins">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableAddins ();" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableAddins ();" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters />
       <Docs>
@@ -94,10 +94,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableAddins">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableAddins (string repositoryUrl);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableAddins (string repositoryUrl);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="repositoryUrl" Type="System.String" />
@@ -113,10 +113,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableUpdates">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableUpdates ();" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableUpdates ();" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters />
       <Docs>
@@ -129,10 +129,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableUpdates">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableUpdates (string repositoryUrl);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableUpdates (string repositoryUrl);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="repositoryUrl" Type="System.String" />
@@ -148,10 +148,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableUpdates">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableUpdates (string id, string version);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableUpdates (string id, string version);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="id" Type="System.String" />
@@ -169,10 +169,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAvailableUpdates">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepositoryEntry[] GetAvailableUpdates (string repositoryUrl, string id, string version);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepositoryEntry[] GetAvailableUpdates (string repositoryUrl, string id, string version);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepositoryEntry[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepositoryEntry[]</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="repositoryUrl" Type="System.String" />
@@ -192,10 +192,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetRepositories">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepository[] GetRepositories ();" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepository[] GetRepositories ();" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepository[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepository[]</ReturnType>
       </ReturnValue>
       <Parameters />
       <Docs>
@@ -208,10 +208,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="RegisterRepository">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepository RegisterRepository (Mono.Addins.IProgressStatus monitor, string url);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepository RegisterRepository (Mono.Addins.IProgressStatus monitor, string url);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepository</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepository</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="monitor" Type="Mono.Addins.IProgressStatus" />
@@ -229,13 +229,13 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="RegisterRepository">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinRepository RegisterRepository (Mono.Addins.IProgressStatus monitor, string url, bool updateNow);" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinRepository RegisterRepository (Mono.Addins.IProgressStatus monitor, string url, bool updateNow);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinRepository</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinRepository</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="monitor" Type="Mono.Addins.IProgressStatus" />

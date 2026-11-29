@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -34,31 +34,31 @@ using System.Xml.Serialization;
 
 namespace Mono.Addins.Setup
 {
-	internal class AddinSystemConfiguration
-	{
-		ArrayList repositories = new ArrayList ();
-		int repositoryIdCount = 0;
-		StringCollection disabledAddins = new StringCollection ();
-		StringCollection addinPaths = new StringCollection ();
-		
-		[XmlArrayItem ("Repository", typeof(RepositoryRecord))]
-		public ArrayList Repositories {
-			get { return repositories; }
-		}
-		
-		public int RepositoryIdCount {
-			get { return repositoryIdCount; }
-			set { repositoryIdCount = value; }
-		}
-		
-		[XmlArrayItem ("Addin")]
-		public StringCollection DisabledAddins {
-			get { return disabledAddins; }
-		}
-		
-		[XmlArrayItem ("Addin")]
-		public StringCollection AddinPaths {
-			get { return addinPaths; }
-		}
-	}
+  internal class AddinSystemConfiguration
+  {
+    ArrayList _repositories = new ArrayList ();
+    int _repositoryIdCount = 0;
+    StringCollection _disabledAddins = new StringCollection ();
+    StringCollection _addinPaths = new StringCollection ();
+
+    [XmlArrayItem ("Repository", typeof(RepositoryRecord))]
+    public ArrayList Repositories {
+      get { return _repositories; }
+    }
+
+    public int RepositoryIdCount {
+      get { return _repositoryIdCount; }
+      set { _repositoryIdCount = value; }
+    }
+
+    [XmlArrayItem ("Addin")]
+    public StringCollection DisabledAddins {
+      get { return _disabledAddins; }
+    }
+
+    [XmlArrayItem ("Addin")]
+    public StringCollection AddinPaths {
+      get { return _addinPaths; }
+    }
+  }
 }

@@ -1,5 +1,5 @@
 <Type Name="ExtensionNodeDescriptionCollection" FullName="Mono.Addins.Description.ExtensionNodeDescriptionCollection">
-  <TypeSignature Language="C#" Value="public class ExtensionNodeDescriptionCollection : Mono.Addins.Description.ObjectDescriptionCollection, Mono.Addins.NodeElementCollection" />
+  <TypeSignature Language="C#" Value="public class ExtensionNodeDescriptionCollection : Mono.Addins.Description.ObjectDescriptionCollection, Mono.Addins.INodeElementCollection" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -10,7 +10,7 @@
   </Base>
   <Interfaces>
     <Interface>
-      <InterfaceName>Mono.Addins.NodeElementCollection</InterfaceName>
+      <InterfaceName>Mono.Addins.INodeElementCollection</InterfaceName>
     </Interface>
   </Interfaces>
   <Docs>
@@ -68,14 +68,14 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
-    <Member MemberName="Mono.Addins.NodeElementCollection.Item">
-      <MemberSignature Language="C#" Value="Mono.Addins.NodeElement Mono.Addins.NodeElementCollection.Item[int n] { get; }" />
+    <Member MemberName="Mono.Addins.INodeElementCollection.Item">
+      <MemberSignature Language="C#" Value="Mono.Addins.INodeElement Mono.Addins.INodeElementCollection.Item[int n] { get; }" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.NodeElement</ReturnType>
+        <ReturnType>Mono.Addins.INodeElement</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="n" Type="System.Int32" />

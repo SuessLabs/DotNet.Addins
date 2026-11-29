@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -30,32 +30,32 @@ using System;
 
 namespace Mono.Addins.Setup
 {
-	/// <summary>
-	/// An installation exception
-	/// </summary>
-	public class InstallException: Exception
-	{
-		/// <summary>
-		/// Initializes the exception
-		/// </summary>
-		/// <param name="msg">
-		/// Error message
-		/// </param>
-		public InstallException (string msg): base (msg)
-		{
-		}
-		
-		/// <summary>
-		/// Initializes the exception
-		/// </summary>
-		/// <param name="msg">
-		/// Error message
-		/// </param>
-		/// <param name="ex">
-		/// Inner exception
-		/// </param>
-		public InstallException (string msg, Exception ex): base (msg, ex)
-		{
-		}
-	}
+  /// <summary>
+  /// An installation exception
+  /// </summary>
+  public class InstallException: Exception
+  {
+    /// <summary>
+    /// Initializes the exception
+    /// </summary>
+    /// <param name="msg">
+    /// Error message
+    /// </param>
+    public InstallException (string msg): base (msg)
+    {
+    }
+
+    /// <summary>
+    /// Initializes the exception
+    /// </summary>
+    /// <param name="msg">
+    /// Error message
+    /// </param>
+    /// <param name="ex">
+    /// Inner exception
+    /// </param>
+    public InstallException (string msg, Exception ex): base (msg, ex)
+    {
+    }
+  }
 }

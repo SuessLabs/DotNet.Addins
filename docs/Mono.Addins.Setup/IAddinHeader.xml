@@ -1,5 +1,5 @@
-<Type Name="AddinHeader" FullName="Mono.Addins.Setup.AddinHeader">
-  <TypeSignature Language="C#" Value="public interface AddinHeader" />
+<Type Name="IAddinHeader" FullName="Mono.Addins.Setup.IAddinHeader">
+  <TypeSignature Language="C#" Value="public interface IAddinHeader" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins.Setup</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
@@ -57,13 +57,13 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="CompareVersionTo">
-      <MemberSignature Language="C#" Value="public int CompareVersionTo (Mono.Addins.Setup.AddinHeader other);" />
+      <MemberSignature Language="C#" Value="public int CompareVersionTo (Mono.Addins.Setup.IAddinHeader other);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
         <ReturnType>System.Int32</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="other" Type="Mono.Addins.Setup.AddinHeader" />
+        <Parameter Name="other" Type="Mono.Addins.Setup.IAddinHeader" />
       </Parameters>
       <Docs>
         <param name="other">To be added.</param>

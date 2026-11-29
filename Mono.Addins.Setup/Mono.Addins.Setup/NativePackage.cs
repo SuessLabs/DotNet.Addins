@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,43 +31,43 @@ using Mono.Addins.Description;
 
 namespace Mono.Addins.Setup
 {
-	internal class NativePackage: Package
-	{
-		public override string Name {
-			get { return "Native package"; }
-		}
-		
-		internal override void PrepareInstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override void CommitInstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override void RollbackInstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override void Resolve (IProgressMonitor monitor, AddinStore service, PackageCollection toInstall, PackageCollection toUninstall, PackageCollection required, DependencyCollection unresolved)
-		{
-		}
-		
-		internal override void PrepareUninstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override void CommitUninstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override void RollbackUninstall (IProgressMonitor monitor, AddinStore service)
-		{
-		}
-		
-		internal override bool IsUpgradeOf (Package p)
-		{
-			return false;
-		}
-	}
+  internal class NativePackage: Package
+  {
+    public override string Name {
+      get { return "Native package"; }
+    }
+
+    internal override void PrepareInstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override void CommitInstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override void RollbackInstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override void Resolve (IProgressMonitor monitor, AddinStore service, PackageCollection toInstall, PackageCollection toUninstall, PackageCollection required, DependencyCollection unresolved)
+    {
+    }
+
+    internal override void PrepareUninstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override void CommitUninstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override void RollbackUninstall (IProgressMonitor monitor, AddinStore service)
+    {
+    }
+
+    internal override bool IsUpgradeOf (Package p)
+    {
+      return false;
+    }
+  }
 }

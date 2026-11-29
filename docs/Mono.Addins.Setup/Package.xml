@@ -34,13 +34,13 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="FromRepository">
-      <MemberSignature Language="C#" Value="public static Mono.Addins.Setup.Package FromRepository (Mono.Addins.Setup.AddinRepositoryEntry repAddin);" />
+      <MemberSignature Language="C#" Value="public static Mono.Addins.Setup.Package FromRepository (Mono.Addins.Setup.IAddinRepositoryEntry repAddin);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
         <ReturnType>Mono.Addins.Setup.Package</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="repAddin" Type="Mono.Addins.Setup.AddinRepositoryEntry" />
+        <Parameter Name="repAddin" Type="Mono.Addins.Setup.IAddinRepositoryEntry" />
       </Parameters>
       <Docs>
         <param name="repAddin">To be added.</param>

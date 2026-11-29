@@ -4,7 +4,7 @@
 // Author:
 //   Lluis Sanchez Gual
 //   Robert Nordan <rpvn@robpvn.net> (Ported to GTK#3)
-// 
+//
 // Copyright (c) 2007 Novell, Inc (http://www.novell.com)
 // Copyright (c) 2013 Robert Nordan
 //
@@ -15,10 +15,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -35,101 +35,101 @@ using UI = Gtk.Builder.ObjectAttribute;
 
 namespace Mono.Addins.GuiGtk3
 {
-	class NewSiteDialog : Dialog
-	{
-		//From UI File
-		[UI] Entry pathEntry;
-		[UI] Entry urlText;
-		[UI] RadioButton btnOnlineRep;
-		[UI] RadioButton btnLocalRep;
-		[UI] Button buttonBrowse;
-		[UI] Button btnOk;
+  class NewSiteDialog : Dialog
+  {
+    //From UI File
+    [UI] Entry _pathEntry;
+    [UI] Entry _urlText;
+    [UI] RadioButton _btnOnlineRep;
+    [UI] RadioButton _btnLocalRep;
+    [UI] Button _buttonBrowse;
+    [UI] Button _btnOk;
 
-		public NewSiteDialog (Builder builder, IntPtr handle): base (handle)
-		{
-			builder.Autoconnect (this);
-//			TransientFor = parent;
-//			Services.PlaceDialog (this, parent);
-			pathEntry.Sensitive = false;
-			CheckValues ();
+    public NewSiteDialog (Builder builder, IntPtr handle): base (handle)
+    {
+      builder.Autoconnect (this);
+//      TransientFor = parent;
+//      Services.PlaceDialog (this, parent);
+      _pathEntry.Sensitive = false;
+      CheckValues ();
 
-			//Wire buttons
-			buttonBrowse.Clicked += OnButtonBrowseClicked;
-			pathEntry.Changed += OnPathEntryChanged;
-			urlText.Changed += OnUrlTextChanged;
+      //Wire buttons
+      _buttonBrowse.Clicked += OnButtonBrowseClicked;
+      _pathEntry.Changed += OnPathEntryChanged;
+      _urlText.Changed += OnUrlTextChanged;
 
-			ShowAll ();
-		}
-		
-//		public override void Dispose ()
-//		{
-//			base.Dispose ();
-//			Destroy ();
-//		}
-		
-		public string Url {
-			get {
-				if (btnOnlineRep.Active)
-					return urlText.Text;
-				else if (pathEntry.Text.Length > 0)
-					return "file://" + pathEntry.Text;
-				else
-					return string.Empty;
-			}
-		}
-		
-		void CheckValues ()
-		{
-			btnOk.Sensitive = (Url != "");
-		}
-		
-		public new bool Run ()
-		{
-			ShowAll ();
-			return ((ResponseType) base.Run ()) == ResponseType.Ok;
-		}
-		
-		protected void OnClose (object sender, EventArgs args)
-		{
-			Destroy ();
-		}
-		
-		protected void OnOptionClicked (object sender, EventArgs e)
-		{
-			if (btnOnlineRep.Active) {
-				urlText.Sensitive = true;
-				pathEntry.Sensitive = false;
-			} else {
-				urlText.Sensitive = false;
-				pathEntry.Sensitive = true;
-			}
-			CheckValues ();
-		}
+      ShowAll ();
+    }
 
-		protected virtual void OnButtonBrowseClicked(object sender, System.EventArgs e)
-		{
-			FileChooserDialog dlg = new FileChooserDialog ("Select Folder", this, FileChooserAction.SelectFolder);
-			try {
-				dlg.AddButton (Gtk.Stock.Cancel, Gtk.ResponseType.Cancel);
-				dlg.AddButton (Gtk.Stock.Open, Gtk.ResponseType.Ok);
-				
-				dlg.SetFilename (Environment.GetFolderPath (Environment.SpecialFolder.UserProfile));
-				if (dlg.Run () == (int) ResponseType.Ok) {
-					pathEntry.Text = dlg.Filename;
-				}
-			} finally {
-				dlg.Destroy ();
-			}
-		}
+//    public override void Dispose ()
+//    {
+//      base.Dispose ();
+//      Destroy ();
+//    }
 
-		protected virtual void OnPathEntryChanged(object sender, System.EventArgs e)
-		{
-			CheckValues ();
-		}
+    public string Url {
+      get {
+        if (_btnOnlineRep.Active)
+          return _urlText.Text;
+        else if (_pathEntry.Text.Length > 0)
+          return "file://" + _pathEntry.Text;
+        else
+          return string.Empty;
+      }
+    }
 
-		protected virtual void OnUrlTextChanged (object sender, System.EventArgs e)
-		{
-			CheckValues ();
-		}
-	}
+    void CheckValues ()
+    {
+      _btnOk.Sensitive = (Url != "");
+    }
+
+    public new bool Run ()
+    {
+      ShowAll ();
+      return ((ResponseType) base.Run ()) == ResponseType.Ok;
+    }
+
+    protected void OnClose (object sender, EventArgs args)
+    {
+      Destroy ();
+    }
+
+    protected void OnOptionClicked (object sender, EventArgs e)
+    {
+      if (_btnOnlineRep.Active) {
+        _urlText.Sensitive = true;
+        _pathEntry.Sensitive = false;
+      } else {
+        _urlText.Sensitive = false;
+        _pathEntry.Sensitive = true;
+      }
+      CheckValues ();
+    }
+
+    protected virtual void OnButtonBrowseClicked(object sender, System.EventArgs e)
+    {
+      FileChooserDialog dlg = new FileChooserDialog ("Select Folder", this, FileChooserAction.SelectFolder);
+      try {
+        dlg.AddButton (Gtk.Stock.Cancel, Gtk.ResponseType.Cancel);
+        dlg.AddButton (Gtk.Stock.Open, Gtk.ResponseType.Ok);
+
+        dlg.SetFilename (Environment.GetFolderPath (Environment.SpecialFolder.UserProfile));
+        if (dlg.Run () == (int) ResponseType.Ok) {
+          _pathEntry.Text = dlg.Filename;
+        }
+      } finally {
+        dlg.Destroy ();
+      }
+    }
+
+    protected virtual void OnPathEntryChanged(object sender, System.EventArgs e)
+    {
+      CheckValues ();
+    }
+
+    protected virtual void OnUrlTextChanged (object sender, System.EventArgs e)
+    {
+      CheckValues ();
+    }
+  }
 }

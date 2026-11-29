@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -33,119 +33,119 @@ using System.Text;
 
 namespace Mono.Addins.Setup.ProgressMonitoring
 {
-	internal class ProgressStatusMonitor: MarshalByRefObject, IProgressMonitor
-	{
-		IProgressStatus status;
-		LogTextWriter logger;
-		ProgressTracker tracker = new ProgressTracker ();
-		StringBuilder logBuffer = new StringBuilder ();
-		
-		public ProgressStatusMonitor (IProgressStatus status)
-		{
-			this.status = status;
-			logger = new LogTextWriter ();
-			logger.TextWritten += new LogTextEventHandler (WriteLog);
-		}
-		
-		public static IProgressMonitor GetProgressMonitor (IProgressStatus status)
-		{
-			if (status == null)
-				return new NullProgressMonitor ();
-			else
-				return new ProgressStatusMonitor (status);
-		}
-		
-		public void BeginTask (string name, int totalWork)
-		{
-			FlushLog ();
-			tracker.BeginTask (name, totalWork);
-			status.SetMessage (tracker.CurrentTask);
-			status.SetProgress (tracker.GlobalWork);
-		}
-		
-		public void BeginStepTask (string name, int totalWork, int stepSize)
-		{
-			FlushLog ();
-			tracker.BeginStepTask (name, totalWork, stepSize);
-			status.SetMessage (tracker.CurrentTask);
-			status.SetProgress (tracker.GlobalWork);
-		}
-		
-		public void Step (int work)
-		{
-			FlushLog ();
-			tracker.Step (work);
-			status.SetProgress (tracker.GlobalWork);
-		}
-		
-		public void EndTask ()
-		{
-			FlushLog ();
-			tracker.EndTask ();
-			status.SetMessage (tracker.CurrentTask);
-			status.SetProgress (tracker.GlobalWork);
-		}
-		
-		void WriteLog (string text)
-		{
-			int pi = 0;
-			int i = text.IndexOf ('\n');
-			while (i != -1) {
-				string line = text.Substring (pi, i - pi);
-				if (logBuffer.Length > 0) {
-					logBuffer.Append (line);
-					status.Log (logBuffer.ToString ());
-					logBuffer.Clear ();
-				} else {
-					status.Log (line);
-				}
-				pi = i + 1;
-				i = text.IndexOf ('\n', pi);
-			}
-			logBuffer.Append (text, pi, text.Length - pi);
-		}
-		
-		public TextWriter Log {
-			get { return logger; }
-		}
-		
-		public void ReportWarning (string message)
-		{
-			FlushLog ();
-			status.ReportWarning (message);
-		}
-		
-		public void ReportError (string message, Exception ex)
-		{
-			FlushLog ();
-			status.ReportError (message, ex);
-		}
-		
-		public bool IsCancelRequested { 
-			get { return status.IsCanceled; }
-		}
-		
-		public void Cancel ()
-		{
-			FlushLog ();
-			status.Cancel ();
-		}
-		
-		public int LogLevel {
-			get { return status.LogLevel; }
-		}
+  internal class ProgressStatusMonitor: MarshalByRefObject, IProgressMonitor
+  {
+    IProgressStatus _status;
+    LogTextWriter _logger;
+    ProgressTracker _tracker = new ProgressTracker ();
+    StringBuilder _logBuffer = new StringBuilder ();
 
-		void FlushLog ()
-		{
-			if (logBuffer.Length > 0) {
-				status.Log (logBuffer.ToString ());
-				logBuffer.Clear ();
-			}
-		}
-		
-		public void Dispose ()
-		{
-			FlushLog ();
-		}
-	}
+    public ProgressStatusMonitor (IProgressStatus status)
+    {
+      this._status = status;
+      _logger = new LogTextWriter ();
+      _logger.TextWritten += new LogTextEventHandler (WriteLog);
+    }
+
+    public static IProgressMonitor GetProgressMonitor (IProgressStatus status)
+    {
+      if (status == null)
+        return new NullProgressMonitor ();
+      else
+        return new ProgressStatusMonitor (status);
+    }
+
+    public void BeginTask (string name, int totalWork)
+    {
+      FlushLog ();
+      _tracker.BeginTask (name, totalWork);
+      _status.SetMessage (_tracker.CurrentTask);
+      _status.SetProgress (_tracker.GlobalWork);
+    }
+
+    public void BeginStepTask (string name, int totalWork, int stepSize)
+    {
+      FlushLog ();
+      _tracker.BeginStepTask (name, totalWork, stepSize);
+      _status.SetMessage (_tracker.CurrentTask);
+      _status.SetProgress (_tracker.GlobalWork);
+    }
+
+    public void Step (int work)
+    {
+      FlushLog ();
+      _tracker.Step (work);
+      _status.SetProgress (_tracker.GlobalWork);
+    }
+
+    public void EndTask ()
+    {
+      FlushLog ();
+      _tracker.EndTask ();
+      _status.SetMessage (_tracker.CurrentTask);
+      _status.SetProgress (_tracker.GlobalWork);
+    }
+
+    void WriteLog (string text)
+    {
+      int pi = 0;
+      int i = text.IndexOf ('\n');
+      while (i != -1) {
+        string line = text.Substring (pi, i - pi);
+        if (_logBuffer.Length > 0) {
+          _logBuffer.Append (line);
+          _status.Log (_logBuffer.ToString ());
+          _logBuffer.Clear ();
+        } else {
+          _status.Log (line);
+        }
+        pi = i + 1;
+        i = text.IndexOf ('\n', pi);
+      }
+      _logBuffer.Append (text, pi, text.Length - pi);
+    }
+
+    public TextWriter Log {
+      get { return _logger; }
+    }
+
+    public void ReportWarning (string message)
+    {
+      FlushLog ();
+      _status.ReportWarning (message);
+    }
+
+    public void ReportError (string message, Exception ex)
+    {
+      FlushLog ();
+      _status.ReportError (message, ex);
+    }
+
+    public bool IsCancelRequested {
+      get { return _status.IsCanceled; }
+    }
+
+    public void Cancel ()
+    {
+      FlushLog ();
+      _status.Cancel ();
+    }
+
+    public int LogLevel {
+      get { return _status.LogLevel; }
+    }
+
+    void FlushLog ()
+    {
+      if (_logBuffer.Length > 0) {
+        _status.Log (_logBuffer.ToString ());
+        _logBuffer.Clear ();
+      }
+    }
+
+    public void Dispose ()
+    {
+      FlushLog ();
+    }
+  }
 }

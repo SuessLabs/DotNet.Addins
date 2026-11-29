@@ -105,10 +105,10 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="GetAddinHeader">
-      <MemberSignature Language="C#" Value="public static Mono.Addins.Setup.AddinHeader GetAddinHeader (Mono.Addins.Addin addin);" />
+      <MemberSignature Language="C#" Value="public static Mono.Addins.Setup.IAddinHeader GetAddinHeader (Mono.Addins.Addin addin);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinHeader</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinHeader</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="addin" Type="Mono.Addins.Addin" />
@@ -164,14 +164,14 @@
       </Docs>
     </Member>
     <Member MemberName="Install">
-      <MemberSignature Language="C#" Value="public bool Install (Mono.Addins.IProgressStatus statusMonitor, Mono.Addins.Setup.AddinRepositoryEntry[] addins);" />
+      <MemberSignature Language="C#" Value="public bool Install (Mono.Addins.IProgressStatus statusMonitor, Mono.Addins.Setup.IAddinRepositoryEntry[] addins);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
         <ReturnType>System.Boolean</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="statusMonitor" Type="Mono.Addins.IProgressStatus" />
-        <Parameter Name="addins" Type="Mono.Addins.Setup.AddinRepositoryEntry[]">
+        <Parameter Name="addins" Type="Mono.Addins.Setup.IAddinRepositoryEntry[]">
           <Attributes>
             <Attribute>
               <AttributeName>System.ParamArray</AttributeName>
@@ -309,7 +309,7 @@
       </AssemblyInfo>
     </Member>
     <Member MemberName="ResolveDependencies">
-      <MemberSignature Language="C#" Value="public bool ResolveDependencies (Mono.Addins.IProgressStatus statusMonitor, Mono.Addins.Setup.AddinRepositoryEntry[] addins, out Mono.Addins.Setup.PackageCollection resolved, out Mono.Addins.Setup.PackageCollection toUninstall, out Mono.Addins.Description.DependencyCollection unresolved);" />
+      <MemberSignature Language="C#" Value="public bool ResolveDependencies (Mono.Addins.IProgressStatus statusMonitor, Mono.Addins.Setup.IAddinRepositoryEntry[] addins, out Mono.Addins.Setup.PackageCollection resolved, out Mono.Addins.Setup.PackageCollection toUninstall, out Mono.Addins.Description.DependencyCollection unresolved);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -319,7 +319,7 @@
       </ReturnValue>
       <Parameters>
         <Parameter Name="statusMonitor" Type="Mono.Addins.IProgressStatus" />
-        <Parameter Name="addins" Type="Mono.Addins.Setup.AddinRepositoryEntry[]" />
+        <Parameter Name="addins" Type="Mono.Addins.Setup.IAddinRepositoryEntry[]" />
         <Parameter Name="resolved" Type="Mono.Addins.Setup.PackageCollection&amp;" RefType="out" />
         <Parameter Name="toUninstall" Type="Mono.Addins.Setup.PackageCollection&amp;" RefType="out" />
         <Parameter Name="unresolved" Type="Mono.Addins.Description.DependencyCollection&amp;" RefType="out" />

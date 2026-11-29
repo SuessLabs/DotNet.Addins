@@ -30,10 +30,10 @@ would be equivalent to the following manifest declaration:
 </para>
       <example>
         <code lang="XML">
-	&lt;ExtensionPoint path = "/SimpleApp/Writers"&gt;
-		&lt;Description&gt;Writer classes&lt;/Description&gt;
-		&lt;ExtensionNode id = "Writer" /&gt;
-	&lt;/ExtensionPoint&gt;
+  &lt;ExtensionPoint path = "/SimpleApp/Writers"&gt;
+    &lt;Description&gt;Writer classes&lt;/Description&gt;
+    &lt;ExtensionNode id = "Writer" /&gt;
+  &lt;/ExtensionPoint&gt;
   </code>
       </example>
     </remarks>

@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,33 +31,33 @@ using System;
 
 namespace Mono.Addins.Description
 {
-	/// <summary>
-	/// A collection of condition types
-	/// </summary>
-	public class ConditionTypeDescriptionCollection: ObjectDescriptionCollection<ConditionTypeDescription>
-	{
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Mono.Addins.Description.ConditionTypeDescriptionCollection"/> class.
-		/// </summary>
-		public ConditionTypeDescriptionCollection ()
-		{
-		}
-		
-		internal ConditionTypeDescriptionCollection (object owner): base (owner)
-		{
-		}
-		
-		/// <summary>
-		/// Gets the <see cref="Mono.Addins.Description.ConditionTypeDescription"/> at the specified index.
-		/// </summary>
-		/// <param name='n'>
-		/// Index.
-		/// </param>
-		/// <returns>
-		/// The condition.
-		/// </returns>
-		public ConditionTypeDescription this [int n] {
-			get { return (ConditionTypeDescription) List [n]; }
-		}
-	}
+  /// <summary>
+  /// A collection of condition types
+  /// </summary>
+  public class ConditionTypeDescriptionCollection: ObjectDescriptionCollection<ConditionTypeDescription>
+  {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ConditionTypeDescriptionCollection"/> class.
+    /// </summary>
+    public ConditionTypeDescriptionCollection ()
+    {
+    }
+
+    internal ConditionTypeDescriptionCollection (object owner): base (owner)
+    {
+    }
+
+    /// <summary>
+    /// Gets the <see cref="Mono.Addins.Description.ConditionTypeDescription"/> at the specified index.
+    /// </summary>
+    /// <param name='n'>
+    /// Index.
+    /// </param>
+    /// <returns>
+    /// The condition.
+    /// </returns>
+    public ConditionTypeDescription this [int n] {
+      get { return (ConditionTypeDescription) List [n]; }
+    }
+  }
 }

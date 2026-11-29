@@ -3,7 +3,7 @@
 // Author:
 //   Lluis Sanchez Gual <lluis@novell.com>
 //   Robert Nordan <rpvn@robpvn.net> (Ported to GTK#3)
-// 
+//
 // Copyright (c) 2007 Novell, Inc (http://www.novell.com)
 // Copyright (c) 2013 Robert Nordan
 //
@@ -33,91 +33,91 @@ using UI = Gtk.Builder.ObjectAttribute;
 
 namespace Mono.Addins.GuiGtk3
 {
-	internal class ProgressDialog : Gtk.Dialog, IProgressStatus
-	{
-		//From UI file
-		[UI] Label labelMessage;
-		[UI] ProgressBar progressbar;
-		[UI] TextView textview;
-		[UI] Button buttonCancel;
+  internal class ProgressDialog : Gtk.Dialog, IProgressStatus
+  {
+    //From UI file
+    [UI] Label _labelMessage;
+    [UI] ProgressBar _progressbar;
+    [UI] TextView _textview;
+    [UI] Button _buttonCancel;
 
-		bool cancelled;
-		bool hadError;
-		
-		public ProgressDialog (Builder builder, IntPtr handle): base (handle)
-		{
-			builder.Autoconnect (this);
-//			Services.PlaceDialog (this, parent);
-			ShowAll ();
-		}
+    bool _cancelled;
+    bool _hadError;
 
-		public bool IsCanceled {
-			get {
-				return cancelled;
-			}
-		}
+    public ProgressDialog (Builder builder, IntPtr handle): base (handle)
+    {
+      builder.Autoconnect (this);
+//      Services.PlaceDialog (this, parent);
+      ShowAll ();
+    }
 
-		public int LogLevel {
-			get {
-				return 1;
-			}
-		}
+    public bool IsCanceled {
+      get {
+        return _cancelled;
+      }
+    }
 
-		public bool HadError {
-			get {
-				return hadError;
-			}
-		}
-		
-		public void SetMessage (string msg)
-		{
-			Gtk.Application.Invoke (delegate {
-				labelMessage.Text = msg;
-			});
-		}
+    public int LogLevel {
+      get {
+        return 1;
+      }
+    }
 
-		public void SetProgress (double progress)
-		{
-			Gtk.Application.Invoke (delegate {
-				progressbar.Fraction = progress;
-			});
-		}
+    public bool HadError {
+      get {
+        return _hadError;
+      }
+    }
 
-		public void Log (string msg)
-		{
-			Gtk.Application.Invoke (delegate {
-				Gtk.TextIter it = textview.Buffer.EndIter;
-				textview.Buffer.Insert (ref it, msg + "\n");
-			});
-		}
+    public void SetMessage (string msg)
+    {
+      Gtk.Application.Invoke (delegate {
+        _labelMessage.Text = msg;
+      });
+    }
 
-		public void ReportWarning (string message)
-		{
-			Log ("WARNING: " + message);
-		}
+    public void SetProgress (double progress)
+    {
+      Gtk.Application.Invoke (delegate {
+        _progressbar.Fraction = progress;
+      });
+    }
 
-		public void ReportError (string message, Exception exception)
-		{
-			Log ("Error: " + message);
-			if (exception != null)
-				Log (exception.ToString ());
-			Gtk.Application.Invoke (delegate {
-				Services.ShowError (exception, message, null, true);
-			});
-			hadError = true;
-		}
+    public void Log (string msg)
+    {
+      Gtk.Application.Invoke (delegate {
+        Gtk.TextIter it = _textview.Buffer.EndIter;
+        _textview.Buffer.Insert (ref it, msg + "\n");
+      });
+    }
 
-		public void Cancel ()
-		{
-			Gtk.Application.Invoke (delegate {
-				cancelled = true;
-				buttonCancel.Sensitive = false;
-			});
-		}
+    public void ReportWarning (string message)
+    {
+      Log ("WARNING: " + message);
+    }
 
-		protected virtual void OnButtonCancelClicked (object sender, System.EventArgs e)
-		{
-			Cancel ();
-		}
-	}
+    public void ReportError (string message, Exception exception)
+    {
+      Log ("Error: " + message);
+      if (exception != null)
+        Log (exception.ToString ());
+      Gtk.Application.Invoke (delegate {
+        Services.ShowError (exception, message, null, true);
+      });
+      _hadError = true;
+    }
+
+    public void Cancel ()
+    {
+      Gtk.Application.Invoke (delegate {
+        _cancelled = true;
+        _buttonCancel.Sensitive = false;
+      });
+    }
+
+    protected virtual void OnButtonCancelClicked (object sender, System.EventArgs e)
+    {
+      Cancel ();
+    }
+  }
 }
