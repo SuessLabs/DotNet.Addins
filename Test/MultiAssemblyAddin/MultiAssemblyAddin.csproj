@@ -11,7 +11,6 @@
     <RootNamespace>MultiAssemblyAddin</RootNamespace>
     <AssemblyName>MultiAssemblyAddin</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
-    <TargetFrameworks>$(DotNetCoreTarget)</TargetFrameworks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -34,9 +33,6 @@
     <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-  </ItemGroup>
-  <ItemGroup>
     <None Remove="OptionalModule\**" />
     <None Remove="SecondAssembly\**" />
     <Compile Remove="OptionalModule\**" />
@@ -49,7 +45,6 @@
     <ProjectReference Include="..\UnitTests\UnitTests.csproj">
       <Private>False</Private>
     </ProjectReference>
-    <ProjectReference Include="SecondAssembly\SecondAssembly.csproj">
-    </ProjectReference>
+    <ProjectReference Include="SecondAssembly\SecondAssembly.csproj" />
   </ItemGroup>
 </Project>

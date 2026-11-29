@@ -132,9 +132,9 @@ namespace Mono.Addins.Gui
     void UpdateStyle (object o = null, StyleSetArgs args = null)
     {
       if (_entry != null) {
-        ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
-        _iconClean.ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
-        _iconFind.ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
+        OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
+        _iconClean.OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
+        _iconFind.OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
       }
     }
 

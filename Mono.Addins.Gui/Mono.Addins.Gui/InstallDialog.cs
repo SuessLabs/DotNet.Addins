@@ -27,7 +27,7 @@ using System;
 using Mono.Addins.Setup;
 using Mono.Addins.Description;
 using System.Text;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using System.Threading;
 using System.Linq;
 using System.Collections.Generic;

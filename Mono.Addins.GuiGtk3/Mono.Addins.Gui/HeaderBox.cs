@@ -97,38 +97,20 @@ namespace Mono.Addins.GuiGtk3
       _child = widget;
     }
 
-//    protected override void OnSizeRequested (ref Requisition requisition)
-//    {
-//      if (child != null) {
-//        requisition = child.SizeRequest ();
-//        requisition.Width += leftMargin + rightMargin + leftPadding + rightPadding;
-//        requisition.Height += topMargin + bottomMargin + topPadding + bottomPadding;
-//      } else {
-//        requisition.Width = 0;
-//        requisition.Height = 0;
-//      }
-//    }
-
-    public new void GetPreferredWidth (out int width)
+    protected override void OnGetPreferredWidth (out int minimum, out int natural)
     {
-      if (_child != null) {
-        Requisition req = _child.SizeRequest ();
-        req.Width += _leftMargin + _rightMargin + _leftPadding + _rightPadding;
-        width = req.Width;
-      } else {
-        width = 0;
-      }
+      base.OnGetPreferredWidth (out minimum, out natural);
+      int extraWidth = _leftMargin + _rightMargin + _leftPadding + _rightPadding;
+      minimum += extraWidth;
+      natural += extraWidth;
     }
 
-    public new void GetPreferredHeight (out int height)
+    protected override void OnGetPreferredHeight (out int minimum, out int natural)
     {
-      if (_child != null) {
-        Requisition req = _child.SizeRequest ();
-        req.Height += _topMargin + _bottomMargin + _topPadding + _bottomPadding;
-        height = req.Height;
-      } else {
-        height = 0;
-      }
+      base.OnGetPreferredHeight (out minimum, out natural);
+      int extraHeight = _topMargin + _bottomMargin + _topPadding + _bottomPadding;
+      minimum += extraHeight;
+      natural += extraHeight;
     }
 
     protected override void OnSizeAllocated (Gdk.Rectangle allocation)
@@ -146,52 +128,34 @@ namespace Mono.Addins.GuiGtk3
         _child.SizeAllocate (allocation);
     }
 
-    public new void Draw (Cairo.Context cr)
+    protected override bool OnDrawn (Cairo.Context context)
     {
-      Gdk.Rectangle rect;
+      int width = Allocation.Width;
+      int height = Allocation.Height;
+      if (GradientBackround && width > 0 && height > 0) {
+        HslColor color = _customColor;
+        if (!_useCustomColor)
+          color = (Parent ?? this).StyleContext.GetBackgroundColor (StateFlags.Normal);
 
-      if (GradientBackround) {
-        rect = new Gdk.Rectangle (Allocation.X, Allocation.Y, Allocation.Width, Allocation.Height);
-        HslColor gcol = _useCustomColor ? _customColor : Parent.Style.Background (Gtk.StateType.Normal);
-
-        cr.NewPath ();
-        cr.MoveTo (rect.X, rect.Y);
-        cr.RelLineTo (rect.Width, 0);
-        cr.RelLineTo (0, rect.Height);
-        cr.RelLineTo (-rect.Width, 0);
-        cr.RelLineTo (0, -rect.Height);
-        cr.ClosePath ();
-        using (Cairo.Gradient pat = new Cairo.LinearGradient (rect.X, rect.Y, rect.X, rect.Y + rect.Height - 1)) {
-          Cairo.Color color1 = gcol;
-          pat.AddColorStop (0, color1);
-          gcol.L -= 0.1;
-          if (gcol.L < 0)
-            gcol.L = 0;
-          pat.AddColorStop (1, gcol);
-          cr.Pattern = pat;
-          cr.FillPreserve ();
+        using (var gradient = new Cairo.LinearGradient (0, 0, 0, height)) {
+          gradient.AddColorStop (0, (Cairo.Color)color);
+          color.L = System.Math.Max (0, color.L - 0.1);
+          gradient.AddColorStop (1, (Cairo.Color)color);
+          context.SetSource (gradient);
+          context.Rectangle (0, 0, width, height);
+          context.Fill ();
         }
-
       }
 
-      base.Draw (cr);
-      //FIXME: Get this drawing properly again!
-//      Gdk.Color colour = Parent.Style.Dark (Gtk.StateType.Normal);
-//      cr.SetSourceRGB (colour.Red, colour.Green, colour.Blue);
-//
-//      rect = Allocation;
-//      for (int n=0; n<topMargin; n++)
-//        GdkWindow.DrawLine (borderColor, rect.X, rect.Y + n, rect.Left + rect.Width - 1, rect.Y + n);
-//
-//      for (int n=0; n<bottomMargin; n++)
-//        GdkWindow.DrawLine (borderColor, rect.X, rect.Top + rect.Height - 1 - n, rect.Left + rect.Width - 1, rect.Top + rect.Height - 1 - n);
-//
-//      for (int n=0; n<leftMargin; n++)
-//        GdkWindow.DrawLine (borderColor, rect.X + n, rect.Y, rect.X + n, rect.Top + rect.Height - 1);
-//
-//      for (int n=0; n<rightMargin; n++)
-//        GdkWindow.DrawLine (borderColor, rect.Left + rect.Width - 1 - n, rect.Y, rect.Left + rect.Width - 1 - n, rect.Top + rect.Height - 1);
+      bool handled = base.OnDrawn (context);
+      var border = (Parent ?? this).StyleContext.GetBorderColor (StateFlags.Normal);
+      context.SetSourceRGBA (border.Red, border.Green, border.Blue, border.Alpha);
+      context.Rectangle (0, 0, width, _topMargin);
+      context.Rectangle (0, height - _bottomMargin, width, _bottomMargin);
+      context.Rectangle (0, 0, _leftMargin, height);
+      context.Rectangle (width - _rightMargin, 0, _rightMargin, height);
+      context.Fill ();
+      return handled;
     }
   }
 }
-

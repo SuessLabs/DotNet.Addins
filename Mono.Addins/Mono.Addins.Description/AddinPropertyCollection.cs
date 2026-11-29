@@ -210,7 +210,7 @@ namespace Mono.Addins.Description
         throw new ArgumentException ("name can't be null or empty");
 
       if (value == null)
-        throw new ArgumentNullException ("value");
+        throw new ArgumentNullException (nameof (value));
 
       locale = NormalizeLocale (locale);
 

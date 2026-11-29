@@ -47,32 +47,27 @@ namespace Mono.Addins.GuiGtk3
     {
     }
 
-    private static void InitDialog (AddinManagerDialog dlg)
+    private static AddinManagerDialog CreateDialog (Gtk.Window parent)
     {
+      using var builder = new Gtk.Builder ("Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui");
+      var dlg = new AddinManagerDialog (builder, builder.GetRawOwnedObject ("AddinManagerDialog"));
       dlg.AllowInstall = AllowInstall;
+      dlg.TransientFor = parent;
+      return dlg;
     }
 
     public static Gtk.Window Show (Gtk.Window parent)
     {
 
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui", null);
-      AddinManagerDialog dlg = new AddinManagerDialog (builder, builder.GetObject ("AddinManagerDialog").Handle);
-      InitDialog (dlg);
-      parent.Add (dlg);
+      var dlg = CreateDialog (parent);
       dlg.Show ();
       return dlg;
     }
 
     public static void Run (Gtk.Window parent)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui", null);
-      AddinManagerDialog dlg = new AddinManagerDialog (builder, builder.GetObject ("AddinManagerDialog").Handle);
-      try {
-        InitDialog (dlg);
-        dlg.Run ();
-      } finally {
-        dlg.Destroy ();
-      }
+      using var dlg = CreateDialog (parent);
+      dlg.Run ();
     }
   }
 }

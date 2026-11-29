@@ -7,11 +7,31 @@ using SimpleApp;
 
 namespace UnitTests
 {
+  [SetUpFixture]
+  public class AddinTestManifest
+  {
+    static readonly string OutputDirectory = Path.GetDirectoryName (typeof(AddinTestManifest).Assembly.Location);
+    static readonly string ManifestPath = Path.Combine (OutputDirectory, "test.addins");
+
+    [OneTimeSetUp]
+    public void InstallManifest ()
+    {
+      // NUnit scans .addins files for its own extensions before running this setup.
+      File.Copy (Path.Combine (OutputDirectory, "test-addins.xml"), ManifestPath, true);
+    }
+
+    [OneTimeTearDown]
+    public void RemoveManifest ()
+    {
+      File.Delete (ManifestPath);
+    }
+  }
+
   public class TestBase
   {
     public static string TempDir {
       get {
-        string dir = new Uri (typeof(TestBase).Assembly.CodeBase).LocalPath;
+        string dir = typeof(TestBase).Assembly.Location;
         return Path.Combine (Path.GetDirectoryName (dir), "temp");
       }
     }

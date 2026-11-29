@@ -1,5 +1,5 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <UsingTask TaskName="Mono.Addins.MSBuild.ResolveAddinReferences" AssemblyName="Mono.Addins.MSBuild, Version=0.4.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756"/>
+  <UsingTask TaskName="Mono.Addins.MSBuild.ResolveAddinReferences" AssemblyFile="$(MSBuildThisFileDirectory)Mono.Addins.MSBuild.dll" />
 
   <PropertyGroup>
     <ResolveReferencesDependsOn>

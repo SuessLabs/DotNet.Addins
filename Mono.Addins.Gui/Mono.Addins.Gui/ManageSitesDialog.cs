@@ -29,7 +29,7 @@
 
 using System;
 using Gtk;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using System.Threading;
 
 using Mono.Addins.Setup;
@@ -62,12 +62,6 @@ namespace Mono.Addins.Gui
         AppendRepository (rep);
 
       btnRemove.Sensitive = false;
-    }
-
-    public override void Dispose ()
-    {
-      base.Dispose ();
-      Destroy ();
     }
 
     void AppendRepository (IAddinRepository rep)
@@ -141,7 +135,7 @@ namespace Mono.Addins.Gui
 
     protected void OnRemove (object sender, EventArgs e)
     {
-      Gtk.TreeModel foo;
+      Gtk.ITreeModel foo;
       Gtk.TreeIter iter;
       if (!repoTree.Selection.GetSelected (out foo, out iter))
         return;

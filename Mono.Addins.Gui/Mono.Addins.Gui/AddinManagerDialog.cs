@@ -30,7 +30,7 @@ using System;
 using Gtk;
 using Mono.Addins.Setup;
 using Mono.Addins;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using System.Threading;
 using System.Text;
 using System.Collections.Generic;
@@ -71,7 +71,6 @@ namespace Mono.Addins.Gui
       this._service = service;
       Build ();
       TransientFor = parent;
-      HasSeparator = false;
       Services.PlaceDialog (this, parent);
 
       addininfoInstalled.Init (service);
@@ -100,7 +99,7 @@ namespace Mono.Addins.Gui
       CellRendererText crt = new CellRendererText ();
       repoCombo.PackStart (crt, true);
       repoCombo.AddAttribute (crt, "text", 0);
-      repoCombo.RowSeparatorFunc = delegate(TreeModel model, TreeIter iter) {
+      repoCombo.RowSeparatorFunc = delegate(ITreeModel model, TreeIter iter) {
         string val = (string) model.GetValue (iter, 0);
         return val == "---";
       };
@@ -165,7 +164,7 @@ namespace Mono.Addins.Gui
       _filterEntry.SizeAllocated += (o, args) => {
         RepositionFilter ();
       };
-      ActionArea.PackEnd (_filterEntry);
+      ActionArea.PackEnd (_filterEntry, false, false, 0);
       var btnCloseBoxChild = ((Box.BoxChild)(ActionArea [btnClose]));
       btnCloseBoxChild.Position = 2;
       _filterEntry.Show ();
@@ -189,13 +188,7 @@ namespace Mono.Addins.Gui
       int w = _filterEntry.SizeRequest ().Width;
       int h = _filterEntry.SizeRequest ().Height;
       var alloc = notebook.Allocation;
-      _filterEntry.Allocation = new Gdk.Rectangle (alloc.Left + alloc.Width - 1 - w, alloc.Y, w, h);
-    }
-
-    public override void Dispose ()
-    {
-      base.Dispose ();
-      Destroy ();
+      _filterEntry.SetAllocation (new Gdk.Rectangle (alloc.Left + alloc.Width - 1 - w, alloc.Y, w, h));
     }
 
     internal void OnSelectionChanged (object sender, EventArgs args)

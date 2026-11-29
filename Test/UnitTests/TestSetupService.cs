@@ -50,7 +50,7 @@ namespace UnitTests
     public void TestSetup ()
     {
       _setup = new SetupService ();
-      _baseDir = Path.GetDirectoryName (new Uri (typeof(TestBase).Assembly.CodeBase).LocalPath);
+      _baseDir = Path.GetDirectoryName (typeof(TestBase).Assembly.Location);
       _addinsDir = new DirectoryInfo (_baseDir).Parent.Parent.Parent.Parent.FullName;
       _addinsDir = Path.Combine (_addinsDir, "lib");
 

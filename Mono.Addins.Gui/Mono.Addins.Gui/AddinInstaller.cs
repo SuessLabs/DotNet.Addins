@@ -2,7 +2,7 @@
 
 using System;
 using Mono.Addins.Setup;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 
 namespace Mono.Addins.Gui
 {

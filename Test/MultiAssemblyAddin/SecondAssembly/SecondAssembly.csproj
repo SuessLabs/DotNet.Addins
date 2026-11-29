@@ -11,7 +11,6 @@
     <RootNamespace>SecondAssembly</RootNamespace>
     <AssemblyName>SecondAssembly</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
-    <TargetFrameworks>$(DotNetCoreTarget)</TargetFrameworks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -33,9 +32,6 @@
     <ConsolePause>False</ConsolePause>
     <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Mono.Addins\Mono.Addins.csproj">
       <Private>False</Private>

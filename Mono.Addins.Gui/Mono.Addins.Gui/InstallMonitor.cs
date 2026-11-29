@@ -30,7 +30,7 @@ using System.Threading;
 using System.Collections;
 using System.Collections.Specialized;
 using System.Diagnostics;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using Gtk;
 using Mono.Addins.Setup;
 using Mono.Addins.Description;

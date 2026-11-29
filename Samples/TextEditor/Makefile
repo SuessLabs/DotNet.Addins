@@ -1,3 +1,3 @@
-all: ; xbuild
+all: ; dotnet build
 
-clean: ; xbuild /t:Clean
+clean: ; dotnet clean

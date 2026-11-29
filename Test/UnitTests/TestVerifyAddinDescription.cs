@@ -38,7 +38,7 @@ namespace UnitTests
 
     protected string GetFullPath (string relativePath)
     {
-      string dir = Path.GetDirectoryName (new Uri (typeof (TestVerifyAddinDescription).Assembly.CodeBase).LocalPath);
+      string dir = Path.GetDirectoryName (typeof (TestVerifyAddinDescription).Assembly.Location);
       return Path.Combine (dir, relativePath);
     }
 

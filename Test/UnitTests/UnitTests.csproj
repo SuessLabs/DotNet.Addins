@@ -2,22 +2,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\..\TargetFrameworks.props" />
   <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
     <OutputType>Library</OutputType>
     <AssemblyName>UnitTests</AssemblyName>
     <RootNamespace>UnitTests</RootNamespace>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\..\mono-addins.snk</AssemblyOriginatorKeyFile>
-    <TargetFrameworks>net472;net6.0</TargetFrameworks>
     <LangVersion>9.0</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Core" />
-    <PackageReference Include="NUnit" Version="3.12.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="3.17.0" />
-    <PackageReference Include="Microsoft.Net.Test.Sdk" Version="17.3.1" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.2.0" />
+    <PackageReference Include="Microsoft.Net.Test.Sdk" Version="18.0.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj" />
@@ -28,7 +26,7 @@
     <Content Include="SimpleApp.addin.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="test.addins">
+    <Content Include="test.addins" TargetPath="test-addins.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -61,13 +59,4 @@
     <Compile Remove="TestFileDatabase.cs" />
     <Compile Remove="TestLocalization.cs" />
   </ItemGroup>
-  <Target Name="_UnitTestsAfterBuild" AfterTargets="AfterBuild">
-     <PropertyGroup>
-      <MonoAddinsSetupProcessOutputDir>..\..\bin\</MonoAddinsSetupProcessOutputDir>
-    </PropertyGroup>
-    <ItemGroup>
-      <MonoAddinsSetupProcessFile Include="$(MonoAddinsSetupProcessOutputDir)Mono.Addins.SetupProcess.*" />
-    </ItemGroup>
-    <Copy SourceFiles="@(MonoAddinsSetupProcessFile)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
-  </Target>
 </Project>
