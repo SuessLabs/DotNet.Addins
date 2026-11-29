@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,37 +31,37 @@ using System.Collections;
 
 namespace Mono.Addins.Setup
 {
-	public class RepositoryEntryCollection: CollectionBase
-	{
-		Repository owner;
-		
-		internal RepositoryEntryCollection (Repository owner)
-		{
-			this.owner = owner;
-		}
-		
-		public RepositoryEntry this [int n] {
-			get { return (RepositoryEntry) List [n]; }
-		}
-		
-		public void Add (RepositoryEntry entry)
-		{
-			List.Add (entry);
-		}
-		
-		public void Remove (RepositoryEntry entry)
-		{
-			List.Remove (entry);
-		}
-		
-		protected override void OnInsert(int index, object value)
-		{
-			((RepositoryEntry)value).owner = owner;
-		}
-		
-		protected override void OnSet(int index, object oldValue, object newValue)
-		{
-			((RepositoryEntry)newValue).owner = owner;
-		}
-	}
+  public class RepositoryEntryCollection: CollectionBase
+  {
+    Repository _owner;
+
+    internal RepositoryEntryCollection (Repository owner)
+    {
+      this._owner = owner;
+    }
+
+    public RepositoryEntry this [int n] {
+      get { return (RepositoryEntry) List [n]; }
+    }
+
+    public void Add (RepositoryEntry entry)
+    {
+      List.Add (entry);
+    }
+
+    public void Remove (RepositoryEntry entry)
+    {
+      List.Remove (entry);
+    }
+
+    protected override void OnInsert(int index, object value)
+    {
+      ((RepositoryEntry)value).owner = _owner;
+    }
+
+    protected override void OnSet(int index, object oldValue, object newValue)
+    {
+      ((RepositoryEntry)newValue).owner = _owner;
+    }
+  }
 }

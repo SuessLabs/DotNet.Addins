@@ -21,23 +21,23 @@
 </para>
       <example>
         <code lang="C#">
-	[ExtensionNode ("ToolbarItem", "Declares a new item of a toolbar.")]
-	public class ToolbarItemNode: ExtensionNode
-	{
-		[NodeAttribute]
-		string icon;
-		
-		[NodeAttribute]
-		string label;
-		
-		public string Icon {
-			get { return icon; }
-		}
-		
-		public string Label {
-			get { return label; }
-		}
-	}
+  [ExtensionNode ("ToolbarItem", "Declares a new item of a toolbar.")]
+  public class ToolbarItemNode: ExtensionNode
+  {
+    [NodeAttribute]
+    string icon;
+
+    [NodeAttribute]
+    string label;
+
+    public string Icon {
+      get { return icon; }
+    }
+
+    public string Label {
+      get { return label; }
+    }
+  }
   </code>
       </example>
     </remarks>

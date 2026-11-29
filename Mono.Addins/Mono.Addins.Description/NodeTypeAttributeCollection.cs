@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,30 +31,30 @@ using System;
 
 namespace Mono.Addins.Description
 {
-	/// <summary>
-	/// A collection of node attributes
-	/// </summary>
-	public class NodeTypeAttributeCollection: ObjectDescriptionCollection<NodeTypeAttribute>
-	{
-		/// <summary>
-		/// Initializes a new instance of the <see cref="Mono.Addins.Description.NodeTypeAttributeCollection"/> class.
-		/// </summary>
-		public NodeTypeAttributeCollection ()
-		{
-		}
-		
-		internal NodeTypeAttributeCollection (object owner): base (owner)
-		{
-		}
-		
-		/// <summary>
-		/// Gets the <see cref="Mono.Addins.Description.NodeTypeAttribute"/> at the specified index.
-		/// </summary>
-		/// <param name='n'>
-		/// The index.
-		/// </param>
-		public NodeTypeAttribute this [int n] {
-			get { return (NodeTypeAttribute) List [n]; }
-		}
-	}
+  /// <summary>
+  /// A collection of node attributes
+  /// </summary>
+  public class NodeTypeAttributeCollection: ObjectDescriptionCollection<NodeTypeAttribute>
+  {
+    /// <summary>
+    /// Initializes a new instance of the <see cref="Mono.Addins.Description.NodeTypeAttributeCollection"/> class.
+    /// </summary>
+    public NodeTypeAttributeCollection ()
+    {
+    }
+
+    internal NodeTypeAttributeCollection (object owner): base (owner)
+    {
+    }
+
+    /// <summary>
+    /// Gets the <see cref="Mono.Addins.Description.NodeTypeAttribute"/> at the specified index.
+    /// </summary>
+    /// <param name='n'>
+    /// The index.
+    /// </param>
+    public NodeTypeAttribute this [int n] {
+      get { return (NodeTypeAttribute) List [n]; }
+    }
+  }
 }

@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,43 +31,43 @@ using System;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Declares a dependency on an add-in or add-in host
-	/// </summary>
-	[AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
-	public class AddinDependencyAttribute: Attribute
-	{
-		string id;
-		string version;
-		
-		/// <summary>
-		/// Initializes the attribute
-		/// </summary>
-		/// <param name="id">
-		/// Identifier of the add-in
-		/// </param>
-		/// <param name="version">
-		/// Version of the add-in
-		/// </param>
-		public AddinDependencyAttribute (string id, string version)
-		{
-			this.id = id;
-			this.version = version;
-		}
-		
-		/// <summary>
-		/// Identifier of the add-in
-		/// </summary>
-		public string Id {
-			get { return id; }
-		}
-		
-		/// <summary>
-		/// Version of the add-in
-		/// </summary>
-		public string Version {
-			get { return version; }
-		}
-		
-	}
+  /// <summary>
+  /// Declares a dependency on an add-in or add-in host
+  /// </summary>
+  [AttributeUsage (AttributeTargets.Assembly, AllowMultiple=true)]
+  public class AddinDependencyAttribute: Attribute
+  {
+    string _id;
+    string _version;
+
+    /// <summary>
+    /// Initializes the attribute
+    /// </summary>
+    /// <param name="id">
+    /// Identifier of the add-in
+    /// </param>
+    /// <param name="version">
+    /// Version of the add-in
+    /// </param>
+    public AddinDependencyAttribute (string id, string version)
+    {
+      this._id = id;
+      this._version = version;
+    }
+
+    /// <summary>
+    /// Identifier of the add-in
+    /// </summary>
+    public string Id {
+      get { return _id; }
+    }
+
+    /// <summary>
+    /// Version of the add-in
+    /// </summary>
+    public string Version {
+      get { return _version; }
+    }
+
+  }
 }

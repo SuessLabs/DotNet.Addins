@@ -29,13 +29,13 @@
       </Docs>
     </Member>
     <Member MemberName="ActiveAddin">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinHeader ActiveAddin { get; }" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinHeader ActiveAddin { get; }" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinHeader</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinHeader</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>To be added.</summary>
@@ -59,7 +59,7 @@
       </Docs>
     </Member>
     <Member MemberName="AddAddin">
-      <MemberSignature Language="C#" Value="public Gtk.TreeIter AddAddin (Mono.Addins.Setup.AddinHeader info, object dataItem, bool enabled);" />
+      <MemberSignature Language="C#" Value="public Gtk.TreeIter AddAddin (Mono.Addins.Setup.IAddinHeader info, object dataItem, bool enabled);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -68,7 +68,7 @@
         <ReturnType>Gtk.TreeIter</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="info" Type="Mono.Addins.Setup.AddinHeader" />
+        <Parameter Name="info" Type="Mono.Addins.Setup.IAddinHeader" />
         <Parameter Name="dataItem" Type="System.Object" />
         <Parameter Name="enabled" Type="System.Boolean" />
       </Parameters>
@@ -82,7 +82,7 @@
       </Docs>
     </Member>
     <Member MemberName="AddAddin">
-      <MemberSignature Language="C#" Value="public Gtk.TreeIter AddAddin (Mono.Addins.Setup.AddinHeader info, object dataItem, bool enabled, bool userDir);" />
+      <MemberSignature Language="C#" Value="public Gtk.TreeIter AddAddin (Mono.Addins.Setup.IAddinHeader info, object dataItem, bool enabled, bool userDir);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -91,7 +91,7 @@
         <ReturnType>Gtk.TreeIter</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="info" Type="Mono.Addins.Setup.AddinHeader" />
+        <Parameter Name="info" Type="Mono.Addins.Setup.IAddinHeader" />
         <Parameter Name="dataItem" Type="System.Object" />
         <Parameter Name="enabled" Type="System.Boolean" />
         <Parameter Name="userDir" Type="System.Boolean" />
@@ -170,7 +170,7 @@
       </Docs>
     </Member>
     <Member MemberName="GetAddinData">
-      <MemberSignature Language="C#" Value="public object GetAddinData (Mono.Addins.Setup.AddinHeader info);" />
+      <MemberSignature Language="C#" Value="public object GetAddinData (Mono.Addins.Setup.IAddinHeader info);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -179,7 +179,7 @@
         <ReturnType>System.Object</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="info" Type="Mono.Addins.Setup.AddinHeader" />
+        <Parameter Name="info" Type="Mono.Addins.Setup.IAddinHeader" />
       </Parameters>
       <Docs>
         <param name="info">To be added.</param>
@@ -189,13 +189,13 @@
       </Docs>
     </Member>
     <Member MemberName="GetSelectedAddins">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinHeader[] GetSelectedAddins ();" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinHeader[] GetSelectedAddins ();" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinHeader[]</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinHeader[]</ReturnType>
       </ReturnValue>
       <Parameters />
       <Docs>
@@ -329,7 +329,7 @@
       </Docs>
     </Member>
     <Member MemberName="UpdateRow">
-      <MemberSignature Language="C#" Value="protected virtual void UpdateRow (Gtk.TreeIter iter, Mono.Addins.Setup.AddinHeader info, object dataItem, bool enabled, Gdk.Pixbuf icon);" />
+      <MemberSignature Language="C#" Value="protected virtual void UpdateRow (Gtk.TreeIter iter, Mono.Addins.Setup.IAddinHeader info, object dataItem, bool enabled, Gdk.Pixbuf icon);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -339,7 +339,7 @@
       </ReturnValue>
       <Parameters>
         <Parameter Name="iter" Type="Gtk.TreeIter" />
-        <Parameter Name="info" Type="Mono.Addins.Setup.AddinHeader" />
+        <Parameter Name="info" Type="Mono.Addins.Setup.IAddinHeader" />
         <Parameter Name="dataItem" Type="System.Object" />
         <Parameter Name="enabled" Type="System.Boolean" />
         <Parameter Name="icon" Type="Gdk.Pixbuf" />

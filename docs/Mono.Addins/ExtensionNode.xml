@@ -23,22 +23,22 @@ EXAMPLE: An application has a toolbar that must be extensible by add-ins. The ap
 </para>
       <example>
         <code lang="C#">
-	public class ToolbarItemNode: ExtensionNode
-	{
-		[NodeAttribute]
-		string icon;
-		
-		[NodeAttribute]
-		string label;
-		
-		public string Icon {
-			get { return icon; }
-		}
-		
-		public string Label {
-			get { return label; }
-		}
-	}
+  public class ToolbarItemNode: ExtensionNode
+  {
+    [NodeAttribute]
+    string icon;
+
+    [NodeAttribute]
+    string label;
+
+    public string Icon {
+      get { return icon; }
+    }
+
+    public string Label {
+      get { return label; }
+    }
+  }
   </code>
       </example>
       <para>
@@ -50,11 +50,11 @@ The extension point could be defined like this:
       <example>
         <code lang="XML">
 &lt;Addin id = "SomeApplication" version = "0.1.0" isroot="true"&gt;
-	...
-	&lt;ExtensionPoint path = "/MainWindow/Toolbar"&gt;
-		&lt;ExtensionNode id="ToolbarItem" type="ToolbarItemNode"/&gt;
-	&lt;/ExtensionPoint&gt;
-	...
+  ...
+  &lt;ExtensionPoint path = "/MainWindow/Toolbar"&gt;
+    &lt;ExtensionNode id="ToolbarItem" type="ToolbarItemNode"/&gt;
+  &lt;/ExtensionPoint&gt;
+  ...
 &lt;/Addin&gt;
   </code>
       </example>
@@ -64,12 +64,12 @@ An add-in could extend the toolbar by registering new nodes in the extension poi
       <example>
         <code lang="XML">
 &lt;Addin id = "SomeAddin" version = "0.1.0"&gt;
-	...
-	&lt;Extension path = "/MainWindow/Toolbar"&gt;
-		&lt;ToolbarItem label="Open" icon="gtk-open"/&gt;
-		&lt;ToolbarItem label="New" icon="gtk-new"/&gt;
-	&lt;/Extension&gt;
-	...
+  ...
+  &lt;Extension path = "/MainWindow/Toolbar"&gt;
+    &lt;ToolbarItem label="Open" icon="gtk-open"/&gt;
+    &lt;ToolbarItem label="New" icon="gtk-new"/&gt;
+  &lt;/Extension&gt;
+  ...
 &lt;/Addin&gt;
   </code>
       </example>
@@ -78,10 +78,10 @@ To create the toolbar, the host application would get the nodes registered in th
 </para>
       <example>
         <code lang="C#">
-	foreach (ToolbarItemNode node in AddinManager.GetExtensionNodes ("/MainWindow/Toolbar")) {
-		Gtk.ToolButton it = new Gtk.ToolButton (new Gtk.Image (node.Icon, IconSize.SmallToolbar), node.Label);
-		// Add the button to the toolbar
-	}
+  foreach (ToolbarItemNode node in AddinManager.GetExtensionNodes ("/MainWindow/Toolbar")) {
+    Gtk.ToolButton it = new Gtk.ToolButton (new Gtk.Image (node.Icon, IconSize.SmallToolbar), node.Label);
+    // Add the button to the toolbar
+  }
 
   </code>
       </example>
@@ -384,13 +384,13 @@ The node path is composed by the path of the extension point where it is defined
 </para>
           <example>
             <code lang="XML">
-	&lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
-		&lt;ItemSet id="File" _label="_File"&gt;
-			&lt;CommandItem id="NewFile" /&gt;
-			&lt;CommandItem id="NewProject" /&gt;
-		&lt;/ItemSet&gt;
-	&lt;/Extension&gt;
-	</code>
+  &lt;Extension path="/MonoDevelop/Workbench/MainMenu"&gt;
+    &lt;ItemSet id="File" _label="_File"&gt;
+      &lt;CommandItem id="NewFile" /&gt;
+      &lt;CommandItem id="NewProject" /&gt;
+    &lt;/ItemSet&gt;
+  &lt;/Extension&gt;
+  </code>
           </example>
           <para>
 The path of the node "NewProject" would be "/MonoDevelop/Workbench/MainMenu/File/NewProject".
@@ -402,13 +402,13 @@ The path of the node "NewProject" would be "/MonoDevelop/Workbench/MainMenu/File
       </AssemblyInfo>
     </Member>
     <Member MemberName="Read">
-      <MemberSignature Language="C#" Value="protected virtual void Read (Mono.Addins.NodeElement elem);" />
+      <MemberSignature Language="C#" Value="protected virtual void Read (Mono.Addins.INodeElement elem);" />
       <MemberType>Method</MemberType>
       <ReturnValue>
         <ReturnType>System.Void</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="elem" Type="Mono.Addins.NodeElement" />
+        <Parameter Name="elem" Type="Mono.Addins.INodeElement" />
       </Parameters>
       <Docs>
         <param name="elem">To be added.</param>
@@ -420,25 +420,25 @@ The path of the node "NewProject" would be "/MonoDevelop/Workbench/MainMenu/File
             <code lang="C#">
 public class FileTemplateNode: ExtensionNode
 {
-	string resource;
-	string name;
-	
-	public string Name {
-		get { return name != null ? name : Id; }
-	}
+  string resource;
+  string name;
 
-	public virtual string GetContent ()
-	{
-		using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
-			return sr.ReadToEnd (); 
-		}
-	}
+  public string Name {
+    get { return name != null ? name : Id; }
+  }
 
-	protected override void Read (NodeElement elem)
-	{
-		resource = elem.GetAttribute ("resource-name");
-		name = elem.GetAttribute ("name");
-	}
+  public virtual string GetContent ()
+  {
+    using (StreamReader sr = new StreamReader(Addin.GetResource (resource))) {
+      return sr.ReadToEnd ();
+    }
+  }
+
+  protected override void Read (INodeElement elem)
+  {
+    resource = elem.GetAttribute ("resource-name");
+    name = elem.GetAttribute ("name");
+  }
 }
   </code>
           </example>

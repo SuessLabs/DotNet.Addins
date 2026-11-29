@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,139 +31,139 @@ using Mono.Addins.Localization;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Converts message identifiers to localized messages.
-	/// </summary>
-	public class AddinLocalizer
-	{
-		IAddinLocalizer localizer;
-		IPluralAddinLocalizer pluralLocalizer;
-		
-		internal AddinLocalizer (IAddinLocalizer localizer)
-		{
-			this.localizer = localizer;
-			pluralLocalizer = localizer as IPluralAddinLocalizer;
-		}
+  /// <summary>
+  /// Converts message identifiers to localized messages.
+  /// </summary>
+  public class AddinLocalizer
+  {
+    IAddinLocalizer _localizer;
+    IPluralAddinLocalizer _pluralLocalizer;
 
-		/// <summary>
-		/// Gets a localized message
-		/// </summary>
-		/// <param name="msgid">
-		/// Message identifier
-		/// </param>
-		/// <returns>
-		/// The localized message
-		/// </returns>
-		public string GetString (string msgid)
-		{
-			return localizer.GetString (msgid);
-		}
-		
-		/// <summary>
-		/// Gets a formatted and localized message
-		/// </summary>
-		/// <param name="msgid">
-		/// Message identifier (can contain string format placeholders)
-		/// </param>
-		/// <param name="args">
-		/// Arguments for the string format operation
-		/// </param>
-		/// <returns>
-		/// The formatted and localized string
-		/// </returns>
-		public string GetString (string msgid, params string[] args)
-		{
-			return string.Format (localizer.GetString (msgid), args);
-		}
-		
-		/// <summary>
-		/// Gets a formatted and localized message
-		/// </summary>
-		/// <param name="msgid">
-		/// Message identifier (can contain string format placeholders)
-		/// </param>
-		/// <param name="args">
-		/// Arguments for the string format operation
-		/// </param>
-		/// <returns>
-		/// The formatted and localized string
-		/// </returns>
-		public string GetString (string msgid, params object[] args)
-		{
-			return string.Format (localizer.GetString (msgid), args);
-		}
+    internal AddinLocalizer (IAddinLocalizer localizer)
+    {
+      this._localizer = localizer;
+      _pluralLocalizer = localizer as IPluralAddinLocalizer;
+    }
 
-		/// <summary>
-		/// Gets a localized plural form for a message identifier
-		/// </summary>
-		/// <param name="msgid">
-		/// Message identifier for the singular form
-		/// </param>
-		/// <param name="defaultPlural">
-		/// Default result message for the plural form
-		/// </param>
-		/// <param name="n">
-		/// Value count. Determines whether to use singular or plural form.
-		/// </param>
-		/// <returns>
-		/// The localized message
-		/// </returns>
-		public string GetPluralString (string msgid, string defaultPlural, int n)
-		{
-			// If the localizer does not support plural forms, just use GetString to
-			// get a translation. It is not correct to check 'n' in this case because
-			// there is no guarantee that 'defaultPlural' will be translated.
-			
-			if (pluralLocalizer != null)
-				return pluralLocalizer.GetPluralString (msgid, defaultPlural, n);
-			else
-				return GetString (msgid);
-		}
-		
-		/// <summary>
-		/// Gets a localized and formatted plural form for a message identifier
-		/// </summary>
-		/// <param name="singular">
-		/// Message identifier for the singular form (can contain string format placeholders)
-		/// </param>
-		/// <param name="defaultPlural">
-		/// Default result message for the plural form (can contain string format placeholders)
-		/// </param>
-		/// <param name="n">
-		/// Value count. Determines whether to use singular or plural form.
-		/// </param>
-		/// <param name="args">
-		/// Arguments for the string format operation
-		/// </param>
-		/// <returns>
-		/// The localized message
-		/// </returns>
-		public string GetPluralString (string singular, string defaultPlural, int n, params string[] args)
-		{
-			return string.Format (GetPluralString (singular, defaultPlural, n), args);
-		}
-		
-		/// <summary>
-		/// Gets a localized and formatted plural form for a message identifier
-		/// </summary>
-		/// <param name="singular">
-		/// Message identifier for the singular form (can contain string format placeholders)
-		/// </param>
-		/// <param name="defaultPlural">
-		/// Default result message for the plural form (can contain string format placeholders)
-		/// </param>
-		/// <param name="n">
-		/// Value count. Determines whether to use singular or plural form.
-		/// </param>
-		/// <param name="args">
-		/// Arguments for the string format operation
-		/// </param>
-		/// <returns>
-		/// The localized message
-		/// </returns>
-		public string GetPluralString (string singular, string defaultPlural, int n, params object[] args)
-		{
-			return string.Format (GetPluralString (singular, defaultPlural, n), args);
-		}
-	}
+    /// <summary>
+    /// Gets a localized message
+    /// </summary>
+    /// <param name="msgid">
+    /// Message identifier
+    /// </param>
+    /// <returns>
+    /// The localized message
+    /// </returns>
+    public string GetString (string msgid)
+    {
+      return _localizer.GetString (msgid);
+    }
+
+    /// <summary>
+    /// Gets a formatted and localized message
+    /// </summary>
+    /// <param name="msgid">
+    /// Message identifier (can contain string format placeholders)
+    /// </param>
+    /// <param name="args">
+    /// Arguments for the string format operation
+    /// </param>
+    /// <returns>
+    /// The formatted and localized string
+    /// </returns>
+    public string GetString (string msgid, params string[] args)
+    {
+      return string.Format (_localizer.GetString (msgid), args);
+    }
+
+    /// <summary>
+    /// Gets a formatted and localized message
+    /// </summary>
+    /// <param name="msgid">
+    /// Message identifier (can contain string format placeholders)
+    /// </param>
+    /// <param name="args">
+    /// Arguments for the string format operation
+    /// </param>
+    /// <returns>
+    /// The formatted and localized string
+    /// </returns>
+    public string GetString (string msgid, params object[] args)
+    {
+      return string.Format (_localizer.GetString (msgid), args);
+    }
+
+    /// <summary>
+    /// Gets a localized plural form for a message identifier
+    /// </summary>
+    /// <param name="msgid">
+    /// Message identifier for the singular form
+    /// </param>
+    /// <param name="defaultPlural">
+    /// Default result message for the plural form
+    /// </param>
+    /// <param name="n">
+    /// Value count. Determines whether to use singular or plural form.
+    /// </param>
+    /// <returns>
+    /// The localized message
+    /// </returns>
+    public string GetPluralString (string msgid, string defaultPlural, int n)
+    {
+      // If the localizer does not support plural forms, just use GetString to
+      // get a translation. It is not correct to check 'n' in this case because
+      // there is no guarantee that 'defaultPlural' will be translated.
+
+      if (_pluralLocalizer != null)
+        return _pluralLocalizer.GetPluralString (msgid, defaultPlural, n);
+      else
+        return GetString (msgid);
+    }
+
+    /// <summary>
+    /// Gets a localized and formatted plural form for a message identifier
+    /// </summary>
+    /// <param name="singular">
+    /// Message identifier for the singular form (can contain string format placeholders)
+    /// </param>
+    /// <param name="defaultPlural">
+    /// Default result message for the plural form (can contain string format placeholders)
+    /// </param>
+    /// <param name="n">
+    /// Value count. Determines whether to use singular or plural form.
+    /// </param>
+    /// <param name="args">
+    /// Arguments for the string format operation
+    /// </param>
+    /// <returns>
+    /// The localized message
+    /// </returns>
+    public string GetPluralString (string singular, string defaultPlural, int n, params string[] args)
+    {
+      return string.Format (GetPluralString (singular, defaultPlural, n), args);
+    }
+
+    /// <summary>
+    /// Gets a localized and formatted plural form for a message identifier
+    /// </summary>
+    /// <param name="singular">
+    /// Message identifier for the singular form (can contain string format placeholders)
+    /// </param>
+    /// <param name="defaultPlural">
+    /// Default result message for the plural form (can contain string format placeholders)
+    /// </param>
+    /// <param name="n">
+    /// Value count. Determines whether to use singular or plural form.
+    /// </param>
+    /// <param name="args">
+    /// Arguments for the string format operation
+    /// </param>
+    /// <returns>
+    /// The localized message
+    /// </returns>
+    public string GetPluralString (string singular, string defaultPlural, int n, params object[] args)
+    {
+      return string.Format (GetPluralString (singular, defaultPlural, n), args);
+    }
+  }
 }

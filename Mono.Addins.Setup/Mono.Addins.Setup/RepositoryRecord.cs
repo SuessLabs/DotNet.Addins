@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -35,150 +35,150 @@ using System.Xml.Serialization;
 
 namespace Mono.Addins.Setup
 {
-	internal class RepositoryRecord: AddinRepository
-	{
-		string id;
-		bool isReference;
-		string file;
-		string url;
-		string name;
-		bool enabled = true;
-		DateTime lastModified = new DateTime (1900,1,1);
-		
-		[XmlAttribute ("id")]
-		public string Id {
-			get { return id; }
-			set { id = value; }
-		}
+  internal class RepositoryRecord: IAddinRepository
+  {
+    string _id;
+    bool _isReference;
+    string _file;
+    string _url;
+    string _name;
+    bool _enabled = true;
+    DateTime _lastModified = new DateTime (1900,1,1);
 
-		public string ProviderId { get; set; }
-		
-		public bool IsReference {
-			get { return isReference; }
-			set { isReference = value; }
-		}
-		
-		public string File {
-			get { return file; }
-			set { file = value; }
-		}
-		
-		public string CachedFilesDir {
-			get {
-				return Path.Combine (Path.GetDirectoryName (File), Path.GetFileNameWithoutExtension (File) + "_files");
-			}
-		}
-		
-		public string Url {
-			get { return url; }
-			set { url = value; }
-		}
-		
-		public string Name {
-			get { return name; }
-			set { name = value; }
-		}
-		
-		public string Title {
-			get { return Name != null && Name != "" ? Name : Url; }
-		}
-				
-		public DateTime LastModified {
-			get { return lastModified; }
-			set { lastModified = value; }
-		}
-		
-		[System.ComponentModel.DefaultValue (true)]
-		public bool Enabled {
-			get { return this.enabled; }
-			set { enabled = value; }
-		}
-		
-		public Repository GetCachedRepository ()
-		{
-			Repository repo = (Repository) AddinStore.ReadObject (File, typeof(Repository));
-			if (repo != null)
-				repo.CachedFilesDir = CachedFilesDir;
-			return repo;
-		}
-		
-		public void ClearCachedRepository ()
-		{
-			if (System.IO.File.Exists (File))
-				System.IO.File.Delete (File);
-			if (Directory.Exists (CachedFilesDir))
-				Directory.Delete (CachedFilesDir, true);
-		}
-		
-		internal void UpdateCachedRepository (Repository newRep)
-		{
-			newRep.url = Url;
-			if (newRep.Name == null)
-				newRep.Name = new Uri (Url).Host;
-			AddinStore.WriteObject (File, newRep);
-			if (name == null)
-				name = newRep.Name;
-			newRep.CachedFilesDir = CachedFilesDir;
-		}
-	}
+    [XmlAttribute ("id")]
+    public string Id {
+      get { return _id; }
+      set { _id = value; }
+    }
 
-	/// <summary>
-	/// An on-line add-in repository
-	/// </summary>
-	public interface AddinRepository
-	{
-		/// <summary>
-		/// Path to the cached add-in repository file
-		/// </summary>
-		string File {
-			get;
-		}
-		
-		/// <summary>
-		/// Url of the repository
-		/// </summary>
-		string Url {
-			get;
-		}
-		
-		/// <summary>
-		/// Do not use. Use Title instead.
-		/// </summary>
-		string Name {
-			get;
-			set;
-		}
-		
-		/// <summary>
-		/// Title of the repository
-		/// </summary>
-		string Title {
-			get;
-		}
-		
-		/// <summary>
-		/// Last change timestamp
-		/// </summary>
-		DateTime LastModified {
-			get;
-		}
-		
-		/// <summary>
-		/// Gets a value indicating whether this <see cref="Mono.Addins.Setup.AddinRepository"/> is enabled.
-		/// </summary>
-		/// <value>
-		/// <c>true</c> if enabled; otherwise, <c>false</c>.
-		/// </value>
-		bool Enabled {
-			get;
-		}
+    public string ProviderId { get; set; }
 
-		/// <summary>
-		/// Defineds type of repository provider.
-		/// </summary>
-		/// <value>Provider string id.</value>
-		string ProviderId {
-			get;
-		}
-	}
+    public bool IsReference {
+      get { return _isReference; }
+      set { _isReference = value; }
+    }
+
+    public string File {
+      get { return _file; }
+      set { _file = value; }
+    }
+
+    public string CachedFilesDir {
+      get {
+        return Path.Combine (Path.GetDirectoryName (File), Path.GetFileNameWithoutExtension (File) + "_files");
+      }
+    }
+
+    public string Url {
+      get { return _url; }
+      set { _url = value; }
+    }
+
+    public string Name {
+      get { return _name; }
+      set { _name = value; }
+    }
+
+    public string Title {
+      get { return Name != null && Name != "" ? Name : Url; }
+    }
+
+    public DateTime LastModified {
+      get { return _lastModified; }
+      set { _lastModified = value; }
+    }
+
+    [System.ComponentModel.DefaultValue (true)]
+    public bool Enabled {
+      get { return this._enabled; }
+      set { _enabled = value; }
+    }
+
+    public Repository GetCachedRepository ()
+    {
+      Repository repo = (Repository) AddinStore.ReadObject (File, typeof(Repository));
+      if (repo != null)
+        repo.CachedFilesDir = CachedFilesDir;
+      return repo;
+    }
+
+    public void ClearCachedRepository ()
+    {
+      if (System.IO.File.Exists (File))
+        System.IO.File.Delete (File);
+      if (Directory.Exists (CachedFilesDir))
+        Directory.Delete (CachedFilesDir, true);
+    }
+
+    internal void UpdateCachedRepository (Repository newRep)
+    {
+      newRep.url = Url;
+      if (newRep.Name == null)
+        newRep.Name = new Uri (Url).Host;
+      AddinStore.WriteObject (File, newRep);
+      if (_name == null)
+        _name = newRep.Name;
+      newRep.CachedFilesDir = CachedFilesDir;
+    }
+  }
+
+  /// <summary>
+  /// An on-line add-in repository
+  /// </summary>
+  public interface IAddinRepository
+  {
+    /// <summary>
+    /// Path to the cached add-in repository file
+    /// </summary>
+    string File {
+      get;
+    }
+
+    /// <summary>
+    /// Url of the repository
+    /// </summary>
+    string Url {
+      get;
+    }
+
+    /// <summary>
+    /// Do not use. Use Title instead.
+    /// </summary>
+    string Name {
+      get;
+      set;
+    }
+
+    /// <summary>
+    /// Title of the repository
+    /// </summary>
+    string Title {
+      get;
+    }
+
+    /// <summary>
+    /// Last change timestamp
+    /// </summary>
+    DateTime LastModified {
+      get;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether this <see cref="Mono.Addins.Setup.IAddinRepository"/> is enabled.
+    /// </summary>
+    /// <value>
+    /// <c>true</c> if enabled; otherwise, <c>false</c>.
+    /// </value>
+    bool Enabled {
+      get;
+    }
+
+    /// <summary>
+    /// Defineds type of repository provider.
+    /// </summary>
+    /// <value>Provider string id.</value>
+    string ProviderId {
+      get;
+    }
+  }
 }

@@ -30,23 +30,23 @@ using Mono.Addins;
 
 namespace Mono.Addins.Localization
 {
-	class StringResourceLocalizer: IAddinLocalizerFactory, IAddinLocalizer
-	{
-		RuntimeAddin addin;
-		
-		public IAddinLocalizer CreateLocalizer (RuntimeAddin addin, NodeElement element)
-		{
-			this.addin = addin;
-			return this;
-		}
+  class StringResourceLocalizer: IAddinLocalizerFactory, IAddinLocalizer
+  {
+    RuntimeAddin _addin;
 
-		public string GetString (string msgid)
-		{
-			string s = addin.GetResourceString (msgid, false, System.Threading.Thread.CurrentThread.CurrentCulture);
-			if (s == null)
-				return msgid;
-			else
-				return s;
-		}
-	}
+    public IAddinLocalizer CreateLocalizer (RuntimeAddin addin, INodeElement element)
+    {
+      this._addin = addin;
+      return this;
+    }
+
+    public string GetString (string msgid)
+    {
+      string s = _addin.GetResourceString (msgid, false, System.Threading.Thread.CurrentThread.CurrentCulture);
+      if (s == null)
+        return msgid;
+      else
+        return s;
+    }
+  }
 }

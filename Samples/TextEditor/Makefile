@@ -1,5 +1,3 @@
-all:
-	xbuild
+all: ; xbuild
 
-clean:
-	xbuild /t:Clean
+clean: ; xbuild /t:Clean

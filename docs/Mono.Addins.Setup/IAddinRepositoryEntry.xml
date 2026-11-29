@@ -1,5 +1,5 @@
-<Type Name="AddinRepositoryEntry" FullName="Mono.Addins.Setup.AddinRepositoryEntry">
-  <TypeSignature Language="C#" Value="public interface AddinRepositoryEntry" />
+<Type Name="IAddinRepositoryEntry" FullName="Mono.Addins.Setup.IAddinRepositoryEntry">
+  <TypeSignature Language="C#" Value="public interface IAddinRepositoryEntry" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins.Setup</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
@@ -12,10 +12,10 @@
   </Docs>
   <Members>
     <Member MemberName="Addin">
-      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.AddinHeader Addin { get; }" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.Setup.IAddinHeader Addin { get; }" />
       <MemberType>Property</MemberType>
       <ReturnValue>
-        <ReturnType>Mono.Addins.Setup.AddinHeader</ReturnType>
+        <ReturnType>Mono.Addins.Setup.IAddinHeader</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>To be added.</summary>

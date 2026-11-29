@@ -65,8 +65,8 @@
       <Type Name="IProgressStatus" Kind="Interface" />
       <Type Name="NodeAttribute" Kind="Class" />
       <Type Name="NodeAttributeAttribute" Kind="Class" />
-      <Type Name="NodeElement" Kind="Interface" />
-      <Type Name="NodeElementCollection" Kind="Interface" />
+      <Type Name="INodeElement" Kind="Interface" />
+      <Type Name="INodeElementCollection" Kind="Interface" />
       <Type Name="RuntimeAddin" Kind="Class" />
       <Type Name="TypeExtensionNode" Kind="Class" />
       <Type Name="TypeExtensionPointAttribute" Kind="Class" />
@@ -115,9 +115,9 @@
       <Type Name="IPluralAddinLocalizer" Kind="Interface" />
     </Namespace>
     <Namespace Name="Mono.Addins.Setup">
-      <Type Name="AddinHeader" Kind="Interface" />
-      <Type Name="AddinRepository" Kind="Interface" />
-      <Type Name="AddinRepositoryEntry" Kind="Interface" />
+      <Type Name="IAddinHeader" Kind="Interface" />
+      <Type Name="IAddinRepository" Kind="Interface" />
+      <Type Name="IAddinRepositoryEntry" Kind="Interface" />
       <Type Name="ConsoleAddinInstaller" Kind="Class" />
       <Type Name="InstallException" Kind="Class" />
       <Type Name="Package" Kind="Class" />

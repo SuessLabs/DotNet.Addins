@@ -1,5 +1,5 @@
 <Type Name="ExtensionNodeDescription" FullName="Mono.Addins.Description.ExtensionNodeDescription">
-  <TypeSignature Language="C#" Value="public class ExtensionNodeDescription : Mono.Addins.Description.ObjectDescription, Mono.Addins.NodeElement" />
+  <TypeSignature Language="C#" Value="public class ExtensionNodeDescription : Mono.Addins.Description.ObjectDescription, Mono.Addins.INodeElement" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -10,7 +10,7 @@
   </Base>
   <Interfaces>
     <Interface>
-      <InterfaceName>Mono.Addins.NodeElement</InterfaceName>
+      <InterfaceName>Mono.Addins.INodeElement</InterfaceName>
     </Interface>
   </Interfaces>
   <Docs>
@@ -174,14 +174,14 @@
         <remarks>To be added.</remarks>
       </Docs>
     </Member>
-    <Member MemberName="Mono.Addins.NodeElement.ChildNodes">
-      <MemberSignature Language="C#" Value="Mono.Addins.NodeElementCollection Mono.Addins.NodeElement.ChildNodes { get; }" />
+    <Member MemberName="Mono.Addins.INodeElement.ChildNodes">
+      <MemberSignature Language="C#" Value="Mono.Addins.INodeElementCollection Mono.Addins.INodeElement.ChildNodes { get; }" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.NodeElementCollection</ReturnType>
+        <ReturnType>Mono.Addins.INodeElementCollection</ReturnType>
       </ReturnValue>
       <Docs>
         <summary>To be added.</summary>

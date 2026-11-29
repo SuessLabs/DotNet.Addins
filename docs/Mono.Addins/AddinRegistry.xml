@@ -421,7 +421,7 @@ The file doesn't need to be in an add-in directory belonging to the registry, ho
       <Docs>
         <param name="monitor">Progress monitor to keep track of the update operation.</param>
         <summary>Updates the add-in registry.</summary>
-        <remarks>This method must be called after modifying, installing or uninstalling add-ins. 
+        <remarks>This method must be called after modifying, installing or uninstalling add-ins.
 
 <para>
 When calling Update, every add-in added to the registry is parsed and validated, and if there is any error it will be rejected. It will also cache add-in information needed at run-time.</para><para>

@@ -29,14 +29,14 @@ TypeExtensionNode is the default extension type used when no type is provided in
         <code lang="XML">
 &lt;Addin id = "WriterService" version = "0.1.0" isroot="true"&gt;
 
-	&lt;Runtime&gt;
-		&lt;Import assembly="WriterService.dll"/&gt;
-	&lt;/Runtime&gt;
-	
-	&lt;ExtensionPoint path = "/WriterService/Writers"&gt;
-		&lt;ExtensionNode id="Writer" type="TypeExtensionNode"/&gt;
-	&lt;/ExtensionPoint&gt;
-	
+  &lt;Runtime&gt;
+    &lt;Import assembly="WriterService.dll"/&gt;
+  &lt;/Runtime&gt;
+
+  &lt;ExtensionPoint path = "/WriterService/Writers"&gt;
+    &lt;ExtensionNode id="Writer" type="TypeExtensionNode"/&gt;
+  &lt;/ExtensionPoint&gt;
+
 &lt;/Addin&gt;
   </code>
       </example>
@@ -72,7 +72,7 @@ TypeExtensionNode is the default extension type used when no type is provided in
       </AssemblyInfo>
     </Member>
     <Member MemberName="Read">
-      <MemberSignature Language="C#" Value="protected override void Read (Mono.Addins.NodeElement elem);" />
+      <MemberSignature Language="C#" Value="protected override void Read (Mono.Addins.INodeElement elem);" />
       <MemberType>Method</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -81,7 +81,7 @@ TypeExtensionNode is the default extension type used when no type is provided in
         <ReturnType>System.Void</ReturnType>
       </ReturnValue>
       <Parameters>
-        <Parameter Name="elem" Type="Mono.Addins.NodeElement" />
+        <Parameter Name="elem" Type="Mono.Addins.INodeElement" />
       </Parameters>
       <Docs>
         <param name="elem">To be added.</param>

@@ -1,5 +1,5 @@
-<Type Name="NodeElementCollection" FullName="Mono.Addins.NodeElementCollection">
-  <TypeSignature Language="C#" Value="public interface NodeElementCollection : System.Collections.IList" />
+<Type Name="INodeElementCollection" FullName="Mono.Addins.INodeElementCollection">
+  <TypeSignature Language="C#" Value="public interface INodeElementCollection : System.Collections.IList" />
   <AssemblyInfo>
     <AssemblyName>Mono.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
@@ -15,13 +15,13 @@
   </Docs>
   <Members>
     <Member MemberName="Item">
-      <MemberSignature Language="C#" Value="public Mono.Addins.NodeElement this[int n] { get; }" />
+      <MemberSignature Language="C#" Value="public Mono.Addins.INodeElement this[int n] { get; }" />
       <MemberType>Property</MemberType>
       <AssemblyInfo>
         <AssemblyVersion>0.4.0.0</AssemblyVersion>
       </AssemblyInfo>
       <ReturnValue>
-        <ReturnType>Mono.Addins.NodeElement</ReturnType>
+        <ReturnType>Mono.Addins.INodeElement</ReturnType>
       </ReturnValue>
       <Parameters>
         <Parameter Name="n" Type="System.Int32" />

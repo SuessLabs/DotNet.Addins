@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -31,44 +31,44 @@ using System;
 
 namespace Mono.Addins
 {
-	/// <summary>
-	/// Marks an assembly as being an add-in root.
-	/// </summary>
-	/// <remarks>
-	/// An add-in root is an assembly which can be extended by add-ins.
-	/// </remarks>
-	[AttributeUsage (AttributeTargets.Assembly)]
-	public class AddinRootAttribute: AddinAttribute
-	{
-		/// <summary>
-		/// Initializes a new instance
-		/// </summary>
-		public AddinRootAttribute ()
-		{
-		}
-		
-		/// <summary>
-		/// Initializes a new instance
-		/// </summary>
-		/// <param name="id">
-		/// Identifier of the add-in root
-		/// </param>
-		public AddinRootAttribute (string id): base (id)
-		{
-		}
-		
-		/// <summary>
-		/// Initializes a new instance
-		/// </summary>
-		/// <param name="id">
-		/// Identifier of the add-in root
-		/// </param>
-		/// <param name="version">
-		/// Version of the add-in root
-		/// </param>
-		public AddinRootAttribute (string id, string version): base (id, version)
-		{
-		}
-		
-	}
+  /// <summary>
+  /// Marks an assembly as being an add-in root.
+  /// </summary>
+  /// <remarks>
+  /// An add-in root is an assembly which can be extended by add-ins.
+  /// </remarks>
+  [AttributeUsage (AttributeTargets.Assembly)]
+  public class AddinRootAttribute: AddinAttribute
+  {
+    /// <summary>
+    /// Initializes a new instance
+    /// </summary>
+    public AddinRootAttribute ()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance
+    /// </summary>
+    /// <param name="id">
+    /// Identifier of the add-in root
+    /// </param>
+    public AddinRootAttribute (string id): base (id)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance
+    /// </summary>
+    /// <param name="id">
+    /// Identifier of the add-in root
+    /// </param>
+    /// <param name="version">
+    /// Version of the add-in root
+    /// </param>
+    public AddinRootAttribute (string id, string version): base (id, version)
+    {
+    }
+
+  }
 }

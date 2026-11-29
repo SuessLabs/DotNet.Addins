@@ -30,117 +30,117 @@ using Mono.Addins.Description;
 
 namespace Mono.Addins.Database
 {
-	class AddinScanDataFileGenerator: AddinFolderVisitor, IDisposable
-	{
-		string rootFolder;
-		AddinScanner scanner;
-		AddinDatabase database;
-		AddinScanDataIndex scanDataIndex;
-		AssemblyLocator locator;
-		AssemblyIndex assemblyIndex;
+  class AddinScanDataFileGenerator: AddinFolderVisitor, IDisposable
+  {
+    string _rootFolder;
+    AddinScanner _scanner;
+    AddinDatabase _database;
+    AddinScanDataIndex _scanDataIndex;
+    AssemblyLocator _locator;
+    AssemblyIndex _assemblyIndex;
 
-		List<string> foundFiles = new List<string> ();
-		List<string> foundAssemblies = new List<string> ();
+    List<string> _foundFiles = new List<string> ();
+    List<string> _foundAssemblies = new List<string> ();
 
-		public AddinScanDataFileGenerator (AddinDatabase database, AddinRegistry registry, string rootFolder): base (database)
-		{
-			this.database = database;
-			this.rootFolder = Path.GetFullPath (rootFolder);
+    public AddinScanDataFileGenerator (AddinDatabase database, AddinRegistry registry, string rootFolder): base (database)
+    {
+      this._database = database;
+      this._rootFolder = Path.GetFullPath (rootFolder);
 
-			assemblyIndex = new AssemblyIndex ();
-			locator = new AssemblyLocator (database, registry, assemblyIndex);
-			scanner = new AddinScanner (database, locator);
-		}
+      _assemblyIndex = new AssemblyIndex ();
+      _locator = new AssemblyLocator (database, registry, _assemblyIndex);
+      _scanner = new AddinScanner (database, _locator);
+    }
 
-		protected override void OnVisitFolder (IProgressStatus monitor, string path, string domain, bool recursive)
-		{
-			if (path == rootFolder) {
+    protected override void OnVisitFolder (IProgressStatus monitor, string path, string domain, bool recursive)
+    {
+      if (path == _rootFolder) {
 
-				// Create an index
-				scanDataIndex = new AddinScanDataIndex ();
+        // Create an index
+        _scanDataIndex = new AddinScanDataIndex ();
 
-				base.OnVisitFolder (monitor, path, domain, recursive);
+        base.OnVisitFolder (monitor, path, domain, recursive);
 
-				// Scan the files after visiting the folder tree. At this point the assembly index will be complete
-				// and will be able to resolve assemblies during the add-in scan
+        // Scan the files after visiting the folder tree. At this point the assembly index will be complete
+        // and will be able to resolve assemblies during the add-in scan
 
-				foreach (var file in foundFiles) {
-					if (scanner.ScanConfigAssemblies (monitor, file, ScanContext, out var config) && config != null)
-						StoreScanDataFile (monitor, file, config);
-				}
-				foreach (var file in foundAssemblies) {
-					if (scanner.ScanAssembly (monitor, file, ScanContext, out var config) && config != null)
-						StoreScanDataFile (monitor, file, config);
+        foreach (var file in _foundFiles) {
+          if (_scanner.ScanConfigAssemblies (monitor, file, ScanContext, out var config) && config != null)
+            StoreScanDataFile (monitor, file, config);
+        }
+        foreach (var file in _foundAssemblies) {
+          if (_scanner.ScanAssembly (monitor, file, ScanContext, out var config) && config != null)
+            StoreScanDataFile (monitor, file, config);
 
-					// The index contains a list of all assemblies, no matter if they are add-ins or not
-					scanDataIndex.Assemblies.Add (file);
-				}
+          // The index contains a list of all assemblies, no matter if they are add-ins or not
+          _scanDataIndex.Assemblies.Add (file);
+        }
 
-				foundFiles.Clear ();
-				foundAssemblies.Clear ();
+        _foundFiles.Clear ();
+        _foundAssemblies.Clear ();
 
-				scanDataIndex.SaveToFolder (path);
-				scanDataIndex = null;
-			} else
-				base.OnVisitFolder (monitor, path, domain, recursive);
-		}
+        _scanDataIndex.SaveToFolder (path);
+        _scanDataIndex = null;
+      } else
+        base.OnVisitFolder (monitor, path, domain, recursive);
+    }
 
-		protected override void OnVisitAddinManifestFile (IProgressStatus monitor, string file)
-		{
-			if (scanDataIndex != null)
-				foundFiles.Add (file);
-		}
+    protected override void OnVisitAddinManifestFile (IProgressStatus monitor, string file)
+    {
+      if (_scanDataIndex != null)
+        _foundFiles.Add (file);
+    }
 
-		protected override void OnVisitAssemblyFile (IProgressStatus monitor, string file)
-		{
-			if (!Util.IsManagedAssembly (file))
-				return;
-			
-			assemblyIndex.AddAssemblyLocation (file);
+    protected override void OnVisitAssemblyFile (IProgressStatus monitor, string file)
+    {
+      if (!Util.IsManagedAssembly (file))
+        return;
 
-			if (scanDataIndex != null)
-				foundAssemblies.Add (file);
-		}
+      _assemblyIndex.AddAssemblyLocation (file);
 
-		void StoreScanDataFile (IProgressStatus monitor, string file, AddinDescription config)
-		{
-			// Save a binary data file next to the scanned file
-			var scanDataFile = file + ".addindata";
-			database.SaveDescription (monitor, config, scanDataFile);
-			var md5 = Util.GetMD5 (scanDataFile);
-			scanDataIndex.Files.Add (new AddinScanData (file, md5));
-		}
+      if (_scanDataIndex != null)
+        _foundAssemblies.Add (file);
+    }
 
-		public void Dispose ()
-		{
-			scanner.Dispose ();
-		}
+    void StoreScanDataFile (IProgressStatus monitor, string file, AddinDescription config)
+    {
+      // Save a binary data file next to the scanned file
+      var scanDataFile = file + ".addindata";
+      _database.SaveDescription (monitor, config, scanDataFile);
+      var md5 = Util.GetMD5 (scanDataFile);
+      _scanDataIndex.Files.Add (new AddinScanData (file, md5));
+    }
 
-		class AssemblyLocator : IAssemblyLocator
-		{
-			// This is a custom assembly locator that will look first at the
-			// assembly index being generated during the add-in lookup, and
-			// will use a global assembly locator as fallback.
+    public void Dispose ()
+    {
+      _scanner.Dispose ();
+    }
 
-			AssemblyLocatorVisitor globalLocator;
-			AssemblyIndex index;
+    class AssemblyLocator : IAssemblyLocator
+    {
+      // This is a custom assembly locator that will look first at the
+      // assembly index being generated during the add-in lookup, and
+      // will use a global assembly locator as fallback.
 
-			public AssemblyLocator (AddinDatabase database, AddinRegistry registry, AssemblyIndex index)
-			{
-				this.index = index;
-				globalLocator = new AssemblyLocatorVisitor (database, registry, false);
-			}
+      AssemblyLocatorVisitor _globalLocator;
+      AssemblyIndex _index;
 
-			public string GetAssemblyLocation (string fullName)
-			{
-				var res = index.GetAssemblyLocation (fullName);
-				if (res != null)
-					return res;
+      public AssemblyLocator (AddinDatabase database, AddinRegistry registry, AssemblyIndex index)
+      {
+        this._index = index;
+        _globalLocator = new AssemblyLocatorVisitor (database, registry, false);
+      }
 
-				// Fallback to a global visitor
+      public string GetAssemblyLocation (string fullName)
+      {
+        var res = _index.GetAssemblyLocation (fullName);
+        if (res != null)
+          return res;
 
-				return globalLocator.GetAssemblyLocation (fullName);
-			}
-		}
-	}
+        // Fallback to a global visitor
+
+        return _globalLocator.GetAssemblyLocation (fullName);
+      }
+    }
+  }
 }

@@ -10,8 +10,8 @@
   </Base>
   <Interfaces />
   <Docs>
-    <summary>Attribute of a NodeElement.</summary>
-    <remarks>An attribute of a <see cref="T:Mono.Addins.NodeElement" />.</remarks>
+    <summary>Attribute of a INodeElement.</summary>
+    <remarks>An attribute of a <see cref="T:Mono.Addins.INodeElement" />.</remarks>
   </Docs>
   <Members>
     <Member MemberName="Name">

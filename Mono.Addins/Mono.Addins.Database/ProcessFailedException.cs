@@ -13,10 +13,10 @@
 // distribute, sublicense, and/or sell copies of the Software, and to
 // permit persons to whom the Software is furnished to do so, subject to
 // the following conditions:
-// 
+//
 // The above copyright notice and this permission notice shall be
 // included in all copies or substantial portions of the Software.
-// 
+//
 // THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
 // EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
 // MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
@@ -41,29 +41,29 @@ using Mono.Addins.Serialization;
 
 namespace Mono.Addins.Database
 {
-	class ProcessFailedException : Exception
-	{
-		StringCollection progessLog;
+  class ProcessFailedException : Exception
+  {
+    StringCollection _progessLog;
 
-		public ProcessFailedException(StringCollection progessLog) : this(progessLog, null)
-		{
-		}
+    public ProcessFailedException(StringCollection progessLog) : this(progessLog, null)
+    {
+    }
 
-		public ProcessFailedException(StringCollection progessLog, Exception ex) : base("Setup process failed.", ex)
-		{
-			this.progessLog = progessLog;
-		}
+    public ProcessFailedException(StringCollection progessLog, Exception ex) : base("Setup process failed.", ex)
+    {
+      this._progessLog = progessLog;
+    }
 
-		public StringCollection ProgessLog
-		{
-			get { return progessLog; }
-		}
+    public StringCollection ProgessLog
+    {
+      get { return _progessLog; }
+    }
 
-		public string LastLog
-		{
-			get { return progessLog.Count > 0 ? progessLog[progessLog.Count - 1] : ""; }
-		}
-	}
+    public string LastLog
+    {
+      get { return _progessLog.Count > 0 ? _progessLog[_progessLog.Count - 1] : ""; }
+    }
+  }
 }
 
 

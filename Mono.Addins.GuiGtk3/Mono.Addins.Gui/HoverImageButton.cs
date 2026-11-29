@@ -33,32 +33,32 @@ namespace Mono.Addins.GuiGtk3
 {
     class HoverImageButton : EventBox
     {
-        private static Gdk.Cursor hand_cursor = new Gdk.Cursor(Gdk.CursorType.Hand1);
+        private static Gdk.Cursor _handCursor = new Gdk.Cursor(Gdk.CursorType.Hand1);
 
-        private IconSize icon_size = IconSize.Menu;
-        private string [] icon_names = { "image-missing", Stock.MissingImage };
-        private Gdk.Pixbuf normal_pixbuf;
-        private Gdk.Pixbuf active_pixbuf;
-        private Image image;
-        private bool is_hovering;
-        private bool is_pressed;
+        private IconSize _iconSize = IconSize.Menu;
+        private string [] _iconNames = { "image-missing", Stock.MissingImage };
+        private Gdk.Pixbuf _normalPixbuf;
+        private Gdk.Pixbuf _activePixbuf;
+        private Image _image;
+        private bool _isHovering;
+        private bool _isPressed;
 
-        private bool draw_focus = true;
+        private bool _drawFocus = true;
 
-        private event EventHandler clicked;
+        private event EventHandler ClickedHandlers;
 
         public event EventHandler Clicked {
-            add { clicked += value; }
-            remove { clicked -= value; }
+            add { ClickedHandlers += value; }
+            remove { ClickedHandlers -= value; }
         }
 
         public HoverImageButton()
         {
             CanFocus = true;
 
-            image = new Image();
-            image.Show();
-            Add(image);
+            _image = new Image();
+            _image.Show();
+            Add(_image);
         }
 
         public HoverImageButton(IconSize size, string icon_name) : this(size, new string [] { icon_name })
@@ -67,42 +67,42 @@ namespace Mono.Addins.GuiGtk3
 
         public HoverImageButton(IconSize size, string [] icon_names) : this()
         {
-            this.icon_size = size;
-            this.icon_names = icon_names;
+            this._iconSize = size;
+            this._iconNames = icon_names;
         }
 
         public new void Activate()
         {
-            EventHandler handler = clicked;
+            EventHandler handler = ClickedHandlers;
             if(handler != null) {
                 handler(this, EventArgs.Empty);
             }
         }
 
-        private bool changing_style = false;
+        private bool _changingStyle = false;
         protected override void OnStyleSet(Style previous_style)
         {
-            if(changing_style) {
+            if(_changingStyle) {
                 return;
             }
 
-            changing_style = true;
-			if (normal_pixbuf == null)
-	            LoadPixbufs();
-            changing_style = false;
+            _changingStyle = true;
+      if (_normalPixbuf == null)
+              LoadPixbufs();
+            _changingStyle = false;
         }
 
         protected override bool OnEnterNotifyEvent(Gdk.EventCrossing evnt)
         {
-            image.GdkWindow.Cursor = hand_cursor;
-            is_hovering = true;
+            _image.GdkWindow.Cursor = _handCursor;
+            _isHovering = true;
             UpdateImage();
             return base.OnEnterNotifyEvent(evnt);
         }
 
         protected override bool OnLeaveNotifyEvent(Gdk.EventCrossing evnt)
         {
-            is_hovering = false;
+            _isHovering = false;
             UpdateImage();
             return base.OnLeaveNotifyEvent(evnt);
         }
@@ -128,7 +128,7 @@ namespace Mono.Addins.GuiGtk3
             }
 
             HasFocus = true;
-            is_pressed = true;
+            _isPressed = true;
             QueueDraw();
 
             return base.OnButtonPressEvent(evnt);
@@ -140,7 +140,7 @@ namespace Mono.Addins.GuiGtk3
                 return base.OnButtonReleaseEvent(evnt);
             }
 
-            is_pressed = false;
+            _isPressed = false;
             QueueDraw();
             Activate();
 
@@ -149,11 +149,11 @@ namespace Mono.Addins.GuiGtk3
 
         public new void Draw (Cairo.Context cr)
         {
-			base.Draw (cr);
+      base.Draw (cr);
 
-			PropagateDraw (Child, cr);
+      PropagateDraw (Child, cr);
 
-            if(HasFocus && draw_focus) {
+            if(HasFocus && _drawFocus) {
                 Style.PaintFocus(Style, cr, StateType.Normal, this, "button",
                     0, 0, Allocation.Width, Allocation.Height);
             }
@@ -161,31 +161,31 @@ namespace Mono.Addins.GuiGtk3
 
         private void UpdateImage()
         {
-            image.Pixbuf = is_hovering || is_pressed || HasFocus
-                ? active_pixbuf : normal_pixbuf;
+            _image.Pixbuf = _isHovering || _isPressed || HasFocus
+                ? _activePixbuf : _normalPixbuf;
         }
 
         private void LoadPixbufs()
         {
             int width, height;
-            Icon.SizeLookup(icon_size, out width, out height);
+            Icon.SizeLookup(_iconSize, out width, out height);
             IconTheme theme = IconTheme.GetForScreen(Screen);
 
-            if(normal_pixbuf != null) {
-                normal_pixbuf.Dispose();
-                normal_pixbuf = null;
+            if(_normalPixbuf != null) {
+                _normalPixbuf.Dispose();
+                _normalPixbuf = null;
             }
 
-            if(active_pixbuf != null) {
-                active_pixbuf.Dispose();
-                active_pixbuf = null;
+            if(_activePixbuf != null) {
+                _activePixbuf.Dispose();
+                _activePixbuf = null;
             }
 
-            for(int i = 0; i < icon_names.Length; i++) {
+            for(int i = 0; i < _iconNames.Length; i++) {
                 try {
-                    normal_pixbuf = RenderIcon(icon_names[i], icon_size, null)
-                        ?? theme.LoadIcon(icon_names[i], width, 0);
-                    active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30);
+                    _normalPixbuf = RenderIcon(_iconNames[i], _iconSize, null)
+                        ?? theme.LoadIcon(_iconNames[i], width, 0);
+                    _activePixbuf = ColorShiftPixbuf(_normalPixbuf, 30);
                     break;
                 } catch {
                 }
@@ -193,16 +193,16 @@ namespace Mono.Addins.GuiGtk3
 
             UpdateImage();
         }
-		
-		public Gdk.Pixbuf Pixbuf {
-			get { return this.normal_pixbuf; }
-			set { 
-				this.normal_pixbuf = value; 
-				active_pixbuf = ColorShiftPixbuf(normal_pixbuf, 30); 
-				UpdateImage();
-			}
-		}
-		
+
+    public Gdk.Pixbuf Pixbuf {
+      get { return this._normalPixbuf; }
+      set {
+        this._normalPixbuf = value;
+        _activePixbuf = ColorShiftPixbuf(_normalPixbuf, 30);
+        UpdateImage();
+      }
+    }
+
 
         private static byte PixelClamp(int val)
         {
@@ -235,29 +235,29 @@ namespace Mono.Addins.GuiGtk3
         }
 
         public string [] IconNames {
-            get { return icon_names; }
+            get { return _iconNames; }
             set {
-                icon_names = value;
+                _iconNames = value;
                 LoadPixbufs();
             }
         }
 
         public IconSize IconSize {
-            get { return icon_size; }
+            get { return _iconSize; }
             set {
-                icon_size = value;
+                _iconSize = value;
                 LoadPixbufs();
             }
         }
 
         public Image Image {
-            get { return image; }
+            get { return _image; }
         }
 
         public bool DrawFocus {
-            get { return draw_focus; }
+            get { return _drawFocus; }
             set {
-                draw_focus = value;
+                _drawFocus = value;
                 QueueDraw();
             }
         }
