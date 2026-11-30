@@ -30,11 +30,11 @@ using System.Threading;
 using System.Collections;
 using System.Collections.Specialized;
 using System.Diagnostics;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using Gtk;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
-namespace Mono.Addins.Gui
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
+namespace Lite.Addins.Gui
 {
   class InstallMonitor: IProgressStatus, IDisposable
   {

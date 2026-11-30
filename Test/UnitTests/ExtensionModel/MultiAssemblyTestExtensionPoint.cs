@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 
 using System;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly:ExtensionPoint ("/SimpleApp/MultiAssemblyTestExtensionPoint", ExtensionAttributeType=typeof(UnitTests.MultiAssemblyTestExtensionPointAttribute))]
 

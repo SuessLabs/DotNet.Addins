@@ -24,7 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   class MonoAddinsRepositoryProvider : AddinRepositoryProvider
   {

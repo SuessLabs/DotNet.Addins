@@ -1,6 +1,6 @@
 
 using System;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace SimpleApp
 {

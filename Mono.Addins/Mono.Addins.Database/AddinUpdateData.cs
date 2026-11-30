@@ -29,11 +29,11 @@
 
 using System;
 using System.Collections;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinUpdateData
   {

@@ -26,7 +26,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Declares an optional add-in module

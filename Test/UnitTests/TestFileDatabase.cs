@@ -1,5 +1,5 @@
 using System.IO;
-using Mono.Addins.Database;
+using Lite.Addins.Database;
 using NUnit.Framework;
 
 namespace UnitTests
@@ -11,7 +11,7 @@ namespace UnitTests
     [Test]
     public void TestFilePathCaseOnWindows()
     {
-      if (!Mono.Addins.Database.Util.IsWindows) {
+      if (!Lite.Addins.Database.Util.IsWindows) {
         return;
       }
 

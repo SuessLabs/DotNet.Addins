@@ -28,10 +28,10 @@
 
 using System;
 using System.Xml.Serialization;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 using System.Xml;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Definition of an add-in dependency.

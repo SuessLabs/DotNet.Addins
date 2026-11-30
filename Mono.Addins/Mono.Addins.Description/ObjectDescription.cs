@@ -30,9 +30,9 @@
 using System;
 using System.Collections.Specialized;
 using System.Xml;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Base class for add-in description definitions.

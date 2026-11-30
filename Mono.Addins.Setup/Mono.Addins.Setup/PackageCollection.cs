@@ -32,7 +32,7 @@ using System.Xml;
 using System.Xml.Serialization;
 using System.Collections.Specialized;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// A collection of packages
@@ -40,7 +40,7 @@ namespace Mono.Addins.Setup
   public class PackageCollection: CollectionBase
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Setup.PackageCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Setup.PackageCollection"/> class.
     /// </summary>
     public PackageCollection ()
     {

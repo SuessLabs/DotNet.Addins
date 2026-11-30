@@ -7,7 +7,7 @@ using System.Text;
 using System.Collections;
 using System.Globalization;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class RepositoryReader : XmlSerializationReader
   {
@@ -24,9 +24,9 @@ namespace Mono.Addins.Setup
       return ReadObject_Repository (true, true);
     }
 
-    public Mono.Addins.Setup.Repository ReadObject_Repository (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.Repository ReadObject_Repository (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.Repository ob = null;
+      Lite.Addins.Setup.Repository ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -38,7 +38,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.Repository) Activator.CreateInstance(typeof(Mono.Addins.Setup.Repository), true);
+      ob = (Lite.Addins.Setup.Repository) Activator.CreateInstance(typeof(Lite.Addins.Setup.Repository), true);
 
       Reader.MoveToElement();
 
@@ -63,9 +63,9 @@ namespace Mono.Addins.Setup
 
       bool b0=false, b1=false, b2=false, b3=false;
 
-      Mono.Addins.Setup.RepositoryEntryCollection o5;
+      Lite.Addins.Setup.RepositoryEntryCollection o5;
       o5 = ob.@Repositories;
-      Mono.Addins.Setup.RepositoryEntryCollection o7;
+      Lite.Addins.Setup.RepositoryEntryCollection o7;
       o7 = ob.@Addins;
       int n4=0, n6=0;
 
@@ -75,13 +75,13 @@ namespace Mono.Addins.Setup
         {
           if (Reader.LocalName == "Addin" && Reader.NamespaceURI == "" && !b3) {
             if (((object)o7) == null)
-              throw CreateReadOnlyCollectionException ("Mono.Addins.Setup.RepositoryEntryCollection");
+              throw CreateReadOnlyCollectionException ("Lite.Addins.Setup.RepositoryEntryCollection");
             o7.Add (ReadObject_PackageRepositoryEntry (false, true));
             n6++;
           }
           else if (Reader.LocalName == "Repository" && Reader.NamespaceURI == "" && !b2) {
             if (((object)o5) == null)
-              throw CreateReadOnlyCollectionException ("Mono.Addins.Setup.RepositoryEntryCollection");
+              throw CreateReadOnlyCollectionException ("Lite.Addins.Setup.RepositoryEntryCollection");
             o5.Add (ReadObject_ReferenceRepositoryEntry (false, true));
             n4++;
           }
@@ -111,9 +111,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Setup.PackageRepositoryEntry ReadObject_PackageRepositoryEntry (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.PackageRepositoryEntry ReadObject_PackageRepositoryEntry (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.PackageRepositoryEntry ob = null;
+      Lite.Addins.Setup.PackageRepositoryEntry ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -125,7 +125,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.PackageRepositoryEntry) Activator.CreateInstance(typeof(Mono.Addins.Setup.PackageRepositoryEntry), true);
+      ob = (Lite.Addins.Setup.PackageRepositoryEntry) Activator.CreateInstance(typeof(Lite.Addins.Setup.PackageRepositoryEntry), true);
 
       Reader.MoveToElement();
 
@@ -178,9 +178,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Setup.ReferenceRepositoryEntry ReadObject_ReferenceRepositoryEntry (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.ReferenceRepositoryEntry ReadObject_ReferenceRepositoryEntry (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.ReferenceRepositoryEntry ob = null;
+      Lite.Addins.Setup.ReferenceRepositoryEntry ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -192,7 +192,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.ReferenceRepositoryEntry) Activator.CreateInstance(typeof(Mono.Addins.Setup.ReferenceRepositoryEntry), true);
+      ob = (Lite.Addins.Setup.ReferenceRepositoryEntry) Activator.CreateInstance(typeof(Lite.Addins.Setup.ReferenceRepositoryEntry), true);
 
       Reader.MoveToElement();
 
@@ -246,9 +246,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Setup.AddinInfo ReadObject_AddinInfo (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.AddinInfo ReadObject_AddinInfo (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.AddinInfo ob = null;
+      Lite.Addins.Setup.AddinInfo ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -260,7 +260,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.AddinInfo) Activator.CreateInstance(typeof(Mono.Addins.Setup.AddinInfo), true);
+      ob = (Lite.Addins.Setup.AddinInfo) Activator.CreateInstance(typeof(Lite.Addins.Setup.AddinInfo), true);
 
       Reader.MoveToElement();
 
@@ -296,7 +296,7 @@ namespace Mono.Addins.Setup
           }
           else if (Reader.LocalName == "Dependencies" && Reader.NamespaceURI == "" && !b27) {
             if (((object)ob.@Dependencies) == null)
-              throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+              throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
             if (Reader.IsEmptyElement) {
               Reader.Skip();
             } else {
@@ -310,19 +310,19 @@ namespace Mono.Addins.Setup
                 {
                   if (Reader.LocalName == "AssemblyDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@Dependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@Dependencies.Add (ReadObject_AssemblyDependency (false, true));
                     n31++;
                   }
                   else if (Reader.LocalName == "NativeDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@Dependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@Dependencies.Add (ReadObject_NativeReference (false, true));
                     n31++;
                   }
                   else if (Reader.LocalName == "AddinDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@Dependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@Dependencies.Add (ReadObject_AddinReference (false, true));
                     n31++;
                   }
@@ -373,7 +373,7 @@ namespace Mono.Addins.Setup
           }
           else if (Reader.LocalName == "OptionalDependencies" && Reader.NamespaceURI == "" && !b28) {
             if (((object)ob.@OptionalDependencies) == null)
-              throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+              throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
             if (Reader.IsEmptyElement) {
               Reader.Skip();
             } else {
@@ -387,19 +387,19 @@ namespace Mono.Addins.Setup
                 {
                   if (Reader.LocalName == "AssemblyDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@OptionalDependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@OptionalDependencies.Add (ReadObject_AssemblyDependency (false, true));
                     n39++;
                   }
                   else if (Reader.LocalName == "NativeDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@OptionalDependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@OptionalDependencies.Add (ReadObject_NativeReference (false, true));
                     n39++;
                   }
                   else if (Reader.LocalName == "AddinDependency" && Reader.NamespaceURI == "") {
                     if (((object)ob.@OptionalDependencies) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Description.DependencyCollection");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Description.DependencyCollection");
                     ob.@OptionalDependencies.Add (ReadObject_AddinReference (false, true));
                     n39++;
                   }
@@ -415,7 +415,7 @@ namespace Mono.Addins.Setup
           }
           else if (Reader.LocalName == "Properties" && Reader.NamespaceURI == "" && !b29) {
             if (((object)ob.@Properties) == null)
-              throw CreateReadOnlyCollectionException ("Mono.Addins.Setup.AddinPropertyCollectionImpl");
+              throw CreateReadOnlyCollectionException ("Lite.Addins.Setup.AddinPropertyCollectionImpl");
             if (Reader.IsEmptyElement) {
               Reader.Skip();
             } else {
@@ -429,7 +429,7 @@ namespace Mono.Addins.Setup
                 {
                   if (Reader.LocalName == "Property" && Reader.NamespaceURI == "") {
                     if (((object)ob.@Properties) == null)
-                      throw CreateReadOnlyCollectionException ("Mono.Addins.Setup.AddinPropertyCollectionImpl");
+                      throw CreateReadOnlyCollectionException ("Lite.Addins.Setup.AddinPropertyCollectionImpl");
                     ob.@Properties.Add (ReadObject_AddinProperty (false, true));
                     n40++;
                   }
@@ -468,9 +468,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Description.AssemblyDependency ReadObject_AssemblyDependency (bool isNullable, bool checkType)
+    public Lite.Addins.Description.AssemblyDependency ReadObject_AssemblyDependency (bool isNullable, bool checkType)
     {
-      Mono.Addins.Description.AssemblyDependency ob = null;
+      Lite.Addins.Description.AssemblyDependency ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -482,7 +482,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Description.AssemblyDependency) Activator.CreateInstance(typeof(Mono.Addins.Description.AssemblyDependency), true);
+      ob = (Lite.Addins.Description.AssemblyDependency) Activator.CreateInstance(typeof(Lite.Addins.Description.AssemblyDependency), true);
 
       Reader.MoveToElement();
 
@@ -538,9 +538,9 @@ namespace Mono.Addins.Setup
 
     #pragma warning disable CS0612 // Type or member is obsolete
 
-    public Mono.Addins.Description.NativeDependency ReadObject_NativeReference (bool isNullable, bool checkType)
+    public Lite.Addins.Description.NativeDependency ReadObject_NativeReference (bool isNullable, bool checkType)
     {
-      Mono.Addins.Description.NativeDependency ob = null;
+      Lite.Addins.Description.NativeDependency ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -552,7 +552,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Description.NativeDependency) Activator.CreateInstance(typeof(Mono.Addins.Description.NativeDependency), true);
+      ob = (Lite.Addins.Description.NativeDependency) Activator.CreateInstance(typeof(Lite.Addins.Description.NativeDependency), true);
 
       Reader.MoveToElement();
 
@@ -593,9 +593,9 @@ namespace Mono.Addins.Setup
     }
     #pragma warning restore CS0612 // Type or member is obsolete
 
-    public Mono.Addins.Description.AddinDependency ReadObject_AddinReference (bool isNullable, bool checkType)
+    public Lite.Addins.Description.AddinDependency ReadObject_AddinReference (bool isNullable, bool checkType)
     {
-      Mono.Addins.Description.AddinDependency ob = null;
+      Lite.Addins.Description.AddinDependency ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -607,7 +607,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Description.AddinDependency) Activator.CreateInstance(typeof(Mono.Addins.Description.AddinDependency), true);
+      ob = (Lite.Addins.Description.AddinDependency) Activator.CreateInstance(typeof(Lite.Addins.Description.AddinDependency), true);
 
       Reader.MoveToElement();
 
@@ -661,9 +661,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Description.AddinProperty ReadObject_AddinProperty (bool isNullable, bool checkType)
+    public Lite.Addins.Description.AddinProperty ReadObject_AddinProperty (bool isNullable, bool checkType)
     {
-      Mono.Addins.Description.AddinProperty ob = null;
+      Lite.Addins.Description.AddinProperty ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -675,7 +675,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Description.AddinProperty) Activator.CreateInstance(typeof(Mono.Addins.Description.AddinProperty), true);
+      ob = (Lite.Addins.Description.AddinProperty) Activator.CreateInstance(typeof(Lite.Addins.Description.AddinProperty), true);
 
       Reader.MoveToElement();
 
@@ -747,12 +747,12 @@ namespace Mono.Addins.Setup
     public void WriteRoot_Repository (object o)
     {
       WriteStartDocument ();
-      Mono.Addins.Setup.Repository ob = (Mono.Addins.Setup.Repository) o;
+      Lite.Addins.Setup.Repository ob = (Lite.Addins.Setup.Repository) o;
       TopLevelElement ();
       WriteObject_Repository (ob, "Repository", "", true, false, true);
     }
 
-    void WriteObject_Repository (Mono.Addins.Setup.Repository ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_Repository (Lite.Addins.Setup.Repository ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -762,7 +762,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.Repository))
+      if (type == typeof(Lite.Addins.Setup.Repository))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -778,18 +778,18 @@ namespace Mono.Addins.Setup
       WriteElementString ("Url", "", ob.@Url);
       if (ob.@Repositories != null) {
         for (int n51 = 0; n51 < ob.@Repositories.Count; n51++) {
-          WriteObject_ReferenceRepositoryEntry (((Mono.Addins.Setup.ReferenceRepositoryEntry) ob.@Repositories[n51]), "Repository", "", false, false, true);
+          WriteObject_ReferenceRepositoryEntry (((Lite.Addins.Setup.ReferenceRepositoryEntry) ob.@Repositories[n51]), "Repository", "", false, false, true);
         }
       }
       if (ob.@Addins != null) {
         for (int n52 = 0; n52 < ob.@Addins.Count; n52++) {
-          WriteObject_PackageRepositoryEntry (((Mono.Addins.Setup.PackageRepositoryEntry) ob.@Addins[n52]), "Addin", "", false, false, true);
+          WriteObject_PackageRepositoryEntry (((Lite.Addins.Setup.PackageRepositoryEntry) ob.@Addins[n52]), "Addin", "", false, false, true);
         }
       }
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_ReferenceRepositoryEntry (Mono.Addins.Setup.ReferenceRepositoryEntry ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_ReferenceRepositoryEntry (Lite.Addins.Setup.ReferenceRepositoryEntry ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -799,7 +799,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.ReferenceRepositoryEntry))
+      if (type == typeof(Lite.Addins.Setup.ReferenceRepositoryEntry))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -816,7 +816,7 @@ namespace Mono.Addins.Setup
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_PackageRepositoryEntry (Mono.Addins.Setup.PackageRepositoryEntry ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_PackageRepositoryEntry (Lite.Addins.Setup.PackageRepositoryEntry ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -826,7 +826,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.PackageRepositoryEntry))
+      if (type == typeof(Lite.Addins.Setup.PackageRepositoryEntry))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -843,7 +843,7 @@ namespace Mono.Addins.Setup
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_AddinInfo (Mono.Addins.Setup.AddinInfo ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_AddinInfo (Lite.Addins.Setup.AddinInfo ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -853,7 +853,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.AddinInfo))
+      if (type == typeof(Lite.Addins.Setup.AddinInfo))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -879,16 +879,16 @@ namespace Mono.Addins.Setup
         WriteStartElement ("Dependencies", "", ob.@Dependencies);
         for (int n53 = 0; n53 < ob.@Dependencies.Count; n53++) {
           if (((object)ob.@Dependencies[n53]) == null) { }
-          else if (ob.@Dependencies[n53].GetType() == typeof(Mono.Addins.Description.AssemblyDependency)) {
-            WriteObject_AssemblyDependency (((Mono.Addins.Description.AssemblyDependency) ob.@Dependencies[n53]), "AssemblyDependency", "", false, false, true);
+          else if (ob.@Dependencies[n53].GetType() == typeof(Lite.Addins.Description.AssemblyDependency)) {
+            WriteObject_AssemblyDependency (((Lite.Addins.Description.AssemblyDependency) ob.@Dependencies[n53]), "AssemblyDependency", "", false, false, true);
           }
           #pragma warning disable CS0612 // Type or member is obsolete
-          else if (ob.@Dependencies[n53].GetType() == typeof(Mono.Addins.Description.NativeDependency)) {
-            WriteObject_NativeReference (((Mono.Addins.Description.NativeDependency) ob.@Dependencies[n53]), "NativeDependency", "", false, false, true);
+          else if (ob.@Dependencies[n53].GetType() == typeof(Lite.Addins.Description.NativeDependency)) {
+            WriteObject_NativeReference (((Lite.Addins.Description.NativeDependency) ob.@Dependencies[n53]), "NativeDependency", "", false, false, true);
           }
           #pragma warning restore CS0612 // Type or member is obsolete
-          else if (ob.@Dependencies[n53].GetType() == typeof(Mono.Addins.Description.AddinDependency)) {
-            WriteObject_AddinReference (((Mono.Addins.Description.AddinDependency) ob.@Dependencies[n53]), "AddinDependency", "", false, false, true);
+          else if (ob.@Dependencies[n53].GetType() == typeof(Lite.Addins.Description.AddinDependency)) {
+            WriteObject_AddinReference (((Lite.Addins.Description.AddinDependency) ob.@Dependencies[n53]), "AddinDependency", "", false, false, true);
           }
           else throw CreateUnknownTypeException (ob.@Dependencies[n53]);
         }
@@ -898,16 +898,16 @@ namespace Mono.Addins.Setup
         WriteStartElement ("OptionalDependencies", "", ob.@OptionalDependencies);
         for (int n54 = 0; n54 < ob.@OptionalDependencies.Count; n54++) {
           if (((object)ob.@OptionalDependencies[n54]) == null) { }
-          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Mono.Addins.Description.AssemblyDependency)) {
-            WriteObject_AssemblyDependency (((Mono.Addins.Description.AssemblyDependency) ob.@OptionalDependencies[n54]), "AssemblyDependency", "", false, false, true);
+          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Lite.Addins.Description.AssemblyDependency)) {
+            WriteObject_AssemblyDependency (((Lite.Addins.Description.AssemblyDependency) ob.@OptionalDependencies[n54]), "AssemblyDependency", "", false, false, true);
           }
           #pragma warning disable CS0612 // Type or member is obsolete
-          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Mono.Addins.Description.NativeDependency)) {
-            WriteObject_NativeReference (((Mono.Addins.Description.NativeDependency) ob.@OptionalDependencies[n54]), "NativeDependency", "", false, false, true);
+          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Lite.Addins.Description.NativeDependency)) {
+            WriteObject_NativeReference (((Lite.Addins.Description.NativeDependency) ob.@OptionalDependencies[n54]), "NativeDependency", "", false, false, true);
           }
           #pragma warning restore CS0612 // Type or member is obsolete
-          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Mono.Addins.Description.AddinDependency)) {
-            WriteObject_AddinReference (((Mono.Addins.Description.AddinDependency) ob.@OptionalDependencies[n54]), "AddinDependency", "", false, false, true);
+          else if (ob.@OptionalDependencies[n54].GetType() == typeof(Lite.Addins.Description.AddinDependency)) {
+            WriteObject_AddinReference (((Lite.Addins.Description.AddinDependency) ob.@OptionalDependencies[n54]), "AddinDependency", "", false, false, true);
           }
           else throw CreateUnknownTypeException (ob.@OptionalDependencies[n54]);
         }
@@ -923,7 +923,7 @@ namespace Mono.Addins.Setup
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_AssemblyDependency (Mono.Addins.Description.AssemblyDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_AssemblyDependency (Lite.Addins.Description.AssemblyDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -933,7 +933,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Description.AssemblyDependency))
+      if (type == typeof(Lite.Addins.Description.AssemblyDependency))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -952,7 +952,7 @@ namespace Mono.Addins.Setup
 
     #pragma warning disable CS0612 // Type or member is obsolete
 
-    void WriteObject_NativeReference (Mono.Addins.Description.NativeDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_NativeReference (Lite.Addins.Description.NativeDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -962,7 +962,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Description.NativeDependency))
+      if (type == typeof(Lite.Addins.Description.NativeDependency))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -979,7 +979,7 @@ namespace Mono.Addins.Setup
 
     #pragma warning restore CS0612 // Type or member is obsolete
 
-    void WriteObject_AddinReference (Mono.Addins.Description.AddinDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_AddinReference (Lite.Addins.Description.AddinDependency ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -989,7 +989,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Description.AddinDependency))
+      if (type == typeof(Lite.Addins.Description.AddinDependency))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -1006,7 +1006,7 @@ namespace Mono.Addins.Setup
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_AddinProperty (Mono.Addins.Description.AddinProperty ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_AddinProperty (Lite.Addins.Description.AddinProperty ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -1016,7 +1016,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Description.AddinProperty))
+      if (type == typeof(Lite.Addins.Description.AddinProperty))
       { }
       else {
         throw CreateUnknownTypeException (ob);

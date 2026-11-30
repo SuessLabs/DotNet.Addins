@@ -31,12 +31,12 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Reflection;
-using Mono.Addins.Description;
-using Mono.Addins.Serialization;
+using Lite.Addins.Description;
+using Lite.Addins.Serialization;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal class Util
   {

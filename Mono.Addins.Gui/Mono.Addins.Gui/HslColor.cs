@@ -27,7 +27,7 @@
 using System;
 using Gdk;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   struct HslColor
   {

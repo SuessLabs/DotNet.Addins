@@ -27,9 +27,9 @@
 
 using System;
 using System.Collections;
-using Mono.Addins;
+using Lite.Addins;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   class StringTableLocalizer: IAddinLocalizerFactory, IAddinLocalizer
   {

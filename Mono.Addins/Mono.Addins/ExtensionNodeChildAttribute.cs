@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Declares allowed children of an extension node type.

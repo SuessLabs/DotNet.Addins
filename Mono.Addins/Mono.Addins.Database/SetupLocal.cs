@@ -26,7 +26,7 @@
 using System;
 using System.Collections.Specialized;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class SetupLocal: ISetupHandler
   {

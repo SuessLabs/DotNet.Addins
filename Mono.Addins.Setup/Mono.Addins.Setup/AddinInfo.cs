@@ -31,9 +31,9 @@ using System.IO;
 using System.Collections;
 using System.Xml;
 using System.Xml.Serialization;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   public class AddinInfo: IAddinHeader
   {

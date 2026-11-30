@@ -35,9 +35,9 @@ using System.Text;
 using System.Reflection;
 using System.Collections.Specialized;
 
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinScanner: IDisposable
   {

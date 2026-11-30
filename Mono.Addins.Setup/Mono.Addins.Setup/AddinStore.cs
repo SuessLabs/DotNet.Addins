@@ -39,16 +39,16 @@ using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 
 using ICSharpCode.SharpZipLib.Zip;
-using Mono.Addins;
-using Mono.Addins.Setup.ProgressMonitoring;
-using Mono.Addins.Description;
-using Mono.Addins.Serialization;
+using Lite.Addins;
+using Lite.Addins.Setup.ProgressMonitoring;
+using Lite.Addins.Description;
+using Lite.Addins.Serialization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class AddinStore
   {

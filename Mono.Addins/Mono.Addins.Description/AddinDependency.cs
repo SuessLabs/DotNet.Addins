@@ -31,9 +31,9 @@ using System.Collections;
 using System.Collections.Specialized;
 using System.Xml;
 using System.Xml.Serialization;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Definition of a dependency of an add-in on another add-in.
@@ -45,14 +45,14 @@ namespace Mono.Addins.Description
     string _version;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.AddinDependency"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.AddinDependency"/> class.
     /// </summary>
     public AddinDependency ()
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.AddinDependency"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.AddinDependency"/> class.
     /// </summary>
     /// <param name='fullId'>
     /// Full identifier of the add-in (includes version)
@@ -64,7 +64,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.AddinDependency"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.AddinDependency"/> class.
     /// </summary>
     /// <param name='id'>
     /// Identifier of the add-in.

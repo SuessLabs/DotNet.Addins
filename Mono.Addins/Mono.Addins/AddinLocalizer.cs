@@ -27,9 +27,9 @@
 //
 
 using System;
-using Mono.Addins.Localization;
+using Lite.Addins.Localization;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Converts message identifiers to localized messages.

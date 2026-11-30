@@ -33,7 +33,7 @@ using System.Text;
 using System.IO;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Serialization
+namespace Lite.Addins.Serialization
 {
   internal class BinaryXmlReader
   {

@@ -26,7 +26,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Assigns an attribute value to an extension
@@ -44,7 +44,7 @@ namespace Mono.Addins
     string _path;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.ExtensionAttributeAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.ExtensionAttributeAttribute"/> class.
     /// </summary>
     /// <param name='name'>
     /// Name of the attribute
@@ -59,7 +59,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.ExtensionAttributeAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.ExtensionAttributeAttribute"/> class.
     /// </summary>
     /// <param name='type'>
     /// Type of the extension for which the attribute value is being set
@@ -78,7 +78,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.ExtensionAttributeAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.ExtensionAttributeAttribute"/> class.
     /// </summary>
     /// <param name='path'>
     /// Path of the extension for which the attribute value is being set

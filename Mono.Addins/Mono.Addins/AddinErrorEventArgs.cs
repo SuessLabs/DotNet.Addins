@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Delegate to be used in add-in error subscriptions
@@ -45,7 +45,7 @@ namespace Mono.Addins
     string _message;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinErrorEventArgs"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinErrorEventArgs"/> class.
     /// </summary>
     /// <param name='message'>
     /// Error message

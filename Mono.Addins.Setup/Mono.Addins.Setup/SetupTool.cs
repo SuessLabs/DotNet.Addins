@@ -30,15 +30,15 @@
 using System;
 using System.Xml;
 using System.Collections;
-using Mono.Addins;
-using Mono.Addins.Setup.ProgressMonitoring;
-using Mono.Addins.Setup;
+using Lite.Addins;
+using Lite.Addins.Setup.ProgressMonitoring;
+using Lite.Addins.Setup;
 using System.IO;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// A command line add-in manager.

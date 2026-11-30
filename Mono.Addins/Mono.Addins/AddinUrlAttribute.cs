@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Addin URL attribute.

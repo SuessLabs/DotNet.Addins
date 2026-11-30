@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins.Serialization
+namespace Lite.Addins.Serialization
 {
   internal interface IBinaryXmlElement
   {

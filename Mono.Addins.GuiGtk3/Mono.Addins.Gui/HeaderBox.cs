@@ -28,7 +28,7 @@
 using System;
 using Gtk;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   class HeaderBox: Bin
   {

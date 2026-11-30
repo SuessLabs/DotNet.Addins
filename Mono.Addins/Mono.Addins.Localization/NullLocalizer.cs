@@ -27,7 +27,7 @@
 
 using System;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   class NullLocalizer: IAddinLocalizer
   {

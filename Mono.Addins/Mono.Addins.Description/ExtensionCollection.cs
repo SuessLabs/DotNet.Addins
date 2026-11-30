@@ -30,7 +30,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A collection of extensions
@@ -38,7 +38,7 @@ namespace Mono.Addins.Description
   public class ExtensionCollection: ObjectDescriptionCollection<Extension>
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionCollection"/> class.
     /// </summary>
     public ExtensionCollection ()
     {
@@ -49,7 +49,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.Extension"/> at the specified index.
+    /// Gets the <see cref="Lite.Addins.Description.Extension"/> at the specified index.
     /// </summary>
     /// <param name='n'>
     /// The index.

@@ -27,7 +27,7 @@
 using System;
 using System.Text;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   enum WrappingType
   {

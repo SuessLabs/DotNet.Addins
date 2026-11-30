@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Indicates that a field or property is bound to a node attribute

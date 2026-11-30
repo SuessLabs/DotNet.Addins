@@ -28,7 +28,7 @@
 
 using System;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   /// <summary>
   /// A localizer factory.

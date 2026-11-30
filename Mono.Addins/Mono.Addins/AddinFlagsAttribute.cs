@@ -24,9 +24,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Addin flags attribute.

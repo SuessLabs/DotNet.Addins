@@ -26,8 +26,8 @@
 using System;
 using System.Linq;
 using NUnit.Framework;
-using Mono.Addins;
-using Mono.Addins.Description;
+using Lite.Addins;
+using Lite.Addins.Description;
 using System.IO;
 
 namespace UnitTests

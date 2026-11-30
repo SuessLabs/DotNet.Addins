@@ -31,15 +31,15 @@
 
 using System;
 using Gtk;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Threading;
 
-using Mono.Addins.Setup;
+using Lite.Addins.Setup;
 using Gtk;
 using UI = Gtk.Builder.ObjectAttribute;
 
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   class ManageSitesDialog : Dialog
   {
@@ -93,7 +93,7 @@ namespace Mono.Addins.GuiGtk3
 
     protected void OnAdd (object sender, EventArgs e)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.NewSiteDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.NewSiteDialog.ui", null);
       NewSiteDialog dlg = new NewSiteDialog (builder, builder.GetRawOwnedObject ("NewSiteDialog"));
       try {
         if (dlg.Run ()) {
@@ -109,7 +109,7 @@ namespace Mono.Addins.GuiGtk3
           }
 
           if (!_service.Repositories.ContainsRepository (url)) {
-            builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
+            builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
             ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
             pdlg.Show ();
             pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Registering repository"));

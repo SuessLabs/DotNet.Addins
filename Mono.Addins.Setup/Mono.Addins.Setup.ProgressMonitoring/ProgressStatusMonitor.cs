@@ -31,7 +31,7 @@ using System;
 using System.IO;
 using System.Text;
 
-namespace Mono.Addins.Setup.ProgressMonitoring
+namespace Lite.Addins.Setup.ProgressMonitoring
 {
   internal class ProgressStatusMonitor: MarshalByRefObject, IProgressMonitor
   {

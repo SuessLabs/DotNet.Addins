@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 
 using System;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly:ExtensionPoint ("/SimpleApp/AttrExtensionWithManyNodes", NodeType=typeof(UnitTests.AttrExtensionWithManyNodesExtensionNode))]
 [assembly:ExtensionPoint ("/SimpleApp/AttrExtensionWithManyNodes", NodeName="ExtraNode", NodeType=typeof(UnitTests.AttrExtensionWithManyNodesExtensionNodeExtra))]

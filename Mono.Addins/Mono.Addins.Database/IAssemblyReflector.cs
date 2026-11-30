@@ -31,7 +31,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   /// <summary>
   /// An assembly reflector
@@ -60,7 +60,7 @@ namespace Mono.Addins.Database
     /// </param>
     /// <param name='type'>
     /// Type of the attribute to be returned. It will always be one of the attribute types
-    /// defined in Mono.Addins.
+    /// defined in Lite.Addins.
     /// </param>
     /// <param name='inherit'>
     /// 'true' if inherited attributes must be returned
@@ -198,7 +198,7 @@ namespace Mono.Addins.Database
     /// </param>
     /// <param name='type'>
     /// Base type of the attribute to be returned. It will always be one of the attribute types
-    /// defined in Mono.Addins.
+    /// defined in Lite.Addins.
     /// </param>
     /// <param name='inherit'>
     /// 'true' if inherited attributes must be returned

@@ -24,7 +24,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly:AddinProperty ("Prop2", "Val2")]
 [assembly:AddinProperty ("Prop2", "ca-ES", "Val2Cat")]

@@ -30,13 +30,13 @@
 using System;
 using System.Xml;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An extension node which specifies a type.
   /// </summary>
   /// <remarks>
-  /// This class is a kind of Mono.Addins.ExtensionNode which can be used to register
+  /// This class is a kind of Lite.Addins.ExtensionNode which can be used to register
   /// types in an extension point. This is a very common case: a host application
   /// defines an interface, and add-ins create classes that implement that interface.
   /// The host will define an extension point which will use TypeExtensionNode as nodetext

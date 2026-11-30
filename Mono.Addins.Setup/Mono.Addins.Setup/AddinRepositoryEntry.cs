@@ -32,7 +32,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   public class PackageRepositoryEntry: RepositoryEntry, IAddinRepositoryEntry, IComparable
   {
@@ -58,12 +58,12 @@ namespace Mono.Addins.Setup
     public int CompareTo (object other)
     {
       PackageRepositoryEntry rep = (PackageRepositoryEntry) other;
-      string n1 = Mono.Addins.Addin.GetIdName (Addin.Id);
-      string n2 = Mono.Addins.Addin.GetIdName (rep.Addin.Id);
+      string n1 = Lite.Addins.Addin.GetIdName (Addin.Id);
+      string n2 = Lite.Addins.Addin.GetIdName (rep.Addin.Id);
       if (n1 != n2)
         return n1.CompareTo (n2);
       else
-        return Mono.Addins.Addin.CompareVersions (rep.Addin.Version, Addin.Version);
+        return Lite.Addins.Addin.CompareVersions (rep.Addin.Version, Addin.Version);
     }
 
     public IAsyncResult BeginDownloadSupportFile (string name, AsyncCallback cb, object state)

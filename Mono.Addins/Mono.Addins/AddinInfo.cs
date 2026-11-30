@@ -31,11 +31,11 @@ using System.IO;
 using System.Collections;
 using System.Xml;
 using System.Xml.Serialization;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   internal class AddinInfo
   {

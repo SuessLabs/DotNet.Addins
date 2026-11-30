@@ -34,7 +34,7 @@ using System.IO;
 using System.Reflection;
 using System.Linq;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal class AddinScanResult: MarshalByRefObject
   {

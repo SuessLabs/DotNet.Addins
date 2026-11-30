@@ -29,11 +29,11 @@
 using System;
 using System.Threading;
 using System.Collections;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   internal partial class AddinInstallerDialog : Gtk.Dialog, IProgressStatus
   {

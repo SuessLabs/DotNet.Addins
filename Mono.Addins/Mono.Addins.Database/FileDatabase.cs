@@ -30,9 +30,9 @@
 using System;
 using System.Collections;
 using System.IO;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal class FileDatabase
   {

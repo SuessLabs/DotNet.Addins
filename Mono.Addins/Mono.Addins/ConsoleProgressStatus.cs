@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An IProgressStatus class which writes output to the console.

@@ -35,7 +35,7 @@ using System.Collections.Generic;
 using System.Xml;
 using System.Collections.Immutable;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal class DatabaseConfiguration
   {

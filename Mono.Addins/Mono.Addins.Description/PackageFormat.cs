@@ -22,7 +22,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   public enum PackageFormat
   {

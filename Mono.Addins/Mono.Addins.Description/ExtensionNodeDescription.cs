@@ -30,9 +30,9 @@
 using System;
 using System.Xml;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An extension node definition.
@@ -44,7 +44,7 @@ namespace Mono.Addins.Description
     string _nodeName;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionNodeDescription"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionNodeDescription"/> class.
     /// </summary>
     /// <param name='nodeName'>
     /// Node name.

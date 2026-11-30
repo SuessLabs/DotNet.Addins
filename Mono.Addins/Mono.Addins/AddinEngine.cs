@@ -32,13 +32,13 @@ using System.Xml;
 using System.Collections;
 using System.Reflection;
 
-using Mono.Addins.Description;
-using Mono.Addins.Database;
-using Mono.Addins.Localization;
+using Lite.Addins.Description;
+using Lite.Addins.Database;
+using Lite.Addins.Localization;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An add-in engine.
@@ -114,7 +114,7 @@ namespace Mono.Addins
     public static event AddinEventHandler AddinAssembliesLoaded;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinEngine"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinEngine"/> class.
     /// </summary>
     public AddinEngine ()
     {

@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A collection of condition types
@@ -37,7 +37,7 @@ namespace Mono.Addins.Description
   public class ConditionTypeDescriptionCollection: ObjectDescriptionCollection<ConditionTypeDescription>
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ConditionTypeDescriptionCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ConditionTypeDescriptionCollection"/> class.
     /// </summary>
     public ConditionTypeDescriptionCollection ()
     {
@@ -48,7 +48,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.ConditionTypeDescription"/> at the specified index.
+    /// Gets the <see cref="Lite.Addins.Description.ConditionTypeDescription"/> at the specified index.
     /// </summary>
     /// <param name='n'>
     /// Index.

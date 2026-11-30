@@ -29,13 +29,13 @@
 
 using System;
 using Gtk;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Threading;
 
-using Mono.Addins.Setup;
+using Lite.Addins.Setup;
 
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   partial class ManageSitesDialog : Dialog
   {

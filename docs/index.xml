@@ -34,7 +34,7 @@
   <Remarks>To be added.</Remarks>
   <Copyright>To be added.</Copyright>
   <Types>
-    <Namespace Name="Mono.Addins">
+    <Namespace Name="Lite.Addins">
       <Type Name="Addin" Kind="Class" />
       <Type Name="AddinAttribute" Kind="Class" />
       <Type Name="AddinDependencyAttribute" Kind="Class" />
@@ -71,12 +71,12 @@
       <Type Name="TypeExtensionNode" Kind="Class" />
       <Type Name="TypeExtensionPointAttribute" Kind="Class" />
     </Namespace>
-    <Namespace Name="Mono.Addins.Database">
+    <Namespace Name="Lite.Addins.Database">
       <Type Name="DefaultAssemblyReflector" Kind="Class" />
       <Type Name="IAssemblyLocator" Kind="Interface" />
       <Type Name="IAssemblyReflector" Kind="Interface" />
     </Namespace>
-    <Namespace Name="Mono.Addins.Description">
+    <Namespace Name="Lite.Addins.Description">
       <Type Name="AddinDependency" Kind="Class" />
       <Type Name="AddinDescription" Kind="Class" />
       <Type Name="AddinFlags" Kind="Enumeration" />
@@ -104,17 +104,17 @@
       <Type Name="ObjectDescription" Kind="Class" />
       <Type Name="ObjectDescriptionCollection" Kind="Class" />
     </Namespace>
-    <Namespace Name="Mono.Addins.Gui">
+    <Namespace Name="Lite.Addins.Gui">
       <Type Name="AddinInstaller" Kind="Class" />
       <Type Name="AddinManagerWindow" Kind="Class" />
       <Type Name="AddinTreeWidget" Kind="Class" />
     </Namespace>
-    <Namespace Name="Mono.Addins.Localization">
+    <Namespace Name="Lite.Addins.Localization">
       <Type Name="IAddinLocalizer" Kind="Interface" />
       <Type Name="IAddinLocalizerFactory" Kind="Interface" />
       <Type Name="IPluralAddinLocalizer" Kind="Interface" />
     </Namespace>
-    <Namespace Name="Mono.Addins.Setup">
+    <Namespace Name="Lite.Addins.Setup">
       <Type Name="IAddinHeader" Kind="Interface" />
       <Type Name="IAddinRepository" Kind="Interface" />
       <Type Name="IAddinRepositoryEntry" Kind="Interface" />

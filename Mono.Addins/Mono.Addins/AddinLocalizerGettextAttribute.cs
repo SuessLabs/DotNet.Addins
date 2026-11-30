@@ -26,7 +26,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Declares a Gettext-based localizer for an add-in
@@ -38,14 +38,14 @@ namespace Mono.Addins
     string _location;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinLocalizerGettextAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinLocalizerGettextAttribute"/> class.
     /// </summary>
     public AddinLocalizerGettextAttribute ()
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinLocalizerGettextAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinLocalizerGettextAttribute"/> class.
     /// </summary>
     /// <param name='catalog'>
     /// Name of the catalog which contains the strings.
@@ -56,7 +56,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinLocalizerGettextAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinLocalizerGettextAttribute"/> class.
     /// </summary>
     /// <param name='catalog'>
     /// Name of the catalog which contains the strings.

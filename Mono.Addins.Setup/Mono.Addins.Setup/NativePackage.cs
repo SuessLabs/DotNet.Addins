@@ -27,9 +27,9 @@
 //
 
 using System;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class NativePackage: Package
   {

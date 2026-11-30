@@ -27,9 +27,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinScanDataIndex: IBinaryXmlElement
   {

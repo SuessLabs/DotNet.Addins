@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Marks an assembly as being an add-in root.

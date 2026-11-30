@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Sets the display name of an add-in
@@ -34,7 +34,7 @@ namespace Mono.Addins
   public class AddinNameAttribute: Attribute
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinNameAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinNameAttribute"/> class.
     /// </summary>
     /// <param name='name'>
     /// Name of the add-in
@@ -45,7 +45,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinNameAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinNameAttribute"/> class.
     /// </summary>
     /// <param name='name'>
     /// Name of the add-in

@@ -28,14 +28,14 @@
 
 using System;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   /// <summary>
   /// An add-in localizer.
   /// </summary>
   /// <remarks>
   /// Add-in localizers which want to provide support for localization of plural forms
-  /// can additionally implement <see cref="Mono.Addins.Localization.IPluralAddinLocalizer"/>.
+  /// can additionally implement <see cref="Lite.Addins.Localization.IPluralAddinLocalizer"/>.
   /// </remarks>
   public interface IAddinLocalizer
   {

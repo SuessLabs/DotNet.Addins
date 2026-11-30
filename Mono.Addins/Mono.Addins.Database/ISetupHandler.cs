@@ -26,7 +26,7 @@
 
 using System;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal interface ISetupHandler
   {

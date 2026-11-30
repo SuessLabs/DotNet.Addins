@@ -1,7 +1,7 @@
 
 using System;
 using TextEditor;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace TextEditor.CompilerService
 {

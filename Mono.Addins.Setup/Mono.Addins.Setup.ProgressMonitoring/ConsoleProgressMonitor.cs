@@ -29,7 +29,7 @@
 using System;
 using System.IO;
 
-namespace Mono.Addins.Setup.ProgressMonitoring
+namespace Lite.Addins.Setup.ProgressMonitoring
 {
   internal class ConsoleProgressMonitor: NullProgressMonitor
   {

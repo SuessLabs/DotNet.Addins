@@ -33,9 +33,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Reflection;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An extension node type definition.
@@ -176,7 +176,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionNodeType"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionNodeType"/> class.
     /// </summary>
     public ExtensionNodeType ()
     {

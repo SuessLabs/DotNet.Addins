@@ -32,7 +32,7 @@ using System.Collections;
 using System.Text;
 using System.IO;
 
-namespace Mono.Addins.Serialization
+namespace Lite.Addins.Serialization
 {
   internal class BinaryXmlWriter
   {

@@ -26,9 +26,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinScanDataFileGenerator: AddinFolderVisitor, IDisposable
   {

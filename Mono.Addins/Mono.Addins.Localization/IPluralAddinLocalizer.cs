@@ -27,7 +27,7 @@
 
 using System;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   /// <summary>
   /// A localizer that supports localization of plural forms.

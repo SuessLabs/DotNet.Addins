@@ -30,7 +30,7 @@
 using System;
 using Gtk;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   [System.ComponentModel.ToolboxItem(true)]
   class SearchEntry : EventBox

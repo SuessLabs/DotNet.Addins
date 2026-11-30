@@ -26,7 +26,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Declares a custom localizer for an add-in.
@@ -38,18 +38,18 @@ namespace Mono.Addins
     string _typeName;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinLocalizerAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinLocalizerAttribute"/> class.
     /// </summary>
     public AddinLocalizerAttribute ()
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinLocalizerAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinLocalizerAttribute"/> class.
     /// </summary>
     /// <param name='type'>
     /// The type of the localizer. This type must implement the
-    /// <see cref="Mono.Addins.Localization.IAddinLocalizerFactory"/> interface.
+    /// <see cref="Lite.Addins.Localization.IAddinLocalizerFactory"/> interface.
     /// </param>
     public AddinLocalizerAttribute (Type type)
     {

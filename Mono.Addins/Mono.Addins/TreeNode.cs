@@ -30,12 +30,12 @@
 using System;
 using System.Text;
 using System.Collections;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   class TreeNode
   {

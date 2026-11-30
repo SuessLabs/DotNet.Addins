@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// This attribute can be applied to an ExtensionNode subclass to specify the default name and description.

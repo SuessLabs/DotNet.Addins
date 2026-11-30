@@ -30,7 +30,7 @@
 using System;
 using System.IO;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   public interface IProgressMonitor: IDisposable
   {

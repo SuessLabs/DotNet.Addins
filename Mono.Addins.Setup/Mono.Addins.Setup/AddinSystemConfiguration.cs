@@ -32,7 +32,7 @@ using System.Collections.Specialized;
 using System.Xml;
 using System.Xml.Serialization;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class AddinSystemConfiguration
   {

@@ -33,7 +33,7 @@ using System.Text;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Setup.ProgressMonitoring
+namespace Lite.Addins.Setup.ProgressMonitoring
 {
   internal delegate void LogTextEventHandler (string writtenText);
 

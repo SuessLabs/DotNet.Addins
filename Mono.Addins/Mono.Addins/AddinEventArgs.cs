@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Delegate to be used in add-in engine events
@@ -44,7 +44,7 @@ namespace Mono.Addins
     string _addinId;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinEventArgs"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinEventArgs"/> class.
     /// </summary>
     /// <param name='addinId'>
     /// Add-in identifier.

@@ -26,12 +26,12 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
-using Mono.Addins.Setup;
+using Lite.Addins.Setup;
 using System.Text;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Linq;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   [System.ComponentModel.ToolboxItem(true)]
   partial class AddinInfoView : Gtk.Bin

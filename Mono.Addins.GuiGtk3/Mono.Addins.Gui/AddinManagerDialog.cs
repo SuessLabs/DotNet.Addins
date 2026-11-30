@@ -30,16 +30,16 @@
 
 using System;
 using Gtk;
-using Mono.Addins.Setup;
-using Mono.Addins;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Threading;
 using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 using UI = Gtk.Builder.ObjectAttribute;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   class AddinManagerDialog : Dialog, IDisposable
   {
@@ -258,7 +258,7 @@ namespace Mono.Addins.GuiGtk3
 
     internal void OnManageRepos (object sender, EventArgs e)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui", null);
       ManageSitesDialog dlg = new ManageSitesDialog (_service, builder, builder.GetRawOwnedObject ("ManageSitesDialog"));
       try {
         dlg.Run ();
@@ -451,7 +451,7 @@ namespace Mono.Addins.GuiGtk3
 
     void ManageSites ()
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui", null);
       ManageSitesDialog dlg = new ManageSitesDialog (_service, builder, builder.GetRawOwnedObject ("ManageSitesDialog"));
       try {
         dlg.Run ();
@@ -478,7 +478,7 @@ namespace Mono.Addins.GuiGtk3
 
     protected virtual void OnButtonRefreshClicked (object sender, System.EventArgs e)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
       ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
       pdlg.Show ();
       pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Updating repository"));
@@ -504,7 +504,7 @@ namespace Mono.Addins.GuiGtk3
 
     protected virtual void OnInstallClicked (object sender, System.EventArgs e)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
       InstallDialog dlg = new InstallDialog (_service, builder, builder.GetRawOwnedObject ("InstallDialog"));
       try {
         List<IAddinRepositoryEntry> selectedEntry = ((AddinInfoView)sender).SelectedEntries;
@@ -519,7 +519,7 @@ namespace Mono.Addins.GuiGtk3
     protected virtual void OnUninstallClicked (object sender, System.EventArgs e)
     {
       List<Addin> selectedAddin = ((AddinInfoView)sender).SelectedAddins;
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
       InstallDialog dlg = new InstallDialog (_service, builder, builder.GetRawOwnedObject ("InstallDialog"));
       try {
         dlg.InitForUninstall (selectedAddin.ToArray ());
@@ -534,7 +534,7 @@ namespace Mono.Addins.GuiGtk3
     protected virtual void OnUpdateClicked (object sender, System.EventArgs e)
     {
       List<IAddinRepositoryEntry> selectedEntry = ((AddinInfoView)sender).SelectedEntries;
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
       InstallDialog dlg = new InstallDialog (_service, builder, builder.GetRawOwnedObject ("InstallDialog"));
       try {
         dlg.InitForInstall (selectedEntry.ToArray ());
@@ -563,7 +563,7 @@ namespace Mono.Addins.GuiGtk3
       object[] data = _updatesTree.AddinsData;
       IAddinRepositoryEntry[] entries = new IAddinRepositoryEntry [data.Length];
       Array.Copy (data, entries, data.Length);
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
       InstallDialog dlg = new InstallDialog (_service, builder, builder.GetRawOwnedObject ("InstallDialog"));
       try {
         dlg.InitForInstall (entries);
@@ -607,7 +607,7 @@ namespace Mono.Addins.GuiGtk3
         dlg.Destroy ();
       }
 
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui", null);
       InstallDialog idlg = new InstallDialog (_service, builder, builder.GetRawOwnedObject ("InstallDialog"));
       try {
         idlg.InitForInstall (files);

@@ -31,10 +31,10 @@ using System;
 using System.Linq;
 using System.IO;
 using System.Collections;
-using Mono.Addins.Setup.ProgressMonitoring;
+using Lite.Addins.Setup.ProgressMonitoring;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// A registry of on-line repositories

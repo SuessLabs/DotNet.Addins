@@ -31,13 +31,13 @@
 
 using System;
 using Gtk;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   internal class Services
   {
@@ -59,7 +59,7 @@ namespace Mono.Addins.GuiGtk3
 
     public static void ShowError (Exception ex, string message, Window parent, bool modal)
     {
-      Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ErrorDialog.ui", null);
+      Gtk.Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.ErrorDialog.ui", null);
       ErrorDialog dlg = new ErrorDialog (builder, builder.GetRawOwnedObject ("ErrorDialog"));
 
       if (message == null) {

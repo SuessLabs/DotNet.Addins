@@ -32,12 +32,12 @@ using System.IO;
 using System.Xml;
 using System.Collections;
 using System.Collections.Specialized;
-using Mono.Addins.Database;
-using Mono.Addins.Description;
+using Lite.Addins.Database;
+using Lite.Addins.Description;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An add-in registry.
@@ -61,7 +61,7 @@ namespace Mono.Addins
   /// merged with the manifest information (if there is one) to create a complete add-in
   /// description ready to be used at run-time.
   ///
-  /// Mono.Addins allows sharing an add-in registry among several applications. In this context,
+  /// Lite.Addins allows sharing an add-in registry among several applications. In this context,
   /// all applications sharing the registry share the same extension point model, and it is
   /// possible to implement add-ins which extend several hosts.
   /// </remarks>
@@ -121,7 +121,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinRegistry"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinRegistry"/> class.
     /// </summary>
     /// <param name='registryPath'>
     /// Location of the add-in registry.
@@ -150,7 +150,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinRegistry"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinRegistry"/> class.
     /// </summary>
     /// <param name='registryPath'>
     /// Location of the add-in registry.
@@ -581,7 +581,7 @@ namespace Mono.Addins
     /// </summary>
     public void DumpFile (string file)
     {
-      Mono.Addins.Serialization.BinaryXmlReader.DumpFile (file);
+      Lite.Addins.Serialization.BinaryXmlReader.DumpFile (file);
     }
 
     /// <summary>

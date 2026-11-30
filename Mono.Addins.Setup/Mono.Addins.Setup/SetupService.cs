@@ -35,12 +35,12 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 using ICSharpCode.SharpZipLib.Zip;
-using Mono.Addins.Database;
-using Mono.Addins.Description;
-using Mono.Addins.Setup.ProgressMonitoring;
+using Lite.Addins.Database;
+using Lite.Addins.Description;
+using Lite.Addins.Setup.ProgressMonitoring;
 using Mono.PkgConfig;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// Provides tools for managing add-ins
@@ -699,7 +699,7 @@ namespace Mono.Addins.Setup
       case "vsix": return "application/zip";
       case "zip": return "application/zip";
       case "dll": return "application/octet-stream";
-      case "info": return "text/xml";//Mono.Addins info file
+      case "info": return "text/xml";//Lite.Addins info file
       default: return "application/octet-stream";
       }
     }

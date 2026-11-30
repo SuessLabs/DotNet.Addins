@@ -30,7 +30,7 @@
 using System;
 using System.Runtime.Serialization;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Exception thrown when the add-in engine can't find a required add-in dependency

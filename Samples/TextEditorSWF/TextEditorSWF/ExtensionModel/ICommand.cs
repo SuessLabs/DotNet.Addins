@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace TextEditorSWF.ExtensionModel
 {

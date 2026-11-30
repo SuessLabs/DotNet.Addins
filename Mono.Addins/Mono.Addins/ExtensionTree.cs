@@ -31,11 +31,11 @@ using System;
 using System.Collections;
 using System.Reflection;
 using System.Xml;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections.Generic;
-using Mono.Addins.Database;
+using Lite.Addins.Database;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   internal class ExtensionTree: TreeNode
   {

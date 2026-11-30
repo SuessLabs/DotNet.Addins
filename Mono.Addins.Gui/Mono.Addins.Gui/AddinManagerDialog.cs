@@ -28,15 +28,15 @@
 
 using System;
 using Gtk;
-using Mono.Addins.Setup;
-using Mono.Addins;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Threading;
 using System.Text;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   partial class AddinManagerDialog : Dialog, IDisposable
   {

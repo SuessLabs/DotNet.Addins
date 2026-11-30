@@ -28,9 +28,9 @@
 
 
 using System;
-using Mono.Addins.Setup;
+using Lite.Addins.Setup;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   public class AddinManagerWindow
   {

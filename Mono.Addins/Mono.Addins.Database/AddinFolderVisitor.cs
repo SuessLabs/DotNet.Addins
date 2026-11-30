@@ -30,7 +30,7 @@ using System.IO;
 using System.Linq;
 using System.Xml;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinFolderVisitor
   {

@@ -29,7 +29,7 @@
 using System;
 
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class ReferenceRepositoryEntry: RepositoryEntry
   {

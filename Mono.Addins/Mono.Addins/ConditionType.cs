@@ -29,11 +29,11 @@
 
 using System;
 using System.Xml;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// A condition evaluator.

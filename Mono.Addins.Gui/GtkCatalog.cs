@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   internal static class GtkCatalog
   {

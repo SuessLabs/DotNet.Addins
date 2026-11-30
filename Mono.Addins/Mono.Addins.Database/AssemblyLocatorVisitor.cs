@@ -28,7 +28,7 @@ using System.IO;
 using System.Reflection;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AssemblyLocatorVisitor: AddinFolderVisitor, IAssemblyLocator
   {

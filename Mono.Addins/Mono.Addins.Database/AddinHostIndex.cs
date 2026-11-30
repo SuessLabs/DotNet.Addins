@@ -29,11 +29,11 @@
 
 using System;
 using System.Collections;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 using System.IO;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinHostIndex: IBinaryXmlElement
   {

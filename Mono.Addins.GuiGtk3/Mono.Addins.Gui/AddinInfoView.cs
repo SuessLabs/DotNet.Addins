@@ -28,14 +28,14 @@
 using System;
 using System.IO;
 using System.Collections.Generic;
-using Mono.Addins.Setup;
+using Lite.Addins.Setup;
 using System.Text;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Linq;
 using UI = Gtk.Builder.ObjectAttribute;
 using Gtk;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   [System.ComponentModel.ToolboxItem(true)]
   class AddinInfoView : Gtk.Bin
@@ -76,7 +76,7 @@ namespace Mono.Addins.GuiGtk3
 
     public AddinInfoView ()
     {
-      Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.AddinInfoView.ui", null);
+      Builder builder = new Gtk.Builder (null, "Lite.Addins.GuiGtk3.interfaces.AddinInfoView.ui", null);
       builder.Autoconnect (this);
       Add ((Box) builder.GetObject ("AddinInfoView"));
       AllowInstall = true;

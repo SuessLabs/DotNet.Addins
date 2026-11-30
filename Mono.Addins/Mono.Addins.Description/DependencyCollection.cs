@@ -29,7 +29,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A collection of dependency definitions.
@@ -37,7 +37,7 @@ namespace Mono.Addins.Description
   public class DependencyCollection: ObjectDescriptionCollection<Dependency>
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.DependencyCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.DependencyCollection"/> class.
     /// </summary>
     public DependencyCollection ()
     {
@@ -48,7 +48,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.Dependency"/> at the specified index.
+    /// Gets the <see cref="Lite.Addins.Description.Dependency"/> at the specified index.
     /// </summary>
     /// <param name='n'>
     /// The idnex.

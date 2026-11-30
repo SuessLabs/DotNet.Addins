@@ -28,7 +28,7 @@ using System;
 using System.Net;
 using System.Net.Http;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// Creates a HttpClient with support for authenticated proxies.

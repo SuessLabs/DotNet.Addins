@@ -31,9 +31,9 @@ using System.Collections;
 using System.Collections.Specialized;
 using System.Xml;
 using System.Xml.Serialization;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Definition of a dependency of an add-in on an assembly.
@@ -45,7 +45,7 @@ namespace Mono.Addins.Description
     string _package;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.AssemblyDependency"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.AssemblyDependency"/> class.
     /// </summary>
     public AssemblyDependency ()
     {

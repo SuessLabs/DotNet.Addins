@@ -1,7 +1,7 @@
 
 using System;
 using NUnit.Framework;
-using Mono.Addins;
+using Lite.Addins;
 using System.IO;
 using SimpleApp;
 using System.Xml.Serialization;
@@ -202,7 +202,7 @@ namespace UnitTests
     [Test]
     public void TestAddinAssemblyLoading ()
     {
-      // Test for bug 672858 - Mono.Addins causes error in XML serializer
+      // Test for bug 672858 - Lite.Addins causes error in XML serializer
       Environment.SetEnvironmentVariable ("MONO_XMLSERIALIZER_THS","0");
       XmlSerializer ser = new XmlSerializer (typeof(TestClass));
       ser.Serialize (new StringWriter (), new TestClass ());

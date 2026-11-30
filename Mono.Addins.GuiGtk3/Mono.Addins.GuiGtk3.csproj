@@ -4,7 +4,7 @@
   <PropertyGroup>
     <ProjectGuid>{410A7DC9-E7DA-43E6-B592-93E2A344B660}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <RootNamespace>Mono.Addins.GuiGtk3</RootNamespace>
+    <RootNamespace>Lite.Addins.GuiGtk3</RootNamespace>
     <AssemblyName>Mono.Addins.GuiGtk3</AssemblyName>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\mono-addins.snk</AssemblyOriginatorKeyFile>
@@ -333,28 +333,28 @@
       <LogicalName>icons.web-search-16~dark@2x.png</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\AddinManagerDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\AddinInfoView.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.AddinInfoView.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.AddinInfoView.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\AddinInstallerDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.AddinInstallerDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.AddinInstallerDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\ManageSitesDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.ManageSitesDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\InstallDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.InstallDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.InstallDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\ProgressDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.ProgressDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\NewSiteDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.NewSiteDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.NewSiteDialog.ui</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="interfaces\ErrorDialog.ui.xml">
-      <LogicalName>Mono.Addins.GuiGtk3.interfaces.ErrorDialog.ui</LogicalName>
+      <LogicalName>Lite.Addins.GuiGtk3.interfaces.ErrorDialog.ui</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

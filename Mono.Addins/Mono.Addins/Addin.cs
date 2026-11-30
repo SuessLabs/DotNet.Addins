@@ -32,11 +32,11 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Collections.Specialized;
-using Mono.Addins.Description;
-using Mono.Addins.Database;
+using Lite.Addins.Description;
+using Lite.Addins.Database;
 using System.Linq;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An add-in.
@@ -124,10 +124,10 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Returns a <see cref="System.String"/> that represents the current <see cref="Mono.Addins.Addin"/>.
+    /// Returns a <see cref="System.String"/> that represents the current <see cref="Lite.Addins.Addin"/>.
     /// </summary>
     /// <returns>
-    /// A <see cref="System.String"/> that represents the current <see cref="Mono.Addins.Addin"/>.
+    /// A <see cref="System.String"/> that represents the current <see cref="Lite.Addins.Addin"/>.
     /// </returns>
     public override string ToString ()
     {

@@ -30,9 +30,9 @@ using System;
 using System.Collections;
 using System.Xml;
 using System.Xml.Serialization;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
 #pragma warning disable 1591
   [Obsolete]

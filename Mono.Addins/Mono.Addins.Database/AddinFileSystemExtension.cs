@@ -27,7 +27,7 @@ using System;
 using System.IO;
 using System.Reflection;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   /// <summary>
   /// An add-in file system extension.
@@ -175,12 +175,12 @@ namespace Mono.Addins.Database
       string asmFile = Path.Combine (Path.GetDirectoryName (GetType().Assembly.Location), "Mono.Addins.CecilReflector.dll");
       if (File.Exists (asmFile)) {
         var asm = Assembly.LoadFrom (asmFile);
-        t = asm.GetType ("Mono.Addins.CecilReflector.Reflector");
+        t = asm.GetType ("Lite.Addins.CecilReflector.Reflector");
       }
       else {
         string refName = GetType().Assembly.FullName;
         int i = refName.IndexOf (',');
-        refName = "Mono.Addins.CecilReflector.Reflector, Mono.Addins.CecilReflector" + refName.Substring (i);
+        refName = "Lite.Addins.CecilReflector.Reflector, Mono.Addins.CecilReflector" + refName.Substring (i);
         try
         {
           t = Type.GetType(refName, false);
@@ -216,7 +216,7 @@ namespace Mono.Addins.Database
     }
 
     /// <summary>
-    /// Gets a value indicating whether this <see cref="Mono.Addins.Database.AddinFileSystemExtension"/> needs to be isolated from the main execution process
+    /// Gets a value indicating whether this <see cref="Lite.Addins.Database.AddinFileSystemExtension"/> needs to be isolated from the main execution process
     /// </summary>
     /// <value>
     /// <c>true</c> if requires isolation; otherwise, <c>false</c>.

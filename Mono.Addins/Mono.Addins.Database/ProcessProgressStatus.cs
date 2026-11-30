@@ -31,7 +31,7 @@ using System;
 using System.Collections.Specialized;
 using System.IO;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   internal class ProcessProgressStatus: MarshalByRefObject, IProgressStatus, IOperationProgressStatus
   {

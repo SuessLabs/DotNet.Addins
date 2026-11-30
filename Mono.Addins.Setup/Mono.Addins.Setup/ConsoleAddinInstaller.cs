@@ -29,7 +29,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// An IAddinInstaller implementation which interacts with the user through the console
@@ -41,7 +41,7 @@ namespace Mono.Addins.Setup
     int _logLevel = 1;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Setup.ConsoleAddinInstaller"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Setup.ConsoleAddinInstaller"/> class.
     /// </summary>
     public ConsoleAddinInstaller ()
     {

@@ -30,7 +30,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Serialization
+namespace Lite.Addins.Serialization
 {
   internal class BinaryXmlTypeMap
   {

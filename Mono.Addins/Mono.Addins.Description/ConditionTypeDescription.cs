@@ -30,9 +30,9 @@
 using System;
 using System.Xml;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A condition type definition.
@@ -45,7 +45,7 @@ namespace Mono.Addins.Description
     string _description;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ConditionTypeDescription"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ConditionTypeDescription"/> class.
     /// </summary>
     public ConditionTypeDescription ()
     {

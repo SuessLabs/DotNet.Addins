@@ -7,7 +7,7 @@ using System.Text;
 using System.Collections;
 using System.Globalization;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class AddinSystemConfigurationReader : XmlSerializationReader
   {
@@ -24,9 +24,9 @@ namespace Mono.Addins.Setup
       return ReadObject_AddinSystemConfiguration (true, true);
     }
 
-    public Mono.Addins.Setup.AddinSystemConfiguration ReadObject_AddinSystemConfiguration (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.AddinSystemConfiguration ReadObject_AddinSystemConfiguration (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.AddinSystemConfiguration ob = null;
+      Lite.Addins.Setup.AddinSystemConfiguration ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -38,7 +38,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.AddinSystemConfiguration) Activator.CreateInstance(typeof(Mono.Addins.Setup.AddinSystemConfiguration), true);
+      ob = (Lite.Addins.Setup.AddinSystemConfiguration) Activator.CreateInstance(typeof(Lite.Addins.Setup.AddinSystemConfiguration), true);
 
       Reader.MoveToElement();
 
@@ -179,9 +179,9 @@ namespace Mono.Addins.Setup
       return ob;
     }
 
-    public Mono.Addins.Setup.RepositoryRecord ReadObject_RepositoryRecord (bool isNullable, bool checkType)
+    public Lite.Addins.Setup.RepositoryRecord ReadObject_RepositoryRecord (bool isNullable, bool checkType)
     {
-      Mono.Addins.Setup.RepositoryRecord ob = null;
+      Lite.Addins.Setup.RepositoryRecord ob = null;
       if (isNullable && ReadNull()) return null;
 
       if (checkType)
@@ -193,7 +193,7 @@ namespace Mono.Addins.Setup
           throw CreateUnknownTypeException(t);
       }
 
-      ob = (Mono.Addins.Setup.RepositoryRecord) Activator.CreateInstance(typeof(Mono.Addins.Setup.RepositoryRecord), true);
+      ob = (Lite.Addins.Setup.RepositoryRecord) Activator.CreateInstance(typeof(Lite.Addins.Setup.RepositoryRecord), true);
 
       Reader.MoveToElement();
 
@@ -292,12 +292,12 @@ namespace Mono.Addins.Setup
     public void WriteRoot_AddinSystemConfiguration (object o)
     {
       WriteStartDocument ();
-      Mono.Addins.Setup.AddinSystemConfiguration ob = (Mono.Addins.Setup.AddinSystemConfiguration) o;
+      Lite.Addins.Setup.AddinSystemConfiguration ob = (Lite.Addins.Setup.AddinSystemConfiguration) o;
       TopLevelElement ();
       WriteObject_AddinSystemConfiguration (ob, "AddinSystemConfiguration", "", true, false, true);
     }
 
-    void WriteObject_AddinSystemConfiguration (Mono.Addins.Setup.AddinSystemConfiguration ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_AddinSystemConfiguration (Lite.Addins.Setup.AddinSystemConfiguration ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -307,7 +307,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.AddinSystemConfiguration))
+      if (type == typeof(Lite.Addins.Setup.AddinSystemConfiguration))
       { }
       else {
         throw CreateUnknownTypeException (ob);
@@ -322,7 +322,7 @@ namespace Mono.Addins.Setup
       if (ob.@Repositories != null) {
         WriteStartElement ("Repositories", "", ob.@Repositories);
         for (int n22 = 0; n22 < ob.@Repositories.Count; n22++) {
-          WriteObject_RepositoryRecord (((Mono.Addins.Setup.RepositoryRecord) ob.@Repositories[n22]), "Repository", "", false, false, true);
+          WriteObject_RepositoryRecord (((Lite.Addins.Setup.RepositoryRecord) ob.@Repositories[n22]), "Repository", "", false, false, true);
         }
         WriteEndElement (ob.@Repositories);
       }
@@ -344,7 +344,7 @@ namespace Mono.Addins.Setup
       if (writeWrappingElem) WriteEndElement (ob);
     }
 
-    void WriteObject_RepositoryRecord (Mono.Addins.Setup.RepositoryRecord ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
+    void WriteObject_RepositoryRecord (Lite.Addins.Setup.RepositoryRecord ob, string element, string namesp, bool isNullable, bool needType, bool writeWrappingElem)
     {
       if (((object)ob) == null)
       {
@@ -354,7 +354,7 @@ namespace Mono.Addins.Setup
       }
 
       System.Type type = ob.GetType ();
-      if (type == typeof(Mono.Addins.Setup.RepositoryRecord))
+      if (type == typeof(Lite.Addins.Setup.RepositoryRecord))
       { }
       else {
         throw CreateUnknownTypeException (ob);

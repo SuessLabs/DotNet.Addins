@@ -31,13 +31,13 @@
 using System;
 using System.Threading;
 using System.Collections;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using Gtk;
 using UI = Gtk.Builder.ObjectAttribute;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   internal class AddinInstallerDialog : Gtk.Dialog, IProgressStatus
   {

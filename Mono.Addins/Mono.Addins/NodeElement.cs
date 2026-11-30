@@ -30,7 +30,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// An extension node element.
@@ -101,7 +101,7 @@ namespace Mono.Addins
   public interface INodeElementCollection: IList, ICollection, IEnumerable
   {
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.INodeElement"/> at the specified index
+    /// Gets the <see cref="Lite.Addins.INodeElement"/> at the specified index
     /// </summary>
     /// <param name='n'>
     /// Index

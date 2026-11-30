@@ -33,7 +33,7 @@ using System.Xml;
 using System.Xml.Serialization;
 
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class RepositoryRecord: IAddinRepository
   {
@@ -164,7 +164,7 @@ namespace Mono.Addins.Setup
     }
 
     /// <summary>
-    /// Gets a value indicating whether this <see cref="Mono.Addins.Setup.IAddinRepository"/> is enabled.
+    /// Gets a value indicating whether this <see cref="Lite.Addins.Setup.IAddinRepository"/> is enabled.
     /// </summary>
     /// <value>
     /// <c>true</c> if enabled; otherwise, <c>false</c>.

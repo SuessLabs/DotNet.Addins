@@ -27,7 +27,7 @@
 
 using System;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Add-in flags

@@ -1,6 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
-using Mono.Addins;
+using Lite.Addins;
 
 // Information about this assembly is defined by the following
 // attributes.

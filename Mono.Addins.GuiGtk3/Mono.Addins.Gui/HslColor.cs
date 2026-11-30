@@ -27,7 +27,7 @@
 using System;
 using Gdk;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   struct HslColor
   {

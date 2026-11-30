@@ -30,7 +30,7 @@
 using System;
 using System.IO;
 
-namespace Mono.Addins.MSBuild
+namespace Lite.Addins.MSBuild
 {
   internal class Util
   {

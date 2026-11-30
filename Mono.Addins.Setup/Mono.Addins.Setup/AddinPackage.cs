@@ -37,13 +37,13 @@ using System.Collections.Specialized;
 using System.Net;
 
 using ICSharpCode.SharpZipLib.Zip;
-using Mono.Addins;
-using Mono.Addins.Description;
+using Lite.Addins;
+using Lite.Addins.Description;
 using System.Collections.Generic;
 using System.Linq;
-using Mono.Addins.Database;
+using Lite.Addins.Database;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class AddinPackage: Package
   {
@@ -128,7 +128,7 @@ namespace Mono.Addins.Setup
     {
       if (service.Registry.IsRegisteredForUninstall (_info.Id))
         throw new InstallException ("The addin " + _info.Name + " v" + _info.Version + " is scheduled for uninstallation. Please restart the application before trying to install it again.");
-      if (service.Registry.GetAddin (Mono.Addins.Addin.GetFullId (_info.Namespace, _info.Id, _info.Version), true) != null)
+      if (service.Registry.GetAddin (Lite.Addins.Addin.GetFullId (_info.Namespace, _info.Id, _info.Version), true) != null)
         throw new InstallException ("The addin " + _info.Name + " v" + _info.Version + " is already installed.");
 
       if (_url != null)
@@ -206,7 +206,7 @@ namespace Mono.Addins.Setup
 
     internal override void Resolve (IProgressMonitor monitor, AddinStore service, PackageCollection toInstall, PackageCollection toUninstall, PackageCollection installedRequired, DependencyCollection unresolved)
     {
-      Addin ia = service.Registry.GetAddin (Mono.Addins.Addin.GetIdName (_info.Id));
+      Addin ia = service.Registry.GetAddin (Lite.Addins.Addin.GetIdName (_info.Id));
 
       if (ia != null) {
         Package p = AddinPackage.FromInstalledAddin (ia);

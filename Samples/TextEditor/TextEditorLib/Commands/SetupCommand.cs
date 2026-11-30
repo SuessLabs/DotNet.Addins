@@ -1,6 +1,6 @@
 
 using System;
-using Mono.Addins.Gui;
+using Lite.Addins.Gui;
 
 namespace TextEditor
 {

@@ -30,7 +30,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   abstract class DownloadFileRequest : IDisposable
   {

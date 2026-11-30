@@ -31,10 +31,10 @@ using System;
 using System.IO;
 using System.Collections;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinScanFolderInfo: IBinaryXmlElement
   {

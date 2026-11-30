@@ -30,12 +30,12 @@
 using System;
 using System.Collections;
 using System.Xml;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 using System.Collections.Specialized;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An extension node set definition.
@@ -125,7 +125,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionNodeSet"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionNodeSet"/> class.
     /// </summary>
     public ExtensionNodeSet ()
     {

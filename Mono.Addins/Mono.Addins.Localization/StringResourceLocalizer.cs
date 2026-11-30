@@ -26,9 +26,9 @@
 //
 
 using System;
-using Mono.Addins;
+using Lite.Addins;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   class StringResourceLocalizer: IAddinLocalizerFactory, IAddinLocalizer
   {

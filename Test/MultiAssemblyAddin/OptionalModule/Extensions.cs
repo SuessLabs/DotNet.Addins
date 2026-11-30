@@ -26,7 +26,7 @@
 
 using System;
 using UnitTests;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly:AddinDependency ("SimpleApp.HelloWorldExtension", "0.1.0")]
 

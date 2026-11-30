@@ -26,8 +26,8 @@
 using System;
 using System.Linq;
 using NUnit.Framework;
-using Mono.Addins.Setup;
-using Mono.Addins;
+using Lite.Addins.Setup;
+using Lite.Addins;
 using System.IO;
 using System.Globalization;
 

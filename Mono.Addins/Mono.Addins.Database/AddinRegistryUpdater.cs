@@ -27,7 +27,7 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class AddinRegistryUpdater: AddinFolderVisitor
   {

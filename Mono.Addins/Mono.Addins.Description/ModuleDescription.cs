@@ -32,11 +32,11 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
-using Mono.Addins.Database;
+using Lite.Addins.Serialization;
+using Lite.Addins.Database;
 using System.Diagnostics;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A module definition.
@@ -63,7 +63,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ModuleDescription"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ModuleDescription"/> class.
     /// </summary>
     public ModuleDescription ()
     {

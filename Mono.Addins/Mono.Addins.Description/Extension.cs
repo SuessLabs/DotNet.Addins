@@ -30,16 +30,16 @@
 using System;
 using System.Xml;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An extension definition.
   /// </summary>
   /// <remarks>
   /// An Extension is a collection of nodes which have to be registered in an extension point.
-  /// The target extension point is specified in the <see cref="Mono.Addins.Description.Extension"/>.Path property.
+  /// The target extension point is specified in the <see cref="Lite.Addins.Description.Extension"/>.Path property.
   /// </remarks>
   public class Extension: ObjectDescription, IComparable
   {
@@ -47,14 +47,14 @@ namespace Mono.Addins.Description
     ExtensionNodeDescriptionCollection _nodes;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.Extension"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.Extension"/> class.
     /// </summary>
     public Extension ()
     {
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.Extension"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.Extension"/> class.
     /// </summary>
     /// <param name='path'>
     /// Path that identifies the extension point being extended
@@ -68,8 +68,8 @@ namespace Mono.Addins.Description
     /// Gets the object extended by this extension
     /// </summary>
     /// <returns>
-    /// The extended object can be an <see cref="Mono.Addins.Description.ExtensionPoint"/> or
-    /// an <see cref="Mono.Addins.Description.ExtensionNodeDescription"/>.
+    /// The extended object can be an <see cref="Lite.Addins.Description.ExtensionPoint"/> or
+    /// an <see cref="Lite.Addins.Description.ExtensionNodeDescription"/>.
     /// </returns>
     /// <remarks>
     /// This method only works when the add-in description to which the extension belongs has been
@@ -182,7 +182,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.Extension"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.Extension"/> class.
     /// </summary>
     /// <param name='element'>
     /// XML that describes the extension.

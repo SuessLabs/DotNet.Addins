@@ -33,9 +33,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
     /// <summary>
     /// An extension context.
@@ -222,7 +222,7 @@ namespace Mono.Addins
     /// Identifier of the condition.
     /// </param>
     /// <param name="type">
-    /// Type of the condition evaluator. Must be a subclass of Mono.Addins.ConditionType.
+    /// Type of the condition evaluator. Must be a subclass of Lite.Addins.ConditionType.
     /// </param>
     /// <remarks>
     /// The registered condition will be particular to this extension context. Any event
@@ -569,7 +569,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node.
     /// </remarks>
@@ -592,7 +592,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node (or TypeExtensionNode.GetInstance() if
     /// reuseCachedInstance is set to true)
@@ -616,7 +616,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node.
     ///
@@ -639,7 +639,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node.
     ///
@@ -665,7 +665,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node (or TypeExtensionNode.GetInstance() if
     /// reuseCachedInstance is set to true).
@@ -698,7 +698,7 @@ namespace Mono.Addins
     /// </returns>
     /// <remarks>
     /// This method can only be used if all nodes in the provided extension path
-    /// are of type Mono.Addins.TypeExtensionNode. The returned array is composed
+    /// are of type Lite.Addins.TypeExtensionNode. The returned array is composed
     /// by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node (or TypeExtensionNode.GetInstance() if
     /// reuseCachedInstance is set to true).

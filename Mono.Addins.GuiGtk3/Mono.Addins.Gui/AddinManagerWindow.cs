@@ -31,7 +31,7 @@
 
 using System;
 
-namespace Mono.Addins.GuiGtk3
+namespace Lite.Addins.GuiGtk3
 {
   public class AddinManagerWindow
   {
@@ -49,7 +49,7 @@ namespace Mono.Addins.GuiGtk3
 
     private static AddinManagerDialog CreateDialog (Gtk.Window parent)
     {
-      using var builder = new Gtk.Builder ("Mono.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui");
+      using var builder = new Gtk.Builder ("Lite.Addins.GuiGtk3.interfaces.AddinManagerDialog.ui");
       var dlg = new AddinManagerDialog (builder, builder.GetRawOwnedObject ("AddinManagerDialog"));
       dlg.AllowInstall = AllowInstall;
       dlg.TransientFor = parent;

@@ -31,7 +31,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Setup.ProgressMonitoring
+namespace Lite.Addins.Setup.ProgressMonitoring
 {
   internal class ProgressTracker
   {

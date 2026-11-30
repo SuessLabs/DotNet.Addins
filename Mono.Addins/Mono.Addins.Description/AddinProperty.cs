@@ -25,9 +25,9 @@
 // THE SOFTWARE.
 using System;
 using System.Xml.Serialization;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An add-in property.

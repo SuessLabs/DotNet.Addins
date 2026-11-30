@@ -35,7 +35,7 @@ using System.Runtime.InteropServices;
 using System.IO;
 using System.Text;
 
-namespace Mono.Addins.Localization
+namespace Lite.Addins.Localization
 {
   class GettextDomain
   {

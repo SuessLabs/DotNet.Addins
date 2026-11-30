@@ -28,7 +28,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   // TODO: Add real translation support, which can work in Windows
 

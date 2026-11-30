@@ -1,6 +1,6 @@
 using System;
 using Gtk;
-using Mono.Addins;
+using Lite.Addins;
 using TextEditor;
 
 public partial class MainWindow: Gtk.Window

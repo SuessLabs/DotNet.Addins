@@ -31,14 +31,14 @@ using System;
 using System.Collections;
 using Gtk;
 using Gdk;
-using Mono.Addins;
-using Mono.Addins.Setup;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins;
+using Lite.Addins.Setup;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Collections.Generic;
 using System.Text;
 using System.IO;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   public class AddinTreeWidget
   {

@@ -24,15 +24,15 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
 using System.Text;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 using System.Threading;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   internal partial class InstallDialog : Gtk.Dialog
   {

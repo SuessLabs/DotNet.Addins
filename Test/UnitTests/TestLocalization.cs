@@ -1,7 +1,7 @@
 
 using System;
 using NUnit.Framework;
-using Mono.Addins;
+using Lite.Addins;
 using System.IO;
 using System.Threading;
 using System.Globalization;

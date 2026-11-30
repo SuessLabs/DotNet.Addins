@@ -33,7 +33,7 @@ using System.Threading;
 using System.IO;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Setup.ProgressMonitoring
+namespace Lite.Addins.Setup.ProgressMonitoring
 {
   internal class NullProgressMonitor: MarshalByRefObject, IProgressMonitor
   {

@@ -30,7 +30,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A collection of extension point definitions.
@@ -38,7 +38,7 @@ namespace Mono.Addins.Description
   public class ExtensionPointCollection: ObjectDescriptionCollection<ExtensionPoint>
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionPointCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionPointCollection"/> class.
     /// </summary>
     public ExtensionPointCollection ()
     {
@@ -49,7 +49,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.ExtensionPoint"/> at the specified index.
+    /// Gets the <see cref="Lite.Addins.Description.ExtensionPoint"/> at the specified index.
     /// </summary>
     /// <param name='n'>
     /// The index.
@@ -59,7 +59,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.ExtensionPoint"/> with the specified path.
+    /// Gets the <see cref="Lite.Addins.Description.ExtensionPoint"/> with the specified path.
     /// </summary>
     /// <param name='path'>
     /// Path.

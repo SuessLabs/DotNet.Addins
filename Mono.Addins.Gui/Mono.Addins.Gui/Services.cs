@@ -29,13 +29,13 @@
 
 using System;
 using Gtk;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
-using Mono.Addins.Setup;
-using Mono.Addins.Description;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Lite.Addins.Description;
 using System.Linq;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   internal class Services
   {

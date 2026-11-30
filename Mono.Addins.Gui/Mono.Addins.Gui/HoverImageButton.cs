@@ -29,7 +29,7 @@
 using System;
 using Gtk;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
     class HoverImageButton : EventBox
     {

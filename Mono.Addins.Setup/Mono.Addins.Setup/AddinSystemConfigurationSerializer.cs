@@ -34,7 +34,7 @@ using System.Text;
 using System.Collections;
 using System.Globalization;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   internal class AddinSystemConfigurationSerializer : XmlSerializer
   {

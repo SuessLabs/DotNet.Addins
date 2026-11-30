@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Defines an add-in property
@@ -34,7 +34,7 @@ namespace Mono.Addins
   public class AddinPropertyAttribute: Attribute
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinPropertyAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinPropertyAttribute"/> class.
     /// </summary>
     /// <param name='name'>
     /// Name of the property
@@ -47,7 +47,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinPropertyAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinPropertyAttribute"/> class.
     /// </summary>
     /// <param name='name'>
     /// Name of the property

@@ -32,9 +32,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
-using static Mono.Addins.ExtensionContext;
+using static Lite.Addins.ExtensionContext;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Represents a mutation action of an extension context. It is necessary to acquire a transaction object

@@ -34,9 +34,9 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
     class AddinDatabase
   {

@@ -37,12 +37,12 @@ using System.Xml;
 using System.Resources;
 using System.Globalization;
 
-using Mono.Addins.Description;
-using Mono.Addins.Localization;
+using Lite.Addins.Description;
+using Lite.Addins.Localization;
 using System.Linq;
-using Mono.Addins.Database;
+using Lite.Addins.Database;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Run-time representation of an add-in.
@@ -334,7 +334,7 @@ namespace Mono.Addins
     /// </remarks>
     public Type GetType (string typeName, bool throwIfNotFound)
     {
-      // Try looking in Mono.Addins without loading the addin assemblies.
+      // Try looking in Lite.Addins without loading the addin assemblies.
       var type = Type.GetType (typeName, false);
       if (type == null) {
         // decode the name if it's qualified
@@ -638,7 +638,7 @@ namespace Mono.Addins
         // They are not encoded as an assembly qualified name
         object fob = null;
         if (cls.IndexOf (',') == -1) {
-          Type t = GetType ().Assembly.GetType ("Mono.Addins.Localization." + cls + "Localizer", false);
+          Type t = GetType ().Assembly.GetType ("Lite.Addins.Localization." + cls + "Localizer", false);
           if (t != null)
             fob = Activator.CreateInstance (t);
         }

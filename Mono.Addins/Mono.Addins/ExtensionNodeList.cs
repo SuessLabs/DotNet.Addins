@@ -31,7 +31,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// A list of extension nodes.

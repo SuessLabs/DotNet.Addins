@@ -34,7 +34,7 @@ using System.Collections;
 using System.Collections.Specialized;
 using System.Collections.Generic;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Base class for add-in description collections.
@@ -49,7 +49,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ObjectDescriptionCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ObjectDescriptionCollection"/> class.
     /// </summary>
     public ObjectDescriptionCollection ()
     {

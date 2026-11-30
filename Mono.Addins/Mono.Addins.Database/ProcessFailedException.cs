@@ -34,12 +34,12 @@ using System.Collections.Specialized;
 using System.IO;
 using System.Xml;
 using System.Reflection;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Collections.Generic;
 using System.Linq;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   class ProcessFailedException : Exception
   {

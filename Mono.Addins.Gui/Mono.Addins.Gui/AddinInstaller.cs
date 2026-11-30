@@ -1,10 +1,10 @@
 
 
 using System;
-using Mono.Addins.Setup;
-using Catalog = Mono.Addins.Gui.GtkCatalog;
+using Lite.Addins.Setup;
+using Catalog = Lite.Addins.Gui.GtkCatalog;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   public class AddinInstaller: IAddinInstaller
   {

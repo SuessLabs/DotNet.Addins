@@ -35,7 +35,7 @@ using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   public class Repository
   {

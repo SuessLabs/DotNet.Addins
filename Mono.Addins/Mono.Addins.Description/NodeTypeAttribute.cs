@@ -30,9 +30,9 @@
 using System;
 using System.Xml;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
+using Lite.Addins.Serialization;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// Description of the attribute of a node type.
@@ -46,7 +46,7 @@ namespace Mono.Addins.Description
     string _description;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.NodeTypeAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.NodeTypeAttribute"/> class.
     /// </summary>
     public NodeTypeAttribute()
     {
@@ -79,7 +79,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="Mono.Addins.Description.NodeTypeAttribute"/> is required.
+    /// Gets or sets a value indicating whether this <see cref="Lite.Addins.Description.NodeTypeAttribute"/> is required.
     /// </summary>
     /// <value>
     /// <c>true</c> if required; otherwise, <c>false</c>.
@@ -90,7 +90,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="Mono.Addins.Description.NodeTypeAttribute"/> is localizable.
+    /// Gets or sets a value indicating whether this <see cref="Lite.Addins.Description.NodeTypeAttribute"/> is localizable.
     /// </summary>
     /// <value>
     /// <c>true</c> if localizable; otherwise, <c>false</c>.

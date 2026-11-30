@@ -27,7 +27,7 @@
 
 using System;
 
-namespace Mono.Addins.Gui
+namespace Lite.Addins.Gui
 {
   internal partial class ProgressDialog : Gtk.Dialog, IProgressStatus
   {

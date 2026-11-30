@@ -29,7 +29,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   public class RepositoryEntryCollection: CollectionBase
   {

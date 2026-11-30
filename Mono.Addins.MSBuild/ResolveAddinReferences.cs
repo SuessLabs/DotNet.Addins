@@ -28,11 +28,11 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Build.Utilities;
 using Microsoft.Build.Framework;
-using Mono.Addins;
-using Mono.Addins.Setup;
+using Lite.Addins;
+using Lite.Addins.Setup;
 using System.IO;
 
-namespace Mono.Addins.MSBuild
+namespace Lite.Addins.MSBuild
 {
   public class ResolveAddinReferences: Task
   {

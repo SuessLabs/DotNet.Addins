@@ -28,7 +28,7 @@ using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// Helper for making web requests with support for authenticated proxies.

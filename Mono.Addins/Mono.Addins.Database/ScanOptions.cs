@@ -27,7 +27,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Mono.Addins.Database
+namespace Lite.Addins.Database
 {
   [Serializable]
   class ScanOptions

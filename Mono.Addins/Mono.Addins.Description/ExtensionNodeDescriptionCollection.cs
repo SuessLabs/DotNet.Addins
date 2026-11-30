@@ -30,7 +30,7 @@
 using System;
 using System.Collections;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// A collection of extension nodes
@@ -38,7 +38,7 @@ namespace Mono.Addins.Description
   public class ExtensionNodeDescriptionCollection: ObjectDescriptionCollection<ExtensionNodeDescription>, INodeElementCollection
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.Description.ExtensionNodeDescriptionCollection"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.Description.ExtensionNodeDescriptionCollection"/> class.
     /// </summary>
     public ExtensionNodeDescriptionCollection ()
     {
@@ -49,7 +49,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.ExtensionNodeDescription"/> at the specified index.
+    /// Gets the <see cref="Lite.Addins.Description.ExtensionNodeDescription"/> at the specified index.
     /// </summary>
     /// <param name='n'>
     /// The index.
@@ -59,7 +59,7 @@ namespace Mono.Addins.Description
     }
 
     /// <summary>
-    /// Gets the <see cref="Mono.Addins.Description.ExtensionNodeDescription"/> with the specified identifier.
+    /// Gets the <see cref="Lite.Addins.Description.ExtensionNodeDescription"/> with the specified identifier.
     /// </summary>
     /// <param name='id'>
     /// Identifier.

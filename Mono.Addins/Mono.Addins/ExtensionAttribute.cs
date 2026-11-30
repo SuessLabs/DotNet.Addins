@@ -29,7 +29,7 @@
 
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Declares a type extension.
@@ -77,7 +77,7 @@ namespace Mono.Addins
     /// </param>
     /// <remarks>
     /// This constructor can be used to explicitly specify the type that defines the extension point
-    /// to be extended. By default, Mono.Addins will try to find any extension point defined in any
+    /// to be extended. By default, Lite.Addins will try to find any extension point defined in any
     /// of the base classes or interfaces. The type parameter can be used when there is more than one
     /// base type providing an extension point.
     /// </remarks>
@@ -150,7 +150,7 @@ namespace Mono.Addins
     /// </summary>
     /// <remarks>
     /// This property can be used to explicitly specify the type that defines the extension point
-    /// to be extended. By default, Mono.Addins will try to find any extension point defined in any
+    /// to be extended. By default, Lite.Addins will try to find any extension point defined in any
     /// of the base classes or interfaces. This property can be used when there is more than one
     /// base type providing an extension point.
     /// </remarks>

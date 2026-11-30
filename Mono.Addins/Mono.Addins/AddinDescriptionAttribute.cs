@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 using System;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// Describes the purpose of an add-in or add-in root
@@ -34,7 +34,7 @@ namespace Mono.Addins
   public class AddinDescriptionAttribute: Attribute
   {
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinDescriptionAttribute"/> class.
     /// </summary>
     /// <param name='description'>
     /// Description of the add-in
@@ -45,7 +45,7 @@ namespace Mono.Addins
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Mono.Addins.AddinDescriptionAttribute"/> class.
+    /// Initializes a new instance of the <see cref="Lite.Addins.AddinDescriptionAttribute"/> class.
     /// </summary>
     /// <param name='description'>
     /// Description of the add-in

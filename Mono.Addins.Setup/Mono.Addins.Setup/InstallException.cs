@@ -28,7 +28,7 @@
 
 using System;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// An installation exception

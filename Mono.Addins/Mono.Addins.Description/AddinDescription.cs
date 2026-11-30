@@ -33,11 +33,11 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 using System.Collections.Specialized;
-using Mono.Addins.Serialization;
-using Mono.Addins.Database;
+using Lite.Addins.Serialization;
+using Lite.Addins.Database;
 using System.Text;
 
-namespace Mono.Addins.Description
+namespace Lite.Addins.Description
 {
   /// <summary>
   /// An add-in description

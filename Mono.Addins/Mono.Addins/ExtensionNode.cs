@@ -32,11 +32,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Xml;
 using System.Reflection;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Threading;
 using System.Linq;
 
-namespace Mono.Addins
+namespace Lite.Addins
 {
   /// <summary>
   /// A node of the extension model.
@@ -47,7 +47,7 @@ namespace Mono.Addins
   /// AddinManager.GetExtensionNodes(string), which returns a collection of ExtensionNode objects.
   ///
   /// ExtensionNode will normally be used as a base class of more complex extension point types.
-  /// The most common subclass is Mono.Addins.TypeExtensionNode, which allows registering a class
+  /// The most common subclass is Lite.Addins.TypeExtensionNode, which allows registering a class
   /// implemented in an add-in.
   /// </remarks>
   public class ExtensionNode
@@ -286,7 +286,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the
     /// TypeExtensionNode.GetInstance() method for each node.
     /// </remarks>
@@ -305,7 +305,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node (or TypeExtensionNode.GetInstance() if reuseCachedInstance is set to true).
     /// </remarks>
@@ -324,7 +324,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the
     /// TypeExtensionNode.GetInstance(Type) method for each node.
     ///
@@ -343,7 +343,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the
     /// TypeExtensionNode.GetInstance() method for each node.
     /// </remarks>
@@ -364,7 +364,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the TypeExtensionNode.CreateInstance(Type)
     /// method for each node (or TypeExtensionNode.GetInstance(Type) if reuseCachedInstance is set to true).
     ///
@@ -386,7 +386,7 @@ namespace Mono.Addins
     /// An array of child objects.
     /// </returns>
     /// <remarks>
-    /// This method only works if all children of this node are of type Mono.Addins.TypeExtensionNode.
+    /// This method only works if all children of this node are of type Lite.Addins.TypeExtensionNode.
     /// The returned array is composed by all objects created by calling the TypeExtensionNode.CreateInstance()
     /// method for each node (or TypeExtensionNode.GetInstance() if reuseCachedInstance is set to true).
     /// </remarks>

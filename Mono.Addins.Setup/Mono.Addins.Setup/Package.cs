@@ -28,9 +28,9 @@
 
 using System;
 using System.IO;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
-namespace Mono.Addins.Setup
+namespace Lite.Addins.Setup
 {
   /// <summary>
   /// An add-in package
