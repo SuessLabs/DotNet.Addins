@@ -31,7 +31,7 @@ geometric shapes.
 * Run the tests with `dotnet test Test/UnitTests/UnitTests.csproj --no-build` after building the solution
   * Also builds the add-ins used by the tests.
 
-Both GUI projects use [GtkSharp 3](https://github.com/glibsharp/gtksharp) and require the native GTK 3 runtime when launched.
+Both GUI projects use [GtkSharp 3](https://github.com/gtksharp/gtksharp) and require the native GTK 3 runtime when launched; (_not, [GLibSharp's](https://github.com/glibsharp/gtksharp)_).
 See the [GTK installation documentation](https://www.gtk.org/docs/installations/).
 The Windows Forms sample targets `net10.0-windows` and runs on Windows.
 
