@@ -4,7 +4,7 @@
     <Authors>Microsoft</Authors>
     <Owners>microsoft, xamarin</Owners>
     <PackageLicenseUrl>https://github.com/mono/mono-addins/blob/main/COPYING</PackageLicenseUrl>
-    <PackageProjectUrl>https://github.com/mono/mono-addins</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/SuessLabs/Lite.Addins</PackageProjectUrl>
     <Copyright>© Microsoft Corporation. All rights reserved.</Copyright>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
   </PropertyGroup>

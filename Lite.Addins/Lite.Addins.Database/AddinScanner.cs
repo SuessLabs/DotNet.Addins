@@ -100,7 +100,7 @@ namespace Lite.Addins.Database
       if (file != null)
         return Util.LoadAssemblyForReflection (file);
       else {
-        if (!args.Name.StartsWith ("Mono.Addins.CecilReflector", StringComparison.Ordinal))
+        if (!args.Name.StartsWith ("Lite.Addins.CecilReflector", StringComparison.Ordinal))
           Console.WriteLine ("Assembly not found: " + args.Name);
         return null;
       }
@@ -1080,7 +1080,7 @@ namespace Lite.Addins.Database
       if (!Util.TryParseTypeName (type, out var typeName, out var assemblyName))
         return null;
 
-      if (!string.IsNullOrEmpty (assemblyName) && assemblyName != "Mono.Addins") {
+      if (!string.IsNullOrEmpty (assemblyName) && assemblyName != "Lite.Addins") {
         // Look in the specified assembly
         foreach (var a in assemblies) {
           if (reflector.GetAssemblyName (a) == assemblyName)

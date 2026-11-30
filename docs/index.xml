@@ -1,32 +1,32 @@
 <Overview>
   <Assemblies>
-    <Assembly Name="Mono.Addins" Version="0.4.0.0">
+    <Assembly Name="Lite.Addins" Version="0.4.0.0">
       <Attributes>
         <Attribute>
           <AttributeName>System.Reflection.AssemblyCopyright("Copyright (C) 2007 Novell, Inc (http://www.novell.com)")</AttributeName>
         </Attribute>
         <Attribute>
-          <AttributeName>System.Reflection.AssemblyTitle("Mono.Addins")</AttributeName>
+          <AttributeName>System.Reflection.AssemblyTitle("Lite.Addins")</AttributeName>
         </Attribute>
       </Attributes>
     </Assembly>
-    <Assembly Name="Mono.Addins.Setup" Version="0.4.0.0">
+    <Assembly Name="Lite.Addins.Setup" Version="0.4.0.0">
       <Attributes>
         <Attribute>
           <AttributeName>System.Reflection.AssemblyCopyright("Copyright (C) 2007 Novell, Inc (http://www.novell.com)")</AttributeName>
         </Attribute>
         <Attribute>
-          <AttributeName>System.Reflection.AssemblyTitle("Mono.Addins.Setup")</AttributeName>
+          <AttributeName>System.Reflection.AssemblyTitle("Lite.Addins.Setup")</AttributeName>
         </Attribute>
       </Attributes>
     </Assembly>
-    <Assembly Name="Mono.Addins.Gui" Version="0.4.0.0">
+    <Assembly Name="Lite.Addins.Gui" Version="0.4.0.0">
       <Attributes>
         <Attribute>
           <AttributeName>System.Reflection.AssemblyCopyright("Copyright (C) 2007 Novell, Inc (http://www.novell.com)")</AttributeName>
         </Attribute>
         <Attribute>
-          <AttributeName>System.Reflection.AssemblyTitle("Mono.Addins.Gui")</AttributeName>
+          <AttributeName>System.Reflection.AssemblyTitle("Lite.Addins.Gui")</AttributeName>
         </Attribute>
       </Attributes>
     </Assembly>

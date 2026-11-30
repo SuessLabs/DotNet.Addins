@@ -454,12 +454,12 @@ dotnet_analyzer_diagnostic.CS1591.severity = none
 dotnet_diagnostic.CS1591.severity = none
 
 # Generated GTK designer source
-[Mono.Addins.Gui/Gui/*.cs]
+[Lite.Addins.Gui/Gui/*.cs]
 generated_code = true
 
 [**/gtk-gui/*.cs]
 generated_code = true
 
 # Generated XML serializers
-[Mono.Addins.Setup/Mono.Addins.Setup/{AddinSystemConfigurationReaderWriter,RepositoryReaderWriter}.cs]
+[Lite.Addins.Setup/Lite.Addins.Setup/{AddinSystemConfigurationReaderWriter,RepositoryReaderWriter}.cs]
 generated_code = true

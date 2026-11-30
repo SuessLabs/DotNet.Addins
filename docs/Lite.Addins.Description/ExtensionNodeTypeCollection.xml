@@ -1,7 +1,7 @@
 <Type Name="ExtensionNodeTypeCollection" FullName="Lite.Addins.Description.ExtensionNodeTypeCollection">
   <TypeSignature Language="C#" Value="public class ExtensionNodeTypeCollection : Lite.Addins.Description.ObjectDescriptionCollection" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>

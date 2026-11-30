@@ -81,8 +81,8 @@
     <EmbeddedResource Include="Icons\save.png" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Mono.Addins.CecilReflector\Mono.Addins.CecilReflector.csproj" />
-    <ProjectReference Include="..\..\..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\..\..\Lite.Addins.CecilReflector\Lite.Addins.CecilReflector.csproj" />
+    <ProjectReference Include="..\..\..\Lite.Addins\Lite.Addins.csproj" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
   </ItemGroup>
 </Project>

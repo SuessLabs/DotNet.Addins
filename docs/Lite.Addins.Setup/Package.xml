@@ -1,7 +1,7 @@
 <Type Name="Package" FullName="Lite.Addins.Setup.Package">
   <TypeSignature Language="C#" Value="public abstract class Package" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins.Setup</AssemblyName>
+    <AssemblyName>Lite.Addins.Setup</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>

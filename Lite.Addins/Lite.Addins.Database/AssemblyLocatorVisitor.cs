@@ -96,7 +96,7 @@ namespace Lite.Addins.Database
 
       int i = fullName.IndexOf (',');
       string name = fullName.Substring (0, i);
-      if (name == "Mono.Addins")
+      if (name == "Lite.Addins")
         return typeof (AssemblyIndex).Assembly.Location;
 
       if (!_assemblyLocations.TryGetValue (name, out var list))

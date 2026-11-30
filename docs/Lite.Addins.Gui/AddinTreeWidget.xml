@@ -1,7 +1,7 @@
 <Type Name="AddinTreeWidget" FullName="Lite.Addins.Gui.AddinTreeWidget">
   <TypeSignature Language="C#" Value="public class AddinTreeWidget" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins.Gui</AssemblyName>
+    <AssemblyName>Lite.Addins.Gui</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>

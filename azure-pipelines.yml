@@ -31,7 +31,7 @@ extends:
         - name: BuildConfiguration
           value: Debug
         - name: TeamName
-          value: Mono.Addins
+          value: Lite.Addins
         - name: Codeql.Enabled
           value: $[eq(variables['Build.SourceBranch'], 'refs/heads/main')]
         - name: Codeql.TSAEnabled
@@ -70,7 +70,7 @@ extends:
             useGlobalJson: true
 
         - task: DotNetCoreCLI@2
-          displayName: 'Build solution Mono.Addins.sln'
+          displayName: 'Build solution Lite.Addins.sln'
           inputs:
             command: build
             arguments: '/p:Configuration=$(BuildConfiguration)'
@@ -80,7 +80,7 @@ extends:
           inputs:
             command: custom
             custom: pack
-            projects: Mono.Addins.sln
+            projects: Lite.Addins.sln
             arguments: '/p:Configuration=$(BuildConfiguration)'
             nobuild: true
             workingDirectory: $(Build.SourcesDirectory)
@@ -140,7 +140,7 @@ extends:
 
         - task: ManifestGeneratorTask@0
           inputs:
-            PackageName: 'Mono.Addins'
+            PackageName: 'Lite.Addins'
             BuildDropPath: '$(build.artifactstagingdirectory)/sbom'
             ManifestDirPath: '$(build.sourcesdirectory)'
             AdditionalComponentDetectorArgs: '--DirectoryExclusionList **/Test/**;**/Samples/**;**/mautil/**'

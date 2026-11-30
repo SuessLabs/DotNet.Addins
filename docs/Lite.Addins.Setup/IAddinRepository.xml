@@ -1,7 +1,7 @@
 <Type Name="IAddinRepository" FullName="Lite.Addins.Setup.IAddinRepository">
   <TypeSignature Language="C#" Value="public interface IAddinRepository" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins.Setup</AssemblyName>
+    <AssemblyName>Lite.Addins.Setup</AssemblyName>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>

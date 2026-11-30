@@ -1,7 +1,7 @@
 <Type Name="Extension" FullName="Lite.Addins.Description.Extension">
   <TypeSignature Language="C#" Value="public class Extension : Lite.Addins.Description.ObjectDescription, IComparable" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </AssemblyInfo>

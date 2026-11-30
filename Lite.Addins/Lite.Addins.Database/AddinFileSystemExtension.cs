@@ -172,7 +172,7 @@ namespace Lite.Addins.Database
 
       // Prefer the reflector deployed alongside the host.
       Type t;
-      string asmFile = Path.Combine (Path.GetDirectoryName (GetType().Assembly.Location), "Mono.Addins.CecilReflector.dll");
+      string asmFile = Path.Combine (Path.GetDirectoryName (GetType().Assembly.Location), "Lite.Addins.CecilReflector.dll");
       if (File.Exists (asmFile)) {
         var asm = Assembly.LoadFrom (asmFile);
         t = asm.GetType ("Lite.Addins.CecilReflector.Reflector");
@@ -180,7 +180,7 @@ namespace Lite.Addins.Database
       else {
         string refName = GetType().Assembly.FullName;
         int i = refName.IndexOf (',');
-        refName = "Lite.Addins.CecilReflector.Reflector, Mono.Addins.CecilReflector" + refName.Substring (i);
+        refName = "Lite.Addins.CecilReflector.Reflector, Lite.Addins.CecilReflector" + refName.Substring (i);
         try
         {
           t = Type.GetType(refName, false);
@@ -192,7 +192,7 @@ namespace Lite.Addins.Database
         }
       }
       if (t == null)
-        throw new InvalidOperationException ("Mono.Addins.CecilReflector is required to scan add-ins.");
+        throw new InvalidOperationException ("Lite.Addins.CecilReflector is required to scan add-ins.");
 
       _reflector = (IAssemblyReflector)Activator.CreateInstance (t);
       _reflector.Initialize (locator);

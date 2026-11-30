@@ -1,7 +1,7 @@
 <Type Name="NativeDependency" FullName="Lite.Addins.Description.NativeDependency">
   <TypeSignature Language="C#" Value="public class NativeDependency : Lite.Addins.Description.Dependency" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </AssemblyInfo>

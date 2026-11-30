@@ -1,7 +1,7 @@
 <Type Name="AddinManagerWindow" FullName="Lite.Addins.Gui.AddinManagerWindow">
   <TypeSignature Language="C#" Value="public class AddinManagerWindow" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins.Gui</AssemblyName>
+    <AssemblyName>Lite.Addins.Gui</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
     <AssemblyVersion>1.0.2645.32627</AssemblyVersion>
   </AssemblyInfo>

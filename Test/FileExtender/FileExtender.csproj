@@ -33,7 +33,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\FileContentExtension\FileContentExtension.csproj" />
-    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\..\Lite.Addins\Lite.Addins.csproj" />
     <ProjectReference Include="..\UnitTests\UnitTests.csproj">
       <Private>False</Private>
     </ProjectReference>

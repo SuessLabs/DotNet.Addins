@@ -1,7 +1,7 @@
 <Type Name="IAddinInstaller" FullName="Lite.Addins.IAddinInstaller">
   <TypeSignature Language="C#" Value="public interface IAddinInstaller" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Interfaces />

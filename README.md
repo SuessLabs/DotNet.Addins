@@ -1,8 +1,8 @@
-Mono.Addins is a framework for creating extensible applications, and for creating libraries which extend those applications.
+Lite.Addins is a fork of Mono.Addins, a framework for creating extensible applications, and for creating libraries which extend those applications.
 
-Mono.Addins has been designed to be easy to use and useful for a wide range of applications: from simple applications with small extensibility needs, to complex applications which need support for large add-in structures.
+Lite.Addins has been designed to be easy to use and useful for a wide range of applications: from simple applications with small extensibility needs, to complex applications which need support for large add-in structures.
 
-The main features of Mono.Addins are:
+The main features of Lite.Addins are:
 
 * Supports descriptions of add-ins using custom attributes (for simple and common extensions) or using an xml manifest (for more complex extensibility needs).
 * Support for add-in hierarchies, where add-ins may depend on other add-ins.
@@ -16,7 +16,7 @@ The main features of Mono.Addins are:
 
 ## Building
 
-Install the .NET 10 SDK, then run `dotnet build Mono.Addins.sln`. Run the tests with
+Install the .NET 10 SDK, then run `dotnet build Lite.Addins.sln`. Run the tests with
 `dotnet test Test/UnitTests/UnitTests.csproj --no-build` after building the solution,
 which also builds the add-ins used by the tests.
 
@@ -24,8 +24,8 @@ Both GUI projects use GtkSharp 3 and require the native GTK 3 runtime when launc
 See the [GTK installation documentation](https://www.gtk.org/docs/installations/).
 The Windows Forms sample targets `net10.0-windows` and runs on Windows.
 
-Applications that reference `Mono.Addins` directly also need
-`Mono.Addins.CecilReflector` to scan add-ins.
+Applications that reference `Lite.Addins` directly also need
+`Lite.Addins.CecilReflector` to scan add-ins.
 
 ## Documentation
 

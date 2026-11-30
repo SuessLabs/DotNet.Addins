@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 // change them to the information which is associated with the assembly
 // you compile.
 
-[assembly: AssemblyTitle("Mono.Addins.Gui")]
+[assembly: AssemblyTitle("Lite.Addins.Gui")]
 [assembly: AssemblyCopyright("Copyright (C) 2007 Novell, Inc (http://www.novell.com)")]
 
 // The assembly version has following format :

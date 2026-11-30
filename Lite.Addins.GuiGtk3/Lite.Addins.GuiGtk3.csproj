@@ -5,7 +5,7 @@
     <ProjectGuid>{410A7DC9-E7DA-43E6-B592-93E2A344B660}</ProjectGuid>
     <OutputType>Library</OutputType>
     <RootNamespace>Lite.Addins.GuiGtk3</RootNamespace>
-    <AssemblyName>Mono.Addins.GuiGtk3</AssemblyName>
+    <AssemblyName>Lite.Addins.GuiGtk3</AssemblyName>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\mono-addins.snk</AssemblyOriginatorKeyFile>
     <EnableDefaultItems>false</EnableDefaultItems>
@@ -23,25 +23,25 @@
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\Mono.Addins.Gui\GtkCatalog.cs" />
+    <Compile Include="..\Lite.Addins.Gui\GtkCatalog.cs" />
     <Compile Include="AssemblyInfo.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinInfoView.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinInstaller.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinInstallerDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinManagerDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinManagerWindow.cs" />
-    <Compile Include="Mono.Addins.Gui\AddinTreeWidget.cs" />
-    <Compile Include="Mono.Addins.Gui\ErrorDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\HeaderBox.cs" />
-    <Compile Include="Mono.Addins.Gui\HoverImageButton.cs" />
-    <Compile Include="Mono.Addins.Gui\HslColor.cs" />
-    <Compile Include="Mono.Addins.Gui\InstallDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\InstallMonitor.cs" />
-    <Compile Include="Mono.Addins.Gui\ManageSitesDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\NewSiteDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\ProgressDialog.cs" />
-    <Compile Include="Mono.Addins.Gui\SearchEntry.cs" />
-    <Compile Include="Mono.Addins.Gui\Services.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinInfoView.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinInstaller.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinInstallerDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinManagerDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinManagerWindow.cs" />
+    <Compile Include="Lite.Addins.Gui\AddinTreeWidget.cs" />
+    <Compile Include="Lite.Addins.Gui\ErrorDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\HeaderBox.cs" />
+    <Compile Include="Lite.Addins.Gui\HoverImageButton.cs" />
+    <Compile Include="Lite.Addins.Gui\HslColor.cs" />
+    <Compile Include="Lite.Addins.Gui\InstallDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\InstallMonitor.cs" />
+    <Compile Include="Lite.Addins.Gui\ManageSitesDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\NewSiteDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\ProgressDialog.cs" />
+    <Compile Include="Lite.Addins.Gui\SearchEntry.cs" />
+    <Compile Include="Lite.Addins.Gui\Services.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="icons\download-16.png">
@@ -358,8 +358,8 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Mono.Addins.Setup\Mono.Addins.Setup.csproj" />
-    <ProjectReference Include="..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\Lite.Addins.Setup\Lite.Addins.Setup.csproj" />
+    <ProjectReference Include="..\Lite.Addins\Lite.Addins.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="GtkSharp" Version="3.24.24.95" />

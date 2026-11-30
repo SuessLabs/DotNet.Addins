@@ -1,7 +1,7 @@
 <Type Name="AddinRegistry" FullName="Lite.Addins.AddinRegistry">
   <TypeSignature Language="C#" Value="public class AddinRegistry : IDisposable" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
   </AssemblyInfo>

@@ -1,7 +1,7 @@
 <Type Name="DefaultAssemblyReflector" FullName="Lite.Addins.Database.DefaultAssemblyReflector">
   <TypeSignature Language="C#" Value="public class DefaultAssemblyReflector : Lite.Addins.Database.IAssemblyReflector" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Base>

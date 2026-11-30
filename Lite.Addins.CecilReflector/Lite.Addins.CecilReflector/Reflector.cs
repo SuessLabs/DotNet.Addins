@@ -336,7 +336,7 @@ namespace Lite.Addins.CecilReflector
           _cachedAssemblies [file] = adef;
         // Since the assembly is loaded, we can quickly check now if it references Lite.Addins.
         // This information may be useful later on.
-        if (adef.Name.Name != "Mono.Addins" && !adef.MainModule.AssemblyReferences.Any (r => r.Name == "Mono.Addins"))
+        if (adef.Name.Name != "Lite.Addins" && !adef.MainModule.AssemblyReferences.Any (r => r.Name == "Lite.Addins"))
           _assembliesNotReferencingMonoAddins.Add (adef.FullName);
       }
 
@@ -376,7 +376,7 @@ namespace Lite.Addins.CecilReflector
       if (_assembliesNotReferencingMonoAddins.Contains (adef.FullName))
         return false;
 
-      if (adef.Name.Name != "Mono.Addins" && !adef.MainModule.AssemblyReferences.Any (r => r.Name == "Mono.Addins")) {
+      if (adef.Name.Name != "Lite.Addins" && !adef.MainModule.AssemblyReferences.Any (r => r.Name == "Lite.Addins")) {
         _assembliesNotReferencingMonoAddins.Add (adef.FullName);
         return false;
       }

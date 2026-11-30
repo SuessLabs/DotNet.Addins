@@ -3,14 +3,14 @@
   <Import Project="..\Version.props" />
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <AssemblyName>Mono.Addins.Setup</AssemblyName>
+    <AssemblyName>Lite.Addins.Setup</AssemblyName>
     <RootNamespace>Lite.Addins.Setup</RootNamespace>
     <SignAssembly>True</SignAssembly>
     <AssemblyOriginatorKeyFile>..\mono-addins.snk</AssemblyOriginatorKeyFile>
-    <PackageId>Mono.Addins.Setup</PackageId>
-    <Description>Mono.Addins is a framework for creating extensible applications, and for creating add-ins which extend applications. Mono.Addins.Setup provides an API for managing add-ins, creating add-in packages and publishing add-ins in on-line repositories.</Description>
+    <PackageId>Lite.Addins.Setup</PackageId>
+    <Description>Lite.Addins is a framework for creating extensible applications, and for creating add-ins which extend applications. Lite.Addins.Setup provides an API for managing add-ins, creating add-in packages and publishing add-ins in on-line repositories.</Description>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <DocumentationFile>..\bin\$(TargetFramework)\Mono.Addins.Setup.xml</DocumentationFile>
+    <DocumentationFile>..\bin\$(TargetFramework)\Lite.Addins.Setup.xml</DocumentationFile>
     <DebugType>embedded</DebugType>
     <NoWarn>1574;1591</NoWarn>
     <OutputPath>..\bin</OutputPath>
@@ -18,8 +18,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="SharpZipLib" Version="1.4.2" />
-    <ProjectReference Include="..\Mono.Addins.CecilReflector\Mono.Addins.CecilReflector.csproj" />
-    <ProjectReference Include="..\Mono.Addins\Mono.Addins.csproj">
+    <ProjectReference Include="..\Lite.Addins.CecilReflector\Lite.Addins.CecilReflector.csproj" />
+    <ProjectReference Include="..\Lite.Addins\Lite.Addins.csproj">
       <Private>False</Private>
     </ProjectReference>
   </ItemGroup>

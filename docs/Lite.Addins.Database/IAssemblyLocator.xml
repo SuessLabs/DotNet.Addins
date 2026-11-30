@@ -1,7 +1,7 @@
 <Type Name="IAssemblyLocator" FullName="Lite.Addins.Database.IAssemblyLocator">
   <TypeSignature Language="C#" Value="public interface IAssemblyLocator" />
   <AssemblyInfo>
-    <AssemblyName>Mono.Addins</AssemblyName>
+    <AssemblyName>Lite.Addins</AssemblyName>
     <AssemblyVersion>0.4.0.0</AssemblyVersion>
   </AssemblyInfo>
   <Interfaces />
