@@ -1,8 +1,8 @@
-Lite.Addins is a fork of Mono.Addins, a framework for creating extensible applications, and for creating libraries which extend those applications.
+[Lite.Addins](https://github.com/SuessLabs/Lite.Addins) is a hard fork of [Mono.Addins](https://github.com/mono/mono-addins), a framework for creating extensible applications, and for creating libraries which extend those applications.
 
-Lite.Addins has been designed to be easy to use and useful for a wide range of applications: from simple applications with small extensibility needs, to complex applications which need support for large add-in structures.
+[Lite.Addins](https://github.com/SuessLabs/Lite.Addins) has been redesigned for the latest .NET and still easy to use for a wide range of applications: from simple applications with small extensibility needs, to complex applications which need support for large add-in structures.  It has been deeply integrated in with the [Zero IDE](https://github.com/SuessLabs/ZeroCompiler) for the _Zero programming lanugage_.
 
-The main features of Lite.Addins are:
+The main features of [Lite.Addins](https://github.com/SuessLabs/Lite.Addins) are:
 
 * Supports descriptions of add-ins using custom attributes (for simple and common extensions) or using an xml manifest (for more complex extensibility needs).
 * Support for add-in hierarchies, where add-ins may depend on other add-ins.
@@ -16,7 +16,7 @@ The main features of Lite.Addins are:
 
 ## License
 
-New Lite.Addins contributions are licensed under [Apache 2.0](LICENSE).
+New [Lite.Addins](https://github.com/SuessLabs/Lite.Addins) contributions are licensed under [Apache 2.0](LICENSE).
 Code and documentation inherited from Mono.Addins retain their [upstream
 MIT license](COPYING) or the terms stated in the corresponding source files.
 See [third-party notices](THIRD-PARTY-NOTICES.txt) for component and package
@@ -26,11 +26,12 @@ geometric shapes.
 
 ## Building
 
-Install the .NET 10 SDK, then run `dotnet build Lite.Addins.sln`. Run the tests with
-`dotnet test Test/UnitTests/UnitTests.csproj --no-build` after building the solution,
-which also builds the add-ins used by the tests.
+* Install the .NET 10 SDK
+* Run `dotnet build Lite.Addins.sln`.
+* Run the tests with `dotnet test Test/UnitTests/UnitTests.csproj --no-build` after building the solution
+  * Also builds the add-ins used by the tests.
 
-Both GUI projects use GtkSharp 3 and require the native GTK 3 runtime when launched.
+Both GUI projects use [GtkSharp 3](https://github.com/glibsharp/gtksharp) and require the native GTK 3 runtime when launched.
 See the [GTK installation documentation](https://www.gtk.org/docs/installations/).
 The Windows Forms sample targets `net10.0-windows` and runs on Windows.
 
@@ -39,4 +40,4 @@ Applications that reference `Lite.Addins` directly also need
 
 ## Documentation
 
-Extensive documentation is available in this project's [wiki](https://github.com/mono/mono-addins/wiki).
+Extensive documentation is available in this project's [wiki](https://github.com/SuessLabs/Lite.Addins/wiki).
