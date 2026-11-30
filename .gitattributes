@@ -1,2 +1,7 @@
-# Store and check out text files with LF line endings.
+# Normalize text files and check them out with LF line endings.
+# Git automatically detects binary files and leaves their contents unchanged.
 * text=auto eol=lf
+
+# Windows command scripts require CRLF line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
