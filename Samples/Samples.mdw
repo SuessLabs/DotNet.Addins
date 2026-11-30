@@ -1,4 +1,4 @@
-<WorkspaceItem name="Mono.Addins" ctype="Workspace">
+<WorkspaceItem name="Lite.Addins" ctype="Workspace">
   <Items>
     <Item>HelloWorld/HelloWorld.sln</Item>
     <Item>TextEditor/TextEditor.sln</Item>

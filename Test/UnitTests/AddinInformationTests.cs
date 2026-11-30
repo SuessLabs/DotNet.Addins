@@ -27,7 +27,7 @@
 
 using System;
 using NUnit.Framework;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace UnitTests
 {

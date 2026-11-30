@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using Mono.Addins;
+using Lite.Addins;
 
 // This is the main add-in root
 [assembly:AddinRoot ("Core", "1.0", Namespace="TextEditor")]

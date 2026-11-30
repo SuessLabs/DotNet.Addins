@@ -26,7 +26,7 @@
 
 using System;
 using UnitTests;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly:Addin ("MultiAssemblyAddin", Version="0.1.0")]
 [assembly:AddinLocalizer (typeof (SecondAssembly.CustomLocalizerFactory))]

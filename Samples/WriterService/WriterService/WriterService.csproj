@@ -28,6 +28,6 @@
     <None Include="WriterService.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\..\..\Lite.Addins\Lite.Addins.csproj" />
   </ItemGroup>
 </Project>

@@ -13,7 +13,7 @@
     <RootNamespace>mautil</RootNamespace>
     <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <PackageId>Mono.Addins.UtilTool</PackageId>
+    <PackageId>Lite.Addins.UtilTool</PackageId>
     <PackAsTool>True</PackAsTool>
     <ToolCommandName>mautil</ToolCommandName>
   </PropertyGroup>
@@ -38,9 +38,9 @@
     <Commandlineparameters>rb /home/lluis/work/monodevelop/main/build/AddIns/NUnit</Commandlineparameters>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Mono.Addins\Mono.Addins.csproj" />
-    <ProjectReference Include="..\Mono.Addins.Setup\Mono.Addins.Setup.csproj" />
-    <ProjectReference Include="..\Mono.Addins.CecilReflector\Mono.Addins.CecilReflector.csproj">
+    <ProjectReference Include="..\Lite.Addins\Lite.Addins.csproj" />
+    <ProjectReference Include="..\Lite.Addins.Setup\Lite.Addins.Setup.csproj" />
+    <ProjectReference Include="..\Lite.Addins.CecilReflector\Lite.Addins.CecilReflector.csproj">
         <Private>True</Private>
     </ProjectReference>
   </ItemGroup>

@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 using NUnit.Framework;
-using Mono.Addins;
+using Lite.Addins;
 using SimpleApp;
 using System.Linq;
 

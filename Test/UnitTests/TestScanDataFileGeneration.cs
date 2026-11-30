@@ -26,11 +26,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Mono.Addins;
-using Mono.Addins.Database;
+using Lite.Addins;
+using Lite.Addins.Database;
 using NUnit.Framework;
 using System.Linq;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 
 namespace UnitTests
 {

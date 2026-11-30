@@ -1,7 +1,7 @@
 
 using System;
 using SimpleApp;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly: Addin ("HelloWorldExtension", "0.1.0", Namespace="SimpleApp")]
 [assembly: AddinDependency ("Core", "0.1.0")]

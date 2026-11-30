@@ -25,7 +25,7 @@
 // THE SOFTWARE.
 using System;
 using System.IO;
-using Mono.Addins;
+using Lite.Addins;
 using NUnit.Framework;
 
 namespace UnitTests

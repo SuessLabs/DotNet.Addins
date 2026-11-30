@@ -30,6 +30,6 @@
     <ProjectReference Include="..\UnitTests\UnitTests.csproj">
       <Private>False</Private>
     </ProjectReference>
-    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\..\Lite.Addins\Lite.Addins.csproj" />
   </ItemGroup>
 </Project>

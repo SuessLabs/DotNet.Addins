@@ -25,8 +25,8 @@
 // THE SOFTWARE.
 using System;
 using Gtk;
-using Mono.Addins.GuiGtk3;
-using Mono.Addins;
+using Lite.Addins.GuiGtk3;
+using Lite.Addins;
 
 namespace GuiTester
 {

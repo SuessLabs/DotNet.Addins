@@ -3,7 +3,7 @@ using System;
 using System.IO;
 using System.Xml;
 using TextEditor;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly: Addin (Namespace="TextEditor")]
 [assembly: AddinDependency ("Core", "1.0")]

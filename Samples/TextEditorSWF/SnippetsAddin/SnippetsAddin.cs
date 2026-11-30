@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Mono.Addins;
+using Lite.Addins;
 using TextEditorSWF.ExtensionModel;
 using TextEditorSWF;
 

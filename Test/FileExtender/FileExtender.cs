@@ -1,5 +1,5 @@
 using FileContentExtension;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace FileExtender
 {

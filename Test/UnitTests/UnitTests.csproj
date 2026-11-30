@@ -17,9 +17,9 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj" />
-    <ProjectReference Include="..\..\Mono.Addins.CecilReflector\Mono.Addins.CecilReflector.csproj" />
-    <ProjectReference Include="..\..\Mono.Addins.Setup\Mono.Addins.Setup.csproj" />
+    <ProjectReference Include="..\..\Lite.Addins\Lite.Addins.csproj" />
+    <ProjectReference Include="..\..\Lite.Addins.CecilReflector\Lite.Addins.CecilReflector.csproj" />
+    <ProjectReference Include="..\..\Lite.Addins.Setup\Lite.Addins.Setup.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="SimpleApp.addin.xml">

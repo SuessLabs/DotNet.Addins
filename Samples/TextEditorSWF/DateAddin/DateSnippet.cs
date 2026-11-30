@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using SnippetsAddin;
-using Mono.Addins;
+using Lite.Addins;
 
 [assembly: Addin]
 [assembly: AddinDependency ("TextEditor.Core", "1.0")]

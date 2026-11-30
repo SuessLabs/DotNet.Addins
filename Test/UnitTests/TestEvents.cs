@@ -2,7 +2,7 @@
 using System;
 using System.Collections;
 using NUnit.Framework;
-using Mono.Addins;
+using Lite.Addins;
 using SimpleApp;
 
 namespace UnitTests

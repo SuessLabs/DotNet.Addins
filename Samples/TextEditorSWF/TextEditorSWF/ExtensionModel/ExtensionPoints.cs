@@ -1,5 +1,5 @@
 ﻿using System;
-using Mono.Addins;
+using Lite.Addins;
 using TextEditorSWF.ExtensionModel;
 
 // This file defines some data extension points.

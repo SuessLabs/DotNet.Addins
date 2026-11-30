@@ -1,8 +1,8 @@
 // project created on 16/07/2006 at 13:33
 using System;
 using System.Diagnostics;
-using Mono.Addins;
-using Mono.Addins.Setup;
+using Lite.Addins;
+using Lite.Addins.Setup;
 
 namespace mautil
 {
@@ -11,7 +11,7 @@ namespace mautil
     public static int Main(string[] args)
     {
       if (args.Length == 0 || args [0] == "--help" || args [0] == "help") {
-        Console.WriteLine ("Mono.Addins Setup Utility");
+        Console.WriteLine ("Lite.Addins Setup Utility");
         Console.WriteLine ("Usage: mautil [options] <command> [arguments]");
         Console.WriteLine ();
         Console.WriteLine ("Options:");

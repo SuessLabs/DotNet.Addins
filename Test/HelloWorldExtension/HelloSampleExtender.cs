@@ -1,7 +1,7 @@
 
 using System;
 using SimpleApp;
-using Mono.Addins;
+using Lite.Addins;
 
 namespace HelloWorldExtension
 {

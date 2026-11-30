@@ -18,7 +18,7 @@ jobs:
   - name: BuildConfiguration
     value: Debug
   - name: TeamName
-    value: Mono.Addins
+    value: Lite.Addins
   - name: Codeql.Language
     value: csharp
   - name: Codeql.Enabled
@@ -49,7 +49,7 @@ jobs:
   - task: CodeQL3000Init@0
 
   - task: DotNetCoreCLI@2
-    displayName: 'Build solution Mono.Addins.sln'
+    displayName: 'Build solution Lite.Addins.sln'
     inputs:
       command: build
       arguments: '/p:Configuration=$(BuildConfiguration)'

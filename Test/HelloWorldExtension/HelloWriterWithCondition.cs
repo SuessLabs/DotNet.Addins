@@ -22,7 +22,7 @@
 // THE SOFTWARE.
 using System;
 
-using Mono.Addins;
+using Lite.Addins;
 using SimpleApp;
 
 namespace HelloWorldExtension

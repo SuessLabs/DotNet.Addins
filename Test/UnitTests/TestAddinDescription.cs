@@ -26,9 +26,9 @@
 using System;
 using NUnit.Framework;
 using System.IO;
-using Mono.Addins.Description;
+using Lite.Addins.Description;
 using System.Globalization;
-using Mono.Addins;
+using Lite.Addins;
 using System.Xml;
 using System.Collections.Generic;
 using System.Linq;

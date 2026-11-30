@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Diagnostics;
 using System.Xml.Linq;
-using Mono.Addins;
+using Lite.Addins;
 using TextEditor.CompilerService;
 
 [assembly:Addin]

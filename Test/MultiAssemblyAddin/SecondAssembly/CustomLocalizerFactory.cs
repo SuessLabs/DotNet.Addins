@@ -24,8 +24,8 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 using System;
-using Mono.Addins;
-using Mono.Addins.Localization;
+using Lite.Addins;
+using Lite.Addins.Localization;
 
 namespace SecondAssembly
 {

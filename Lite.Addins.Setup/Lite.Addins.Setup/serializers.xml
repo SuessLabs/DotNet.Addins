@@ -1,0 +1,16 @@
+<configuration>
+  <serializer class="Lite.Addins.Setup.AddinSystemConfiguration" assembly="../../bin/Lite.Addins.Setup.dll">
+    <reader>AddinSystemConfigurationReader</reader>
+    <writer>AddinSystemConfigurationWriter</writer>
+    <namespace>Lite.Addins.Setup</namespace>
+    <outFileName>AddinSystemConfigurationReaderWriter.cs</outFileName>
+    <generateAsInternal>true</generateAsInternal>
+  </serializer>
+  <serializer class="Lite.Addins.Setup.Repository" assembly="../../bin/Lite.Addins.Setup.dll">
+    <reader>RepositoryReader</reader>
+    <writer>RepositoryWriter</writer>
+    <namespace>Lite.Addins.Setup</namespace>
+    <outFileName>RepositoryReaderWriter.cs</outFileName>
+    <generateAsInternal>true</generateAsInternal>
+  </serializer>
+</configuration>

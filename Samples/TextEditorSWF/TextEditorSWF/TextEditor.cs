@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using TextEditorSWF.ExtensionModel;
-using Mono.Addins;
+using Lite.Addins;
 using System.IO;
 
 namespace TextEditorSWF

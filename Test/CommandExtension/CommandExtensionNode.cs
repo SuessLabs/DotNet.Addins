@@ -1,7 +1,7 @@
 
 using System;
 using System.Diagnostics;
-using Mono.Addins;
+using Lite.Addins;
 using SimpleApp;
 
 namespace CommandExtension
