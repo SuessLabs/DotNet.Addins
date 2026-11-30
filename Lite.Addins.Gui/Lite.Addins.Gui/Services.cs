@@ -111,7 +111,13 @@ namespace Lite.Addins.Gui
       Gdk.Pixbuf res = new Gdk.Pixbuf (target.Colorspace, target.HasAlpha, target.BitsPerSample, target.Width, target.Height);
       res.Fill (0);
       target.CopyArea (0, 0, target.Width, target.Height, res, 0, 0);
-      overlay.Composite (res, 0, 0, overlay.Width, overlay.Height, 0, 0, 1, 1, Gdk.InterpType.Bilinear, 255);
+
+      double scale = Math.Min (1.0, Math.Min ((double)target.Width / overlay.Width, (double)target.Height / overlay.Height));
+      int width = Math.Max (1, (int)Math.Round (overlay.Width * scale));
+      int height = Math.Max (1, (int)Math.Round (overlay.Height * scale));
+      int x = target.Width - width;
+
+      overlay.Composite (res, x, 0, width, height, x, 0, (double)width / overlay.Width, (double)height / overlay.Height, Gdk.InterpType.Bilinear, 255);
       return res;
     }
 
