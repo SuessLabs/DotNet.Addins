@@ -1,11 +1,12 @@
-﻿//
+//
 // WebRequestHelper.cs
 //
 // Author:
 //       Bojan Rajkovic <bojan.rajkovic@xamarin.com>
 //       Michael Hutchinson <mhutch@xamarin.com>
 //
-// based on NuGet src/Core/Http
+// Based on NuGet src/Core/Http and adapted by Mono.Addins.
+// Lite.Addins modified the namespace and source formatting.
 //
 // Copyright (c) 2013-2014 Xamarin Inc.
 // Copyright (c) 2010-2014 Outercurve Foundation

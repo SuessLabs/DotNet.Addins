@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\TargetFrameworks.props" />
+  <Import Project="..\PackageLicensing.props" />
   <PropertyGroup>
     <ProjectGuid>{410A7DC9-E7DA-43E6-B592-93E2A344B660}</ProjectGuid>
     <OutputType>Library</OutputType>

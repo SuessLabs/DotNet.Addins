@@ -1,0 +1,13 @@
+Lite.Addins licensing
+
+Apache License 2.0 applies to new Lite.Addins contributions made available
+under that license, including the replacement GTK GUI icons. See LICENSE.
+
+Code and documentation inherited from Mono.Addins remain available under
+their upstream MIT license, except where their source notices specify
+other terms. See COPYING and AUTHORS for the upstream license and credits.
+
+THIRD-PARTY-NOTICES.txt identifies the applicable terms and attributions
+for inherited and third-party material. Each package contains the license
+and attribution files relevant to its contents in the package root and,
+where applicable, in the licenses/ directory.
