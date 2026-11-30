@@ -39,14 +39,46 @@ namespace Lite.Addins.Localization
 {
   class GettextDomain
   {
-    [DllImport("intl", EntryPoint = "bindtextdomain", CallingConvention = CallingConvention.Cdecl)]
-    static extern IntPtr BindTextDomain (IntPtr domainname, IntPtr dirname);
-    [DllImport("intl", EntryPoint = "bind_textdomain_codeset", CallingConvention = CallingConvention.Cdecl)]
-    static extern IntPtr BindTextDomainCodeset (IntPtr domainname, IntPtr codeset);
-    [DllImport("intl", EntryPoint = "dgettext", CallingConvention = CallingConvention.Cdecl)]
-    static extern IntPtr DGettext (IntPtr domainname, IntPtr instring);
-    [DllImport("intl", EntryPoint = "dngettext", CallingConvention = CallingConvention.Cdecl)]
-    static extern IntPtr DNGettext (IntPtr domainname, IntPtr instring, IntPtr plural, int n);
+    static class NativeMethods
+    {
+      [UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+      internal delegate IntPtr GettextFunction (IntPtr domainName, IntPtr value);
+
+      [UnmanagedFunctionPointer (CallingConvention.Cdecl)]
+      internal delegate IntPtr GettextPluralFunction (IntPtr domainName, IntPtr singular, IntPtr plural, int count);
+
+      internal static readonly GettextFunction BindTextDomain;
+      internal static readonly GettextFunction BindTextDomainCodeset;
+      internal static readonly GettextFunction DGettext;
+      internal static readonly GettextPluralFunction DNGettext;
+
+      static NativeMethods ()
+      {
+        var assembly = typeof(GettextDomain).Assembly;
+        // Prefer the current Windows filename over the legacy intl.dll.
+        if (!OperatingSystem.IsWindows () || !NativeLibrary.TryLoad ("libintl-8.dll", assembly, null, out IntPtr library))
+          library = NativeLibrary.Load ("intl", assembly, null);
+
+        try
+        {
+          BindTextDomain = Bind<GettextFunction> ("bindtextdomain");
+          BindTextDomainCodeset = Bind<GettextFunction> ("bind_textdomain_codeset");
+          DGettext = Bind<GettextFunction> ("dgettext");
+          DNGettext = Bind<GettextPluralFunction> ("dngettext");
+        }
+        catch
+        {
+          NativeLibrary.Free (library);
+          throw;
+        }
+
+        // Keep the library loaded while these delegates are in use.
+        T Bind<T> (string name) where T: Delegate
+        {
+          return Marshal.GetDelegateForFunctionPointer<T> (NativeLibrary.GetExport (library, name));
+        }
+      }
+    }
 
     IntPtr _ipackage;
 
@@ -65,13 +97,16 @@ namespace Lite.Addins.Localization
       IntPtr ilocaledir = StringToPtr (localedir);
       IntPtr iutf8 = StringToPtr ("UTF-8");
 
-      try {
-        if (BindTextDomain (_ipackage, ilocaledir) == IntPtr.Zero)
+      try
+      {
+        if (NativeMethods.BindTextDomain (_ipackage, ilocaledir) == IntPtr.Zero)
           throw new InvalidOperationException ("Gettext localizer: bindtextdomain failed");
-        if (BindTextDomainCodeset (_ipackage, iutf8) == IntPtr.Zero)
+
+        if (NativeMethods.BindTextDomainCodeset (_ipackage, iutf8) == IntPtr.Zero)
           throw new InvalidOperationException ("Gettext localizer: bind_textdomain_codeset failed");
       }
-      finally {
+      finally
+      {
         Marshal.FreeHGlobal (ilocaledir);
         Marshal.FreeHGlobal (iutf8);
       }
@@ -87,7 +122,7 @@ namespace Lite.Addins.Localization
       IntPtr ints = StringToPtr (s);
       try {
         // gettext(3) returns the input pointer if no translation is found
-        IntPtr r = DGettext (_ipackage, ints);
+        IntPtr r = NativeMethods.DGettext (_ipackage, ints);
         if (r != ints)
           return PtrToString (r);
         return s;
@@ -103,7 +138,7 @@ namespace Lite.Addins.Localization
       IntPtr intp = StringToPtr (defaultPlural);
       try {
         // gettext(3) returns the input pointer if no translation is found
-        IntPtr r = DNGettext (_ipackage, ints, intp, n);
+        IntPtr r = NativeMethods.DNGettext (_ipackage, ints, intp, n);
         if (r == ints)
           return singular;
         if (r == intp)
