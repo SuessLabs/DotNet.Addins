@@ -14,7 +14,6 @@
     <DebugType>embedded</DebugType>
     <NoWarn>1574;1591</NoWarn>
     <OutputPath>..\bin</OutputPath>
-    <LangVersion>9.0</LangVersion>
     <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
   </PropertyGroup>
   <ItemGroup>
