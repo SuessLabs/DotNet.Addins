@@ -14,6 +14,16 @@ The main features of Lite.Addins are:
 * Supports add-in localization.
 * In addition to the basic add-in engine, it provides a Setup library to be used by applications which want to offer basic add-in management features to users, such as enabling/disabling add-ins, or installing add-ins from on-line repositories.
 
+## License
+
+New Lite.Addins contributions are licensed under [Apache 2.0](LICENSE).
+Code and documentation inherited from Mono.Addins retain their [upstream
+MIT license](COPYING) or the terms stated in the corresponding source files.
+See [third-party notices](THIRD-PARTY-NOTICES.txt) for component and package
+attributions. The replacement GTK GUI icons are Apache 2.0 contributions.
+Their [generation script](scripts/GenerateGtkIcons.ps1) draws them from
+geometric shapes.
+
 ## Building
 
 Install the .NET 10 SDK, then run `dotnet build Lite.Addins.sln`. Run the tests with
@@ -29,4 +39,4 @@ Applications that reference `Lite.Addins` directly also need
 
 ## Documentation
 
-Extensive documentation is available in this project's [wiki](https://github.com/mono/mono-addins/wiki). 
+Extensive documentation is available in this project's [wiki](https://github.com/mono/mono-addins/wiki).

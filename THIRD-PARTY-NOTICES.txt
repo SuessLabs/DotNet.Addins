@@ -1,0 +1,67 @@
+Lite.Addins third-party notices
+
+Mono.Addins
+-----------
+Lite.Addins includes code and documentation from https://github.com/mono/mono-addins.
+See COPYING for the complete upstream MIT license and AUTHORS for
+upstream credits. The source retains its file-level copyright notices.
+
+Additional copyright notices in the inherited source include:
+
+Copyright (C) 2005 Novell, Inc (http://www.novell.com)
+Copyright 2007-2010 Novell, Inc.
+Copyright (c) 2008 Novell, Inc (http://www.novell.com)
+Copyright (c) 2009 Novell, Inc (http://www.novell.com)
+Copyright (c) 2010 Novell, Inc (http://www.novell.com)
+Copyright (c) 2011 Novell, Inc (http://www.novell.com)
+Copyright (c) 2013 Xamarin Inc.
+Copyright (c) 2017 Xamarin Inc. (http://xamarin.com)
+Copyright (c) 2013 Robert Nordan
+Copyright (c) 2017 Microsoft
+Copyright (c) 2017 Microsoft Corp.
+Copyright (c) 2018 Microsoft
+Copyright (c) 2018 Microsoft Corp
+Copyright (c) 2020 Microsoft Inc.
+Copyright (c) Microsoft Corp.
+
+Both GUI libraries include HoverImageButton.cs, written by Aaron Bockover.
+Copyright (C) 2007 Novell, Inc. The file carries its own MIT notice.
+
+NuGet HTTP helper
+-----------------
+Lite.Addins.Setup includes a modified WebRequestHelper.cs based on NuGet's
+src/Core/Http. Lite.Addins.UtilTool also ships the Setup assembly.
+
+Copyright (c) 2013-2014 Xamarin Inc.
+Copyright (c) 2010-2014 Outercurve Foundation
+
+See LICENSE for Apache License 2.0 and licenses/NuGet2.COPYRIGHT.txt for
+the upstream copyright notice. Source at https://github.com/NuGet/NuGet2.
+
+Mono.Cecil 0.11.6
+----------------
+Lite.Addins.CecilReflector references Mono.Cecil. Lite.Addins.UtilTool
+bundles Mono.Cecil and its Mdb, Pdb, and Rocks assemblies. The MIT license
+and copyright notices are in licenses/Mono.Cecil.txt. The Pdb assembly
+also includes MIT-licensed Microsoft CCI code.
+
+Copyright (c) Microsoft. All rights reserved.
+
+Source at https://github.com/jbevain/cecil/tree/0.11.6.
+
+SharpZipLib 1.4.2
+-----------------
+Lite.Addins.Setup references SharpZipLib. Lite.Addins.UtilTool bundles it.
+See licenses/SharpZipLib.txt for the MIT license and copyright notices.
+Source at https://github.com/icsharpcode/SharpZipLib/tree/v1.4.2.
+
+GtkSharp 3.24.24.95
+------------------
+Lite.Addins.Gui and Lite.Addins.GuiGtk3 reference GtkSharp and its related
+bindings as NuGet dependencies. See licenses/GtkSharp.txt for the GNU
+Library General Public License version 2 and licenses/GtkSharp.AUTHORS
+for upstream credits. Source at https://github.com/GtkSharp/GtkSharp.
+
+Native GTK 3 is a separate runtime dependency. These packages do not
+bundle it. Distributors that ship it must follow the license terms for
+their GTK build and its dependencies. See https://docs.gtk.org/gtk3/.
