@@ -110,7 +110,7 @@ foreach ($file in Get-ChildItem -LiteralPath $gui -Filter '*.png' -File) {
         $graphics.DrawLine($detail, 8.5, 5, 16.5, 9.7)
       }
 
-      # GTK composites the overlay canvas at the origin of the add-in icon.
+      # Keep the badge in the corner of its transparent overlay canvas.
       'installed-overlay' { Draw-Badge $graphics $white $green 'check' 10 0 14 }
       'update-available-overlay' { Draw-Badge $graphics $white $blue 'up' 10 0 14 }
       'download' {
