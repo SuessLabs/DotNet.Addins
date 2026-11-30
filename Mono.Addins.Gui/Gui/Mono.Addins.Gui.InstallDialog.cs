@@ -21,8 +21,8 @@ namespace Mono.Addins.Gui
       // Widget Mono.Addins.Gui.InstallDialog
       this.Name = "Mono.Addins.Gui.InstallDialog";
       this.WindowPosition = ((global::Gtk.WindowPosition)(4));
-      // Internal child Mono.Addins.Gui.InstallDialog.VBox
-      global::Gtk.VBox w1 = this.VBox;
+      // Internal child Mono.Addins.Gui.InstallDialog.ContentArea
+      global::Gtk.Box w1 = this.ContentArea;
       w1.Name = "dialog1_VBox";
       w1.BorderWidth = ((uint)(2));
       // Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -49,7 +49,7 @@ namespace Mono.Addins.Gui
       this.labelInfo.Name = "labelInfo";
       this.labelInfo.Xalign = 0F;
       this.labelInfo.Yalign = 0F;
-      this.labelInfo.LabelProp = global::Mono.Unix.Catalog.GetString ("label3");
+      this.labelInfo.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("label3");
       this.labelInfo.Wrap = true;
       this.vbox4.Add (this.labelInfo);
       global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.labelInfo]));
@@ -100,7 +100,7 @@ namespace Mono.Addins.Gui
       global::Gtk.Box.BoxChild w11 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox3]));
       w11.Position = 0;
       // Internal child Mono.Addins.Gui.InstallDialog.ActionArea
-      global::Gtk.HButtonBox w12 = this.ActionArea;
+      global::Gtk.ButtonBox w12 = this.ActionArea;
       w12.Name = "dialog1_ActionArea";
       w12.Spacing = 10;
       w12.BorderWidth = ((uint)(5));
@@ -123,7 +123,7 @@ namespace Mono.Addins.Gui
       this.buttonOk.CanFocus = true;
       this.buttonOk.Name = "buttonOk";
       this.buttonOk.UseUnderline = true;
-      this.buttonOk.Label = global::Mono.Unix.Catalog.GetString ("Install");
+      this.buttonOk.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Install");
       w12.Add (this.buttonOk);
       global::Gtk.ButtonBox.ButtonBoxChild w14 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w12 [this.buttonOk]));
       w14.Position = 1;

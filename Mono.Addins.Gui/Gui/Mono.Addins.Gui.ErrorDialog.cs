@@ -20,11 +20,11 @@ namespace Mono.Addins.Gui
       Gui.Initialize (this);
       // Widget Mono.Addins.Gui.ErrorDialog
       this.Name = "Mono.Addins.Gui.ErrorDialog";
-      this.Title = global::Mono.Unix.Catalog.GetString ("Error");
+      this.Title = global::Mono.Addins.Gui.GtkCatalog.GetString ("Error");
       this.TypeHint = ((global::Gdk.WindowTypeHint)(1));
       this.BorderWidth = ((uint)(6));
-      // Internal child Mono.Addins.Gui.ErrorDialog.VBox
-      global::Gtk.VBox w1 = this.VBox;
+      // Internal child Mono.Addins.Gui.ErrorDialog.ContentArea
+      global::Gtk.Box w1 = this.ContentArea;
       w1.Name = "dialog-vbox5";
       w1.Spacing = 6;
       // Container child dialog-vbox5.Gtk.Box+BoxChild
@@ -89,7 +89,7 @@ namespace Mono.Addins.Gui
       this.expander.Add (this.scrolledwindow10);
       this.label102 = new global::Gtk.Label ();
       this.label102.Name = "label102";
-      this.label102.LabelProp = global::Mono.Unix.Catalog.GetString ("Details");
+      this.label102.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Details");
       this.expander.LabelWidget = this.label102;
       this.vbox73.Add (this.expander);
       global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(this.vbox73 [this.expander]));
@@ -101,7 +101,7 @@ namespace Mono.Addins.Gui
       global::Gtk.Box.BoxChild w9 = ((global::Gtk.Box.BoxChild)(w1 [this.hbox59]));
       w9.Position = 0;
       // Internal child Mono.Addins.Gui.ErrorDialog.ActionArea
-      global::Gtk.HButtonBox w10 = this.ActionArea;
+      global::Gtk.ButtonBox w10 = this.ActionArea;
       w10.Name = "dialog-action_area5";
       w10.Spacing = 10;
       w10.BorderWidth = ((uint)(5));

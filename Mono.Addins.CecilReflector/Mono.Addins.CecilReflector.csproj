@@ -37,7 +37,7 @@
     <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Mono.Cecil" Version="0.10.1" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
     <ProjectReference Include="..\Mono.Addins\Mono.Addins.csproj" />
   </ItemGroup>
 </Project>

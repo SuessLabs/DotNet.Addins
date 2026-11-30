@@ -18,11 +18,11 @@ namespace Mono.Addins.Gui
       Gui.Initialize (this);
       // Widget Mono.Addins.Gui.ProgressDialog
       this.Name = "Mono.Addins.Gui.ProgressDialog";
-      this.Title = global::Mono.Unix.Catalog.GetString ("Progress");
+      this.Title = global::Mono.Addins.Gui.GtkCatalog.GetString ("Progress");
       this.WindowPosition = ((global::Gtk.WindowPosition)(4));
       this.Modal = true;
-      // Internal child Mono.Addins.Gui.ProgressDialog.VBox
-      global::Gtk.VBox w1 = this.VBox;
+      // Internal child Mono.Addins.Gui.ProgressDialog.ContentArea
+      global::Gtk.Box w1 = this.ContentArea;
       w1.Name = "dialog1_VBox";
       w1.BorderWidth = ((uint)(2));
       // Container child dialog1_VBox.Gtk.Box+BoxChild
@@ -63,7 +63,7 @@ namespace Mono.Addins.Gui
       this.expander1.Add (this.GtkScrolledWindow);
       this.GtkLabel1 = new global::Gtk.Label ();
       this.GtkLabel1.Name = "GtkLabel1";
-      this.GtkLabel1.LabelProp = global::Mono.Unix.Catalog.GetString ("Details");
+      this.GtkLabel1.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Details");
       this.GtkLabel1.UseUnderline = true;
       this.expander1.LabelWidget = this.GtkLabel1;
       this.vbox2.Add (this.expander1);
@@ -73,7 +73,7 @@ namespace Mono.Addins.Gui
       global::Gtk.Box.BoxChild w7 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox2]));
       w7.Position = 0;
       // Internal child Mono.Addins.Gui.ProgressDialog.ActionArea
-      global::Gtk.HButtonBox w8 = this.ActionArea;
+      global::Gtk.ButtonBox w8 = this.ActionArea;
       w8.Name = "dialog1_ActionArea";
       w8.Spacing = 6;
       w8.BorderWidth = ((uint)(5));

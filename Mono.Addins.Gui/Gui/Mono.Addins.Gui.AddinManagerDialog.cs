@@ -47,13 +47,13 @@ namespace Mono.Addins.Gui
       Gui.Initialize (this);
       // Widget Mono.Addins.Gui.AddinManagerDialog
       this.Name = "Mono.Addins.Gui.AddinManagerDialog";
-      this.Title = global::Mono.Unix.Catalog.GetString ("Extension Manager");
+      this.Title = global::Mono.Addins.Gui.GtkCatalog.GetString ("Extension Manager");
       this.TypeHint = ((global::Gdk.WindowTypeHint)(1));
       this.BorderWidth = ((uint)(6));
       this.DefaultWidth = 700;
       this.DefaultHeight = 550;
-      // Internal child Mono.Addins.Gui.AddinManagerDialog.VBox
-      global::Gtk.VBox w1 = this.VBox;
+      // Internal child Mono.Addins.Gui.AddinManagerDialog.ContentArea
+      global::Gtk.Box w1 = this.ContentArea;
       w1.Name = "dialog-vbox8";
       w1.Spacing = 3;
       w1.BorderWidth = ((uint)(2));
@@ -119,7 +119,7 @@ namespace Mono.Addins.Gui
       // Notebook tab
       this.label7 = new global::Gtk.Label ();
       this.label7.Name = "label7";
-      this.label7.LabelProp = global::Mono.Unix.Catalog.GetString ("Installed");
+      this.label7.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Installed");
       this.notebook.SetTabLabel (this.hbox2, this.label7);
       this.label7.ShowAll ();
       // Container child notebook.Gtk.Notebook+NotebookChild
@@ -140,7 +140,7 @@ namespace Mono.Addins.Gui
       // Container child hbox67.Gtk.Box+BoxChild
       this.labelUpdates = new global::Gtk.Label ();
       this.labelUpdates.Name = "labelUpdates";
-      this.labelUpdates.LabelProp = global::Mono.Unix.Catalog.GetString ("No updates found");
+      this.labelUpdates.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("No updates found");
       this.hbox67.Add (this.labelUpdates);
       global::Gtk.Box.BoxChild w8 = ((global::Gtk.Box.BoxChild)(this.hbox67 [this.labelUpdates]));
       w8.Position = 0;
@@ -152,7 +152,7 @@ namespace Mono.Addins.Gui
       this.buttonRefreshUpdates.Name = "buttonRefreshUpdates";
       this.buttonRefreshUpdates.UseUnderline = true;
       this.buttonRefreshUpdates.Relief = ((global::Gtk.ReliefStyle)(2));
-      this.buttonRefreshUpdates.Label = global::Mono.Unix.Catalog.GetString ("Refresh");
+      this.buttonRefreshUpdates.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Refresh");
       global::Gtk.Image w9 = new global::Gtk.Image ();
       w9.Pixbuf = IconLoader.LoadIcon (this, "gtk-refresh", global::Gtk.IconSize.Menu);
       this.buttonRefreshUpdates.Image = w9;
@@ -168,7 +168,7 @@ namespace Mono.Addins.Gui
       this.buttonUpdateAll.Name = "buttonUpdateAll";
       this.buttonUpdateAll.UseUnderline = true;
       this.buttonUpdateAll.Relief = ((global::Gtk.ReliefStyle)(2));
-      this.buttonUpdateAll.Label = global::Mono.Unix.Catalog.GetString ("Update All");
+      this.buttonUpdateAll.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Update All");
       global::Gtk.Image w11 = new global::Gtk.Image ();
       w11.Pixbuf = global::Gdk.Pixbuf.LoadFromResource ("download-16.png");
       this.buttonUpdateAll.Image = w11;
@@ -220,7 +220,7 @@ namespace Mono.Addins.Gui
       // Notebook tab
       this.label4 = new global::Gtk.Label ();
       this.label4.Name = "label4";
-      this.label4.LabelProp = global::Mono.Unix.Catalog.GetString ("Updates");
+      this.label4.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Updates");
       this.notebook.SetTabLabel (this.boxUpdates, this.label4);
       this.label4.ShowAll ();
       // Container child notebook.Gtk.Notebook+NotebookChild
@@ -241,7 +241,7 @@ namespace Mono.Addins.Gui
       // Container child hbox66.Gtk.Box+BoxChild
       this.label112 = new global::Gtk.Label ();
       this.label112.Name = "label112";
-      this.label112.LabelProp = global::Mono.Unix.Catalog.GetString ("Repository:");
+      this.label112.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Repository:");
       this.hbox66.Add (this.label112);
       global::Gtk.Box.BoxChild w21 = ((global::Gtk.Box.BoxChild)(this.hbox66 [this.label112]));
       w21.Position = 0;
@@ -259,7 +259,7 @@ namespace Mono.Addins.Gui
       this.buttonRefresh.Name = "buttonRefresh";
       this.buttonRefresh.UseUnderline = true;
       this.buttonRefresh.Relief = ((global::Gtk.ReliefStyle)(2));
-      this.buttonRefresh.Label = global::Mono.Unix.Catalog.GetString ("Refresh");
+      this.buttonRefresh.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Refresh");
       global::Gtk.Image w23 = new global::Gtk.Image ();
       w23.Pixbuf = IconLoader.LoadIcon (this, "gtk-refresh", global::Gtk.IconSize.Menu);
       this.buttonRefresh.Image = w23;
@@ -310,7 +310,7 @@ namespace Mono.Addins.Gui
       // Notebook tab
       this.label8 = new global::Gtk.Label ();
       this.label8.Name = "label8";
-      this.label8.LabelProp = global::Mono.Unix.Catalog.GetString ("Gallery");
+      this.label8.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Gallery");
       this.notebook.SetTabLabel (this.hbox8, this.label8);
       this.label8.ShowAll ();
       this.hbox72.Add (this.notebook);
@@ -326,7 +326,7 @@ namespace Mono.Addins.Gui
       global::Gtk.Box.BoxChild w36 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox93]));
       w36.Position = 0;
       // Internal child Mono.Addins.Gui.AddinManagerDialog.ActionArea
-      global::Gtk.HButtonBox w37 = this.ActionArea;
+      global::Gtk.ButtonBox w37 = this.ActionArea;
       w37.Name = "dialog-action_area8";
       w37.Spacing = 6;
       w37.BorderWidth = ((uint)(5));
@@ -336,7 +336,7 @@ namespace Mono.Addins.Gui
       this.buttonInstallFromFile.CanFocus = true;
       this.buttonInstallFromFile.Name = "buttonInstallFromFile";
       this.buttonInstallFromFile.UseUnderline = true;
-      this.buttonInstallFromFile.Label = global::Mono.Unix.Catalog.GetString ("Install from file...");
+      this.buttonInstallFromFile.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Install from file...");
       w37.Add (this.buttonInstallFromFile);
       global::Gtk.ButtonBox.ButtonBoxChild w38 = ((global::Gtk.ButtonBox.ButtonBoxChild)(w37 [this.buttonInstallFromFile]));
       w38.Expand = false;

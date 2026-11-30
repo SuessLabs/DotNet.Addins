@@ -78,7 +78,7 @@ namespace Mono.Addins.Setup
       get { return _indentString; }
       set {
         if (value == null)
-          throw new ArgumentNullException ("value");
+          throw new ArgumentNullException (nameof (value));
         _indentString = value;
         _formattedIndentString = null;
       }

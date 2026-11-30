@@ -16,7 +16,16 @@ The main features of Mono.Addins are:
 
 ## Building
 
-Open Mono.Addins.sln and build.
+Install the .NET 10 SDK, then run `dotnet build Mono.Addins.sln`. Run the tests with
+`dotnet test Test/UnitTests/UnitTests.csproj --no-build` after building the solution,
+which also builds the add-ins used by the tests.
+
+Both GUI projects use GtkSharp 3 and require the native GTK 3 runtime when launched.
+See the [GTK installation documentation](https://www.gtk.org/docs/installations/).
+The Windows Forms sample targets `net10.0-windows` and runs on Windows.
+
+Applications that reference `Mono.Addins` directly also need
+`Mono.Addins.CecilReflector` to scan add-ins.
 
 ## Documentation
 

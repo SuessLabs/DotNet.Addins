@@ -856,11 +856,8 @@ namespace Mono.Addins
         if (asm is System.Reflection.Emit.AssemblyBuilder)
           continue;
         try {
-          Uri u;
-          if (!Uri.TryCreate (asm.CodeBase, UriKind.Absolute, out u))
-            continue;
-          string asmFile = u.LocalPath;
-          if (files.Contains (Path.GetFullPath (asmFile)))
+          string asmFile = asm.Location;
+          if (!string.IsNullOrEmpty (asmFile) && files.Contains (Path.GetFullPath (asmFile)))
             return true;
         } catch {
           // Ignore

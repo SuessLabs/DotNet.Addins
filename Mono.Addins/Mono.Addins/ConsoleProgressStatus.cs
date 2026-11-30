@@ -34,11 +34,7 @@ namespace Mono.Addins
   /// <summary>
   /// An IProgressStatus class which writes output to the console.
   /// </summary>
-#if NETFRAMEWORK
-  public class ConsoleProgressStatus: MarshalByRefObject, IProgressStatus
-#else
   public class ConsoleProgressStatus : IProgressStatus
-#endif
   {
     bool _canceled;
     int _logLevel;

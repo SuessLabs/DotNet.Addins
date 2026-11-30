@@ -43,12 +43,6 @@ namespace Mono.Addins.Gui
       CheckValues ();
     }
 
-    public override void Dispose ()
-    {
-      base.Dispose ();
-      Destroy ();
-    }
-
     public string Url {
       get {
         if (btnOnlineRep.Active)

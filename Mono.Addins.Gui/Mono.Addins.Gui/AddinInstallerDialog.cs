@@ -31,7 +31,7 @@ using System.Threading;
 using System.Collections;
 using Mono.Addins.Setup;
 using Mono.Addins.Description;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 
 namespace Mono.Addins.Gui
 {

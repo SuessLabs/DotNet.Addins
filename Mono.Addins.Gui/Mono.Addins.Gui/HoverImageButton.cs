@@ -147,18 +147,12 @@ namespace Mono.Addins.Gui
             return base.OnButtonReleaseEvent(evnt);
         }
 
-        protected override bool OnExposeEvent(Gdk.EventExpose evnt)
+        protected override bool OnDrawn (Cairo.Context context)
         {
-            base.OnExposeEvent(evnt);
-
-            PropagateExpose(Child, evnt);
-
-            if(HasFocus && _drawFocus) {
-                Style.PaintFocus(Style, GdkWindow, StateType.Normal, evnt.Area, this, "button",
-                    0, 0, Allocation.Width, Allocation.Height);
-            }
-
-            return true;
+            bool handled = base.OnDrawn (context);
+            if (HasFocus && _drawFocus)
+                StyleContext.RenderFocus (context, 0, 0, Allocation.Width, Allocation.Height);
+            return handled;
         }
 
         private void UpdateImage()

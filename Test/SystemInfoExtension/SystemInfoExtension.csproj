@@ -11,7 +11,6 @@
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace>SystemInfoExtension</RootNamespace>
     <AssemblyVersion>0.0.0.0</AssemblyVersion>
-    <TargetFrameworks>$(DotNetCoreTarget)</TargetFrameworks>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -25,16 +24,11 @@
     <ConsolePause>False</ConsolePause>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\UnitTests\UnitTests.csproj">
       <Private>False</Private>
     </ProjectReference>
-    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj">
-    </ProjectReference>
-    <ProjectReference Include="..\CommandExtension\CommandExtension.csproj">
-    </ProjectReference>
+    <ProjectReference Include="..\..\Mono.Addins\Mono.Addins.csproj" />
+    <ProjectReference Include="..\CommandExtension\CommandExtension.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SystemInfoExtension.addin.xml">

@@ -147,16 +147,12 @@ namespace Mono.Addins.GuiGtk3
             return base.OnButtonReleaseEvent(evnt);
         }
 
-        public new void Draw (Cairo.Context cr)
+        protected override bool OnDrawn (Cairo.Context context)
         {
-      base.Draw (cr);
-
-      PropagateDraw (Child, cr);
-
-            if(HasFocus && _drawFocus) {
-                Style.PaintFocus(Style, cr, StateType.Normal, this, "button",
-                    0, 0, Allocation.Width, Allocation.Height);
-            }
+            bool handled = base.OnDrawn (context);
+            if (HasFocus && _drawFocus)
+                StyleContext.RenderFocus (context, 0, 0, Allocation.Width, Allocation.Height);
+            return handled;
         }
 
         private void UpdateImage()

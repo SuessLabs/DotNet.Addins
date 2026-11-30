@@ -26,7 +26,7 @@ public partial class MainWindow
     this.UIManager.InsertActionGroup (w1, 0);
     this.AddAccelGroup (this.UIManager.AccelGroup);
     this.Name = "MainWindow";
-    this.Title = global::Mono.Unix.Catalog.GetString ("Text Editor");
+    this.Title = global::Mono.Addins.Gui.GtkCatalog.GetString ("Text Editor");
     // Container child MainWindow.Gtk.Container+ContainerChild
     this.vbox2 = new global::Gtk.VBox ();
     this.vbox2.Name = "vbox2";
@@ -76,7 +76,7 @@ public partial class MainWindow
     this.label1 = new global::Gtk.Label ();
     this.label1.Name = "label1";
     this.label1.Xalign = 0F;
-    this.label1.LabelProp = global::Mono.Unix.Catalog.GetString ("Console");
+    this.label1.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Console");
     this.hbox1.Add (this.label1);
     global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.label1]));
     w6.Position = 0;

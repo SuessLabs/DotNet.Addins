@@ -170,23 +170,11 @@ namespace Mono.Addins.Database
       if (_reflector != null)
         return _reflector;
 
-      // If there is a local copy of the cecil reflector, use it instead of the one in the gac
+      // Prefer the reflector deployed alongside the host.
       Type t;
       string asmFile = Path.Combine (Path.GetDirectoryName (GetType().Assembly.Location), "Mono.Addins.CecilReflector.dll");
       if (File.Exists (asmFile)) {
-        // Make sure to load the Mono.Cecil next to the cecil reflector
-        var cecil = Path.Combine (Path.GetDirectoryName (GetType ().Assembly.Location), "Mono.Cecil.dll");
-        if (File.Exists (cecil))
-          Assembly.LoadFile (cecil);
-
-#if NETFRAMEWORK
-        var asm = Assembly.LoadFrom(asmFile);
-#else
-        // The assembly needs to be loaded in the Assembly.Load() context, so use Assembly.Load()
-        // after getting the AssemblyName (which, on .NET Core, also contains the full
-        // path information so Assembly.Load() will work).
-        var asm = Assembly.Load(AssemblyName.GetAssemblyName(asmFile));
-#endif
+        var asm = Assembly.LoadFrom (asmFile);
         t = asm.GetType ("Mono.Addins.CecilReflector.Reflector");
       }
       else {
@@ -203,16 +191,10 @@ namespace Mono.Addins.Database
           t = null;
         }
       }
-      if (t != null)
-        _reflector = (IAssemblyReflector)Activator.CreateInstance (t);
-      else {
-#if NETFRAMEWORK
-        _reflector = new DefaultAssemblyReflector ();
-#else
-        throw new InvalidOperationException ("CecilReflector assembly not found (Required when running in .NET Core)");
-#endif
-      }
+      if (t == null)
+        throw new InvalidOperationException ("Mono.Addins.CecilReflector is required to scan add-ins.");
 
+      _reflector = (IAssemblyReflector)Activator.CreateInstance (t);
       _reflector.Initialize (locator);
       return _reflector;
     }

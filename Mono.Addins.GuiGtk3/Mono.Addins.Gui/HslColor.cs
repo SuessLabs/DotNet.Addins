@@ -105,6 +105,11 @@ namespace Mono.Addins.GuiGtk3
       return ToCairoColor ((Gdk.Color)hsl);
     }
 
+    public static implicit operator HslColor (Gdk.RGBA color)
+    {
+      return new HslColor (new Gdk.Color ((byte)(color.Red * 255), (byte)(color.Green * 255), (byte)(color.Blue * 255)));
+    }
+
     public static implicit operator HslColor (Color color)
     {
       return new HslColor (color);

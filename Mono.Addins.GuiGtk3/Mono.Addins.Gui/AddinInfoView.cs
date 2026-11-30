@@ -30,7 +30,7 @@ using System.IO;
 using System.Collections.Generic;
 using Mono.Addins.Setup;
 using System.Text;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using System.Linq;
 using UI = Gtk.Builder.ObjectAttribute;
 using Gtk;
@@ -394,7 +394,7 @@ namespace Mono.Addins.GuiGtk3
     protected override void OnRealized ()
     {
       base.OnRealized ();
-      HslColor gcol = _ebox.Style.Background (Gtk.StateType.Normal);
+      HslColor gcol = _ebox.StyleContext.GetBackgroundColor (Gtk.StateFlags.Normal);
       gcol.L -= 0.03;
       _ebox.ModifyBg (Gtk.StateType.Normal, gcol);
       _ebox2.ModifyBg (Gtk.StateType.Normal, gcol);
@@ -404,7 +404,7 @@ namespace Mono.Addins.GuiGtk3
 
     void SetComponentsBg ()
     {
-      HslColor gcol = _ebox.Style.Background (Gtk.StateType.Normal);
+      HslColor gcol = _ebox.StyleContext.GetBackgroundColor (Gtk.StateFlags.Normal);
       //gcol.L -= 0.03;
       if (_titleIcon != null)
         _titleIcon.ModifyBg (Gtk.StateType.Normal, gcol);
@@ -414,7 +414,7 @@ namespace Mono.Addins.GuiGtk3
 
     protected virtual void OnUrlButtonClicked (object sender, System.EventArgs e)
     {
-      System.Diagnostics.Process.Start (_infoUrl);
+      System.Diagnostics.Process.Start (new System.Diagnostics.ProcessStartInfo (_infoUrl) { UseShellExecute = true });
     }
   }
 

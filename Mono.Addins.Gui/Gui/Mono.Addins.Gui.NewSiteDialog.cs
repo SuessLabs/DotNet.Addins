@@ -26,12 +26,12 @@ namespace Mono.Addins.Gui
       Gui.Initialize (this);
       // Widget Mono.Addins.Gui.NewSiteDialog
       this.Name = "Mono.Addins.Gui.NewSiteDialog";
-      this.Title = global::Mono.Unix.Catalog.GetString ("Add New Repository");
+      this.Title = global::Mono.Addins.Gui.GtkCatalog.GetString ("Add New Repository");
       this.TypeHint = ((global::Gdk.WindowTypeHint)(1));
       this.BorderWidth = ((uint)(6));
       this.DefaultWidth = 550;
-      // Internal child Mono.Addins.Gui.NewSiteDialog.VBox
-      global::Gtk.VBox w1 = this.VBox;
+      // Internal child Mono.Addins.Gui.NewSiteDialog.ContentArea
+      global::Gtk.Box w1 = this.ContentArea;
       w1.Name = "dialog-vbox11";
       w1.Spacing = 6;
       w1.BorderWidth = ((uint)(2));
@@ -44,20 +44,19 @@ namespace Mono.Addins.Gui
       this.label121 = new global::Gtk.Label ();
       this.label121.Name = "label121";
       this.label121.Xalign = 0F;
-      this.label121.LabelProp = global::Mono.Unix.Catalog.GetString ("Select the location of the repository you want to register:");
+      this.label121.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Select the location of the repository you want to register:");
       this.vbox89.Add (this.label121);
       global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.vbox89 [this.label121]));
       w2.Position = 0;
       w2.Expand = false;
       w2.Fill = false;
       // Container child vbox89.Gtk.Box+BoxChild
-      this.btnOnlineRep = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Register an on-line repository"));
+      this.btnOnlineRep = new global::Gtk.RadioButton (global::Mono.Addins.Gui.GtkCatalog.GetString ("Register an on-line repository"));
       this.btnOnlineRep.CanFocus = true;
       this.btnOnlineRep.Name = "btnOnlineRep";
       this.btnOnlineRep.Active = true;
       this.btnOnlineRep.DrawIndicator = true;
       this.btnOnlineRep.UseUnderline = true;
-      this.btnOnlineRep.Group = new global::GLib.SList (global::System.IntPtr.Zero);
       this.vbox89.Add (this.btnOnlineRep);
       global::Gtk.Box.BoxChild w3 = ((global::Gtk.Box.BoxChild)(this.vbox89 [this.btnOnlineRep]));
       w3.Position = 1;
@@ -79,7 +78,7 @@ namespace Mono.Addins.Gui
       // Container child hbox68.Gtk.Box+BoxChild
       this.label119 = new global::Gtk.Label ();
       this.label119.Name = "label119";
-      this.label119.LabelProp = global::Mono.Unix.Catalog.GetString ("Url:");
+      this.label119.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Url:");
       this.hbox68.Add (this.label119);
       global::Gtk.Box.BoxChild w5 = ((global::Gtk.Box.BoxChild)(this.hbox68 [this.label119]));
       w5.Position = 1;
@@ -100,7 +99,7 @@ namespace Mono.Addins.Gui
       w7.Expand = false;
       w7.Fill = false;
       // Container child vbox89.Gtk.Box+BoxChild
-      this.btnLocalRep = new global::Gtk.RadioButton (global::Mono.Unix.Catalog.GetString ("Register a local repository"));
+      this.btnLocalRep = new global::Gtk.RadioButton (global::Mono.Addins.Gui.GtkCatalog.GetString ("Register a local repository"));
       this.btnLocalRep.CanFocus = true;
       this.btnLocalRep.Name = "btnLocalRep";
       this.btnLocalRep.DrawIndicator = true;
@@ -127,7 +126,7 @@ namespace Mono.Addins.Gui
       // Container child hbox69.Gtk.Box+BoxChild
       this.label120 = new global::Gtk.Label ();
       this.label120.Name = "label120";
-      this.label120.LabelProp = global::Mono.Unix.Catalog.GetString ("Path:");
+      this.label120.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Path:");
       this.hbox69.Add (this.label120);
       global::Gtk.Box.BoxChild w10 = ((global::Gtk.Box.BoxChild)(this.hbox69 [this.label120]));
       w10.Position = 1;
@@ -151,7 +150,7 @@ namespace Mono.Addins.Gui
       this.buttonBrowse.CanFocus = true;
       this.buttonBrowse.Name = "buttonBrowse";
       this.buttonBrowse.UseUnderline = true;
-      this.buttonBrowse.Label = global::Mono.Unix.Catalog.GetString ("Browse...");
+      this.buttonBrowse.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Browse...");
       this.hbox1.Add (this.buttonBrowse);
       global::Gtk.Box.BoxChild w12 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.buttonBrowse]));
       w12.Position = 1;
@@ -169,7 +168,7 @@ namespace Mono.Addins.Gui
       global::Gtk.Box.BoxChild w15 = ((global::Gtk.Box.BoxChild)(w1 [this.vbox89]));
       w15.Position = 0;
       // Internal child Mono.Addins.Gui.NewSiteDialog.ActionArea
-      global::Gtk.HButtonBox w16 = this.ActionArea;
+      global::Gtk.ButtonBox w16 = this.ActionArea;
       w16.Name = "dialog-action_area11";
       w16.Spacing = 10;
       w16.BorderWidth = ((uint)(5));

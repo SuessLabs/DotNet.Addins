@@ -1,6 +1,6 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 10.00
-# Visual Studio 2008
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WriterService", "WriterService\WriterService.csproj", "{1660E9CE-492B-448C-978B-343421E2AD95}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WriterServiceHost", "WriterServiceHost\WriterServiceHost.csproj", "{A3B79848-4D3E-45BF-B993-113EA06EAF0B}"
@@ -9,22 +9,22 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WriterService.SampleExtende
 EndProject
 Global
   GlobalSection(SolutionConfigurationPlatforms) = preSolution
-    Debug|x86 = Debug|x86
-    Release|x86 = Release|x86
+    Debug|Any CPU = Debug|Any CPU
+    Release|Any CPU = Release|Any CPU
   EndGlobalSection
   GlobalSection(ProjectConfigurationPlatforms) = postSolution
-    {1660E9CE-492B-448C-978B-343421E2AD95}.Debug|x86.ActiveCfg = Debug|x86
-    {1660E9CE-492B-448C-978B-343421E2AD95}.Debug|x86.Build.0 = Debug|x86
-    {1660E9CE-492B-448C-978B-343421E2AD95}.Release|x86.ActiveCfg = Release|x86
-    {1660E9CE-492B-448C-978B-343421E2AD95}.Release|x86.Build.0 = Release|x86
-    {5D133639-CAE6-42A2-A986-7A7548F53349}.Debug|x86.ActiveCfg = Debug|Any CPU
-    {5D133639-CAE6-42A2-A986-7A7548F53349}.Debug|x86.Build.0 = Debug|Any CPU
-    {5D133639-CAE6-42A2-A986-7A7548F53349}.Release|x86.ActiveCfg = Release|Any CPU
-    {5D133639-CAE6-42A2-A986-7A7548F53349}.Release|x86.Build.0 = Release|Any CPU
-    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Debug|x86.ActiveCfg = Debug|Any CPU
-    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Debug|x86.Build.0 = Debug|Any CPU
-    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Release|x86.ActiveCfg = Release|Any CPU
-    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Release|x86.Build.0 = Release|Any CPU
+    {1660E9CE-492B-448C-978B-343421E2AD95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {1660E9CE-492B-448C-978B-343421E2AD95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {1660E9CE-492B-448C-978B-343421E2AD95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {1660E9CE-492B-448C-978B-343421E2AD95}.Release|Any CPU.Build.0 = Release|Any CPU
+    {5D133639-CAE6-42A2-A986-7A7548F53349}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {5D133639-CAE6-42A2-A986-7A7548F53349}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {5D133639-CAE6-42A2-A986-7A7548F53349}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {5D133639-CAE6-42A2-A986-7A7548F53349}.Release|Any CPU.Build.0 = Release|Any CPU
+    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+    {A3B79848-4D3E-45BF-B993-113EA06EAF0B}.Release|Any CPU.Build.0 = Release|Any CPU
   EndGlobalSection
   GlobalSection(MonoDevelopProperties) = preSolution
     StartupItem = WriterService\WriterService.csproj

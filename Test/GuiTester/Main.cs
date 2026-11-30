@@ -35,17 +35,11 @@ namespace GuiTester
     public static void Main (string[] args)
     {
       Application.Init ();
-      AddinManager.Initialize();
+      AddinManager.Initialize ();
 
       AddinManagerWindow.AllowInstall = false;
-      Gtk.Window win = new Gtk.Window (Gtk.WindowType.Toplevel);
-//      win.Show ();
-
-      AddinManagerWindow.Run (win);
-
-      win.DeleteEvent += (o, evArgs) => Application.Quit ();
-
-      Application.Run ();
+      using var window = new Gtk.Window (Gtk.WindowType.Toplevel);
+      AddinManagerWindow.Run (window);
     }
   }
 }

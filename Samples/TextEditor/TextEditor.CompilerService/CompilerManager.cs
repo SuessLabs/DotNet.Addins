@@ -25,7 +25,7 @@ namespace TextEditor.CompilerService
         return;
       }
 
-      string messages = compiler.Compile (file, file + ".exe");
+      string messages = compiler.Compile (file, file + ".dll");
 
       TextEditorApp.MainWindow.ConsoleWrite ("Compilation finished.\n");
       TextEditorApp.MainWindow.ConsoleWrite (messages);

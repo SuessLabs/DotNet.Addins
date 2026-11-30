@@ -64,16 +64,10 @@ extends:
               SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
         - task: UseDotNet@2
-          displayName: 'Install .NET 3.1'
+          displayName: 'Install .NET 10'
           inputs:
             packageType: 'sdk'
-            version: '3.1.413'
-
-        - task: UseDotNet@2
-          displayName: 'Install .NET 6'
-          inputs:
-            packageType: 'sdk'
-            version: '6.0.100'
+            useGlobalJson: true
 
         - task: DotNetCoreCLI@2
           displayName: 'Build solution Mono.Addins.sln'

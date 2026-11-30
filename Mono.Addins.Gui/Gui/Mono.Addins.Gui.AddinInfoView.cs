@@ -33,7 +33,6 @@ namespace Mono.Addins.Gui
     {
       Gui.Initialize (this);
       // Widget Mono.Addins.Gui.AddinInfoView
-      BinContainer.Attach (this);
       this.Name = "Mono.Addins.Gui.AddinInfoView";
       // Container child Mono.Addins.Gui.AddinInfoView.Gtk.Container+ContainerChild
       this.ebox = new global::Gtk.EventBox ();
@@ -62,7 +61,7 @@ namespace Mono.Addins.Gui
       this.labelHeader.WidthRequest = 250;
       this.labelHeader.Name = "labelHeader";
       this.labelHeader.Xalign = 0F;
-      this.labelHeader.LabelProp = global::Mono.Unix.Catalog.GetString ("label1");
+      this.labelHeader.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("label1");
       this.labelHeader.Wrap = true;
       this.hbox2.Add (this.labelHeader);
       global::Gtk.Box.BoxChild w2 = ((global::Gtk.Box.BoxChild)(this.hbox2 [this.labelHeader]));
@@ -97,7 +96,7 @@ namespace Mono.Addins.Gui
       this.labelName.WidthRequest = 280;
       this.labelName.Name = "labelName";
       this.labelName.Xalign = 0F;
-      this.labelName.LabelProp = global::Mono.Unix.Catalog.GetString ("<b><big>Some Addin</big></b>");
+      this.labelName.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("<b><big>Some Addin</big></b>");
       this.labelName.UseMarkup = true;
       this.labelName.Wrap = true;
       this.vbox4.Add (this.labelName);
@@ -110,7 +109,7 @@ namespace Mono.Addins.Gui
       this.labelVersion.WidthRequest = 280;
       this.labelVersion.Name = "labelVersion";
       this.labelVersion.Xalign = 0F;
-      this.labelVersion.LabelProp = global::Mono.Unix.Catalog.GetString ("Version 2.6");
+      this.labelVersion.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Version 2.6");
       this.labelVersion.Wrap = true;
       this.vbox4.Add (this.labelVersion);
       global::Gtk.Box.BoxChild w6 = ((global::Gtk.Box.BoxChild)(this.vbox4 [this.labelVersion]));
@@ -150,7 +149,7 @@ namespace Mono.Addins.Gui
       this.labelDesc.WidthRequest = 250;
       this.labelDesc.Name = "labelDesc";
       this.labelDesc.Xalign = 0F;
-      this.labelDesc.LabelProp = global::Mono.Unix.Catalog.GetString ("Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. ");
+      this.labelDesc.LabelProp = global::Mono.Addins.Gui.GtkCatalog.GetString ("Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. Long description of the extension. ");
       this.labelDesc.Wrap = true;
       this.vboxDesc.Add (this.labelDesc);
       global::Gtk.Box.BoxChild w11 = ((global::Gtk.Box.BoxChild)(this.vboxDesc [this.labelDesc]));
@@ -167,7 +166,7 @@ namespace Mono.Addins.Gui
       this.urlButton.Name = "urlButton";
       this.urlButton.UseUnderline = true;
       this.urlButton.Relief = ((global::Gtk.ReliefStyle)(2));
-      this.urlButton.Label = global::Mono.Unix.Catalog.GetString ("More information");
+      this.urlButton.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("More information");
       global::Gtk.Image w12 = new global::Gtk.Image ();
       w12.Pixbuf = global::Gdk.Pixbuf.LoadFromResource ("web-search-16.png");
       this.urlButton.Image = w12;
@@ -203,7 +202,7 @@ namespace Mono.Addins.Gui
       this.btnInstall.CanFocus = true;
       this.btnInstall.Name = "btnInstall";
       this.btnInstall.UseUnderline = true;
-      this.btnInstall.Label = global::Mono.Unix.Catalog.GetString ("Install...");
+      this.btnInstall.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Install...");
       global::Gtk.Image w20 = new global::Gtk.Image ();
       w20.Pixbuf = global::Gdk.Pixbuf.LoadFromResource ("download-16.png");
       this.btnInstall.Image = w20;
@@ -217,7 +216,7 @@ namespace Mono.Addins.Gui
       this.btnUpdate.CanFocus = true;
       this.btnUpdate.Name = "btnUpdate";
       this.btnUpdate.UseUnderline = true;
-      this.btnUpdate.Label = global::Mono.Unix.Catalog.GetString ("Update");
+      this.btnUpdate.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Update");
       global::Gtk.Image w22 = new global::Gtk.Image ();
       w22.Pixbuf = global::Gdk.Pixbuf.LoadFromResource ("download-16.png");
       this.btnUpdate.Image = w22;
@@ -231,7 +230,7 @@ namespace Mono.Addins.Gui
       this.btnDisable.CanFocus = true;
       this.btnDisable.Name = "btnDisable";
       this.btnDisable.UseUnderline = true;
-      this.btnDisable.Label = global::Mono.Unix.Catalog.GetString ("Disable");
+      this.btnDisable.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("Disable");
       this.hbox1.Add (this.btnDisable);
       global::Gtk.Box.BoxChild w24 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.btnDisable]));
       w24.Position = 2;
@@ -242,7 +241,7 @@ namespace Mono.Addins.Gui
       this.btnUninstall.CanFocus = true;
       this.btnUninstall.Name = "btnUninstall";
       this.btnUninstall.UseUnderline = true;
-      this.btnUninstall.Label = global::Mono.Unix.Catalog.GetString ("_Uninstall...");
+      this.btnUninstall.Label = global::Mono.Addins.Gui.GtkCatalog.GetString ("_Uninstall...");
       this.hbox1.Add (this.btnUninstall);
       global::Gtk.Box.BoxChild w25 = ((global::Gtk.Box.BoxChild)(this.hbox1 [this.btnUninstall]));
       w25.Position = 3;

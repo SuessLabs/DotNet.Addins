@@ -1,4 +1,4 @@
-﻿//
+//
 // AddinService.cs
 //
 // Author:
@@ -25,7 +25,6 @@
 // OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 // WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
-
 
 using System;
 using System.Linq;
@@ -280,13 +279,11 @@ namespace Mono.Addins
 
         Initialize (this);
 
-        string asmFile = null;
-
-        if (startupAsm != null) {
-          asmFile = new Uri (startupAsm.CodeBase).LocalPath;
+        string asmFile = startupAsm?.Location;
+        if (!string.IsNullOrEmpty (asmFile))
           _startupDirectory = System.IO.Path.GetDirectoryName (asmFile);
-        } else
-          _startupDirectory = customStartupDirectory;
+        else
+          _startupDirectory = customStartupDirectory ?? AppContext.BaseDirectory;
 
         string customDir = Environment.GetEnvironmentVariable ("MONO_ADDINS_REGISTRY");
         if (customDir != null && customDir.Length > 0)
@@ -299,7 +296,7 @@ namespace Mono.Addins
 
         using var transaction = BeginEngineTransaction();
 
-        if ((asmFile != null && _registry.CreateHostAddinsFile (asmFile)) || _registry.UnknownDomain)
+        if ((!string.IsNullOrEmpty (asmFile) && _registry.CreateHostAddinsFile (asmFile)) || _registry.UnknownDomain)
           _registry.Update (new ConsoleProgressStatus (false), transaction);
 
         _initialized = true;
@@ -877,18 +874,16 @@ namespace Mono.Addins
     {
       if (AddinDatabase.RunningSetupProcess || asm is System.Reflection.Emit.AssemblyBuilder || asm.IsDynamic)
         return;
-      string codeBase;
+      string asmFile;
       try {
-        codeBase = asm.CodeBase;
+        asmFile = asm.Location;
       } catch {
         return;
       }
 
-      Uri u;
-      if (!Uri.TryCreate (codeBase, UriKind.Absolute, out u))
+      if (string.IsNullOrEmpty (asmFile))
         return;
 
-      string asmFile = u.LocalPath;
       Addin ainfo;
       try {
         ainfo = Registry.GetAddinForHostAssembly (asmFile);

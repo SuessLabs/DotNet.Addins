@@ -57,9 +57,9 @@ namespace Mono.Addins.GuiGtk3
       hbox.Add (_box);
       Add (hbox);
 
-      ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
-      _iconClean.ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
-      _iconFind.ModifyBg (StateType.Normal, _entry.Style.Base (StateType.Normal));
+      OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
+      _iconClean.OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
+      _iconFind.OverrideBackgroundColor (StateFlags.Normal, _entry.StyleContext.GetBackgroundColor (StateFlags.Normal));
 
       _iconClean.BorderWidth = 1;
       _iconClean.CanFocus = false;

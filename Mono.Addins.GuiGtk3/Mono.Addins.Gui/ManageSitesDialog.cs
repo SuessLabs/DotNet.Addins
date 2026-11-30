@@ -31,7 +31,7 @@
 
 using System;
 using Gtk;
-using Mono.Unix;
+using Catalog = Mono.Addins.Gui.GtkCatalog;
 using System.Threading;
 
 using Mono.Addins.Setup;
@@ -94,7 +94,7 @@ namespace Mono.Addins.GuiGtk3
     protected void OnAdd (object sender, EventArgs e)
     {
       Gtk.Builder builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.NewSiteDialog.ui", null);
-      NewSiteDialog dlg = new NewSiteDialog (builder, builder.GetObject ("NewSiteDialog").Handle);
+      NewSiteDialog dlg = new NewSiteDialog (builder, builder.GetRawOwnedObject ("NewSiteDialog"));
       try {
         if (dlg.Run ()) {
           string url = dlg.Url;
@@ -110,7 +110,7 @@ namespace Mono.Addins.GuiGtk3
 
           if (!_service.Repositories.ContainsRepository (url)) {
             builder = new Gtk.Builder (null, "Mono.Addins.GuiGtk3.interfaces.ProgressDialog.ui", null);
-            ProgressDialog pdlg = new ProgressDialog (builder, builder.GetObject ("ProgressDialog").Handle);
+            ProgressDialog pdlg = new ProgressDialog (builder, builder.GetRawOwnedObject ("ProgressDialog"));
             pdlg.Show ();
             pdlg.SetMessage (AddinManager.CurrentLocalizer.GetString ("Registering repository"));
 

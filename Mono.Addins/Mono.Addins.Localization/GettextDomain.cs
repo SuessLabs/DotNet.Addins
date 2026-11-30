@@ -53,8 +53,10 @@ namespace Mono.Addins.Localization
     public void Init (String package, string localedir)
     {
       if (localedir == null) {
-        localedir = System.Reflection.Assembly.GetEntryAssembly ().CodeBase;
-        FileInfo f = new FileInfo (localedir);
+        var assemblyPath = System.Reflection.Assembly.GetEntryAssembly ()?.Location;
+        FileInfo f = new FileInfo (string.IsNullOrEmpty (assemblyPath)
+          ? Path.Combine (AppContext.BaseDirectory, AppDomain.CurrentDomain.FriendlyName)
+          : assemblyPath);
         string prefix = f.Directory.Parent.Parent.Parent.ToString ();
         prefix = Path.Combine (Path.Combine (prefix, "share"), "locale");
       }
